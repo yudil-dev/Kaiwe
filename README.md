@@ -11,10 +11,4 @@ The app is primarily for students that struggle with maintaining good study habi
 
 **John Study** matters because we live in a world where ever-decreasing attention spans are commonplace. In creating this app, we seek to harness the power of technology in order to push healthier study habits in a way that is fun and engaging for students of all ages. Learning isn't always fun, and there are many apps that offer us infinite dopamine at the cost of our time. 
 
-## Success Criteria
-
-The success criteria for **John Study** is the following:
-- Students report less cram-study sessions when using the app as a tool for studying.
-- Students rate a high level of satisfaction with the in-app experience.
-- Reported higher exam performance in courses where students were previously struggling.
-- Student accounts remain active after being created, with new flash card decks being made frequently.
+Success will be measured by quantifying the amount of students that update their study habits as a result of interacting with the app. User satisfaction can be measured through net change in ratings on the release platform (GitLab Stars, Google Play Store reviews, etc). Additionally, the number of students that leave a review mentioning how the app left positive change on their study habits can be tracked. In-app, this can be tracked through the number of student accounts older than one month that remain active.
