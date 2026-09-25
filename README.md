@@ -5,7 +5,7 @@ TODO: We are not calling the app John Study.
 
 ## Description
 
-**John Study** is a flash card based study app for all students which prioritizes healthy study habits while reviewing for exams. The app boasts a variety of study features, including flash cards, a Pomodoro timer, a feed for users to share their flash cards, and even the ability to share and assign decks to other students!
+**John Study** is a flash card based study app for all students which prioritizes healthy study habits while reviewing for exams. Students apply active recall principles by creating and reviewing flash cards. App usage is regulated with a Pomodoro timer, encouraging shorter bursts of studying over a longer period of time instead of large cramming sessions. Users are able to share their cards privately or publicly, encouraging active participation and collaboration.
 
 The app is primarily for students that struggle with maintaining good study habits. The goal is to increase the ease of creating a set of flash cards and applying healthy study techniques using those cards. It is especially convenient for people who are frequently distracted by their phones, as having an app that enforces positive learning experiences may draw them away from other time-wasting apps.
 
