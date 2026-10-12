@@ -1,11 +1,6 @@
 # Flows of Interaction
 Basic flows of interaction for the minimum viable product(MVP) of the study app **Kà ìwé**.
 
-## Overall Flow
-```mermaid
-
-```
-
 ### Pomodoro Timer
 ```mermaid
 flowchart LR
