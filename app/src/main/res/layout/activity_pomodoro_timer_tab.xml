@@ -7,46 +7,77 @@
     android:layout_height="match_parent"
     tools:context=".PomodoroTimerTab">
 
-    <ProgressBar
-        android:id="@+id/progressBarPomodoroTimer"
-        style="?android:attr/progressBarStyle"
-        android:layout_width="376dp"
-        android:layout_height="310dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.542"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.32" />
-
     <ImageButton
         android:id="@+id/imageButtonPomodoroStart"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@android:color/transparent"
-        android:contentDescription="TODO1"
+        android:contentDescription="@string/PomodoroStartIcon"
         android:src="@drawable/play_icon"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.863"
+        app:layout_constraintHorizontal_bias="0.85"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/progressBarPomodoroTimer"
-        app:layout_constraintVertical_bias="0.075"
+        app:layout_constraintTop_toBottomOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintVertical_bias="0.0"
         app:tint="@color/material_dynamic_primary50" />
 
     <ImageButton
-        android:id="@+id/imageButton5"
+        android:id="@+id/imageButtonPomodoroStop"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@android:color/transparent"
-        android:contentDescription="TODO2"
+        android:contentDescription="@string/PomodoroStopIcon"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.14"
+        app:layout_constraintHorizontal_bias="0.15"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/progressBarPomodoroTimer"
-        app:layout_constraintVertical_bias="0.07999998"
+        app:layout_constraintTop_toBottomOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintVertical_bias="0.0"
         app:srcCompat="@drawable/stop_icon"
         app:tint="@color/material_dynamic_primary50" />
+
+    <TextView
+        android:id="@+id/textViewPomodoroHeader"
+        android:layout_width="179dp"
+        android:layout_height="68dp"
+        android:layout_marginTop="24dp"
+        android:fontFamily="@font/quicksand"
+        android:text="@string/PomodoroHeader"
+        android:textAlignment="center"
+        android:textAllCaps="true"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/imageViewPomodoroTimerContainer"
+        android:layout_width="340dp"
+        android:layout_height="367dp"
+        android:contentDescription="@string/PomodoroTimerContainer"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.492"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textViewPomodoroHeader"
+        app:layout_constraintVertical_bias="0.172"
+        app:srcCompat="@drawable/timer_background"
+        app:tint="@color/material_dynamic_primary50" />
+
+    <TextView
+        android:id="@+id/textViewPomodoroCountDown"
+        android:layout_width="195dp"
+        android:layout_height="140dp"
+        android:fontFamily="@font/quicksand"
+        android:text="@string/PomodoroCountDown"
+        android:textAlignment="center"
+        android:textSize="96sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintEnd_toEndOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintStart_toStartOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintTop_toTopOf="@+id/imageViewPomodoroTimerContainer" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

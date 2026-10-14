@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Kaiwe</string>
+    <string name="PomodoroCountDown">5:00</string>
+    <string name="PomodoroHeader">WORK</string>
+    <string name="PomodoroStopIcon">A Stop Icon for canceling the current timer</string>
+    <string name="PomodoroStartIcon">A Start Icon for resuming or beginning a timer iteration</string>
+    <string name="PomodoroTimerContainer">A circle that encapsulates the decreasing timer</string>
 </resources>
