@@ -42,7 +42,7 @@
         android:id="@+id/textViewPomodoroHeader"
         android:layout_width="179dp"
         android:layout_height="68dp"
-        android:layout_marginTop="56dp"
+        android:layout_marginTop="84dp"
         android:fontFamily="@font/quicksand"
         android:text="@string/PomodoroHeader"
         android:textAlignment="center"
