@@ -1,5 +1,8 @@
 package comp3350.kaiwe;
 
+import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
+
 import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.TextView;
@@ -12,6 +15,7 @@ import presentation.PomodoroTimerController;
 public class PomodoroTimerModel extends AppCompatActivity {
 
     private PomodoroTimerController pomodoroTimerController;
+    private boolean hasActiveSession;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,7 +29,7 @@ public class PomodoroTimerModel extends AppCompatActivity {
 //        });
 
         // TODO: Put this in an app manager class
-        setUpModel(new PomodoroTimerController(new PomodoroTimerManager(this)));
+        setUpModel(new PomodoroTimerController(new PomodoroTimerManager(this), this));
     }
 
     public void setUpModel(PomodoroTimerController pomodoroTimerController) {
@@ -34,7 +38,7 @@ public class PomodoroTimerModel extends AppCompatActivity {
         ImageButton startButton = findViewById(R.id.imageButtonPomodoroStart);
         ImageButton stopButton = findViewById(R.id.imageButtonPomodoroStop);
         ImageButton pauseButton = findViewById(R.id.imageButtonPomodoroPause);
-        this.pomodoroTimerController.SetUpListeners(startButton, pauseButton, stopButton);
+        this.pomodoroTimerController.setUpListeners(startButton, pauseButton, stopButton);
     }
 
     public void updateTimer(long minutesLeft, long secondsLeft) {
@@ -50,4 +54,28 @@ public class PomodoroTimerModel extends AppCompatActivity {
                                         + seconds;
         timerTextView.setText(updatedTime);
     }
+
+    public void displayRunningTimer() {
+        ImageButton startButton = findViewById(R.id.imageButtonPomodoroStart);
+        ImageButton pauseButton = findViewById(R.id.imageButtonPomodoroPause);
+
+        startButton.setVisibility(INVISIBLE);
+        pauseButton.setVisibility(VISIBLE);
+        this.hasActiveSession = true;
+    }
+
+    public void displayPausedTimer(boolean sessionCancelled) {
+        ImageButton startButton = findViewById(R.id.imageButtonPomodoroStart);
+        ImageButton pauseButton = findViewById(R.id.imageButtonPomodoroPause);
+
+        pauseButton.setVisibility(INVISIBLE);
+        startButton.setVisibility(VISIBLE);
+        this.hasActiveSession = !sessionCancelled;
+    }
+
+    public boolean hasActiveSession() {
+        return this.hasActiveSession;
+    }
+
+
 }
