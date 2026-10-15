@@ -22,7 +22,7 @@
             </intent-filter>-->
         </activity>
         <activity
-            android:name=".PomodoroTimerTab"
+            android:name=".PomodoroTimerModel"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
