@@ -9,6 +9,7 @@ public class CardManager {
      * Creates a new card, and saves it into the deck.
      */
     public Card createCard() {
+        return null;
     }
 
     /**
@@ -22,6 +23,5 @@ public class CardManager {
      * Edits an already existing card inside of a deck.
      */
     public void editCard() {
-
     }
 }
