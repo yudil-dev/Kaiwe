@@ -7,4 +7,9 @@
     <string name="PomodoroTimerContainer">A circle that encapsulates the decreasing timer</string>
     <string name="TimeSeparator">:</string>
     <string name="PomodoroPauseIcon">An image button that temporarily ceases the timer</string>
+    <string name="CreateTimerHeader">Create Timer</string>
+    <string name="WorkSessionLabel">Work Session\nMinutes:</string>
+    <string name="BreakSessionLabel">Break Session\nMinutes:</string>
+    <string name="NumberSessionsLabel">Number of\nSessions:</string>
+    <string name="PomodoroCreateIcon">An image button that starts a specified timer session</string>
 </resources>
