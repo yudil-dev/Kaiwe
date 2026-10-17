@@ -1,4 +1,4 @@
-package comp3350.kaiwe;
+package presentation;
 
 import static android.view.View.INVISIBLE;
 import static android.view.View.VISIBLE;
@@ -9,8 +9,8 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import logic.PomodoroTimerManager;
-import presentation.PomodoroTimerController;
+import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.R;
 
 public class PomodoroTimerModel extends AppCompatActivity {
 
@@ -20,25 +20,28 @@ public class PomodoroTimerModel extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-//        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_pomodoro_timer_view);
-//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-//            return insets;
-//        });
 
-        // TODO: Put this in an app manager class
-        setUpModel(new PomodoroTimerController(new PomodoroTimerManager(this), this));
+        this.pomodoroTimerController = AppManager.setPomodoroTimerActivity(this);
     }
 
-    public void setUpModel(PomodoroTimerController pomodoroTimerController) {
-        this.pomodoroTimerController = pomodoroTimerController;
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
 
-        ImageButton startButton = findViewById(R.id.imageButtonPomodoroStart);
-        ImageButton stopButton = findViewById(R.id.imageButtonPomodoroStop);
-        ImageButton pauseButton = findViewById(R.id.imageButtonPomodoroPause);
-        this.pomodoroTimerController.setUpListeners(startButton, pauseButton, stopButton);
+        pomodoroTimerController.modelInactive();
+    }
+
+    public ImageButton getStartButton() {
+        return findViewById(R.id.imageButtonPomodoroStart);
+    }
+
+    public ImageButton getStopButton() {
+        return findViewById(R.id.imageButtonPomodoroStop);
+    }
+
+    public ImageButton getPauseButton() {
+        return findViewById(R.id.imageButtonPomodoroPause);
     }
 
     public void updateTimer(long minutesLeft, long secondsLeft) {

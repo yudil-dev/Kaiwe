@@ -4,17 +4,35 @@ import android.os.CountDownTimer;
 
 import java.util.concurrent.TimeUnit;
 
-import comp3350.kaiwe.PomodoroTimerModel;
+import domain.PomodoroTimer;
+import presentation.PomodoroTimerController;
+import presentation.PomodoroTimerCreationController;
 
 public class PomodoroTimerManager {
 
-    private PomodoroTimerModel pomodoroTimerModel;
+    private PomodoroTimerController pomodoroTimerController;
+    private PomodoroTimerCreationController pomodoroTimerCreationController;
     private CountDownTimer currTimer;
     private long millisecondsRemaining;
 
-    public PomodoroTimerManager(PomodoroTimerModel pomodoroTimerModel) {
-        this.pomodoroTimerModel = pomodoroTimerModel;
-        this.millisecondsRemaining = 0;
+    public void setPomodoroTimerController(PomodoroTimerController pomodoroTimerController) {
+        this.pomodoroTimerController = pomodoroTimerController;
+    }
+
+    public void setPomodoroTimerCreationController(PomodoroTimerCreationController pomodoroTimerCreationController) {
+        this.pomodoroTimerCreationController = pomodoroTimerCreationController;
+    }
+
+    public int getMaxSessionMinutes() {
+        return PomodoroTimer.maxSessionMinutes;
+    }
+
+    public int getMinSessionMinutes() {
+        return PomodoroTimer.minSessionMinutes;
+    }
+
+    public int getMaxNumSessions() {
+        return PomodoroTimer.maxNumSessions;
     }
 
     public void startNewTimer() {
@@ -31,7 +49,7 @@ public class PomodoroTimerManager {
 
     private void initTimer(long duration) {
 
-        PomodoroTimerModel pomodoroModel = this.pomodoroTimerModel;
+        PomodoroTimerController pomodoroController = this.pomodoroTimerController;
         PomodoroTimerManager currManager = this;
         final int MILLISECONDS_IN_SECOND = 1000;
 
@@ -47,10 +65,14 @@ public class PomodoroTimerManager {
                 long seconds = TimeUnit.MILLISECONDS.toSeconds(millisUntilFinished)
                         - TimeUnit.MINUTES.toSeconds(minutes);
                 // Alert model and manager that the time remaining has changed
-                pomodoroModel.updateTimer(minutes, seconds);
+                pomodoroController.updateTimer(minutes, seconds);
                 currManager.updateMilliseconds(millisUntilFinished);
             }
         };
+    }
+
+    public void createNewSession() {
+
     }
 
     public void updateMilliseconds(long millisecondsRemaining) {
@@ -59,5 +81,9 @@ public class PomodoroTimerManager {
 
     public void stopTimer() {
         this.currTimer.cancel();
+    }
+
+    public void pomodoroTimerControllerInactive() {
+        this.pomodoroTimerController = null;
     }
 }

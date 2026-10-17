@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#7DA5B3"
-    tools:context=".PomodoroTimerModel">
+    tools:context="presentation.PomodoroTimerModel">
 
     <ImageButton
         android:id="@+id/imageButtonPomodoroStart"

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#7DA5B3"
-    tools:context="presentation.CreatePomodoroTimerModel">
+    tools:context="presentation.PomodoroTimerCreationModel">
 
     <TextView
         android:id="@+id/textViewCreateTimerHeader"
@@ -119,6 +119,7 @@
         app:layout_constraintHorizontal_bias="0.951"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/numberPickerNumberSessionsInput"
-        app:srcCompat="@drawable/play_icon" />
+        app:srcCompat="@drawable/play_icon"
+        app:tint="#FFFFFF" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -3,7 +3,6 @@ package presentation;
 import android.view.View;
 import android.widget.ImageButton;
 
-import comp3350.kaiwe.PomodoroTimerModel;
 import logic.PomodoroTimerManager;
 
 public class PomodoroTimerController {
@@ -14,14 +13,21 @@ public class PomodoroTimerController {
     public PomodoroTimerController(PomodoroTimerManager pomodoroTimerManager, PomodoroTimerModel pomodoroTimerModel) {
         this.pomodoroTimerManager = pomodoroTimerManager;
         this.pomodoroTimerModel = pomodoroTimerModel;
+        setUpListeners();
     }
 
-    public void setUpListeners(ImageButton playButton, ImageButton pauseButton, ImageButton stopButton) {
+    /*
+        Connect all listeners to appropriate implementation
+     */
+    public void setUpListeners() {
 
         PomodoroTimerManager pomodoroManager = this.pomodoroTimerManager;
         PomodoroTimerModel pomodoroModel = this.pomodoroTimerModel;
+        ImageButton startButton = this.pomodoroTimerModel.getStartButton();
+        ImageButton stopButton = this.pomodoroTimerModel.getStopButton();
+        ImageButton pauseButton = this.pomodoroTimerModel.getPauseButton();
 
-        playButton.setOnClickListener(new View.OnClickListener() {
+        startButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if (pomodoroModel.hasActiveSession()) {
@@ -49,5 +55,16 @@ public class PomodoroTimerController {
                 pomodoroModel.displayPausedTimer(false);
             }
         });
+    }
+
+    public void updateTimer(long minutesLeft, long secondsLeft) {
+        if (this.pomodoroTimerModel != null) {
+            this.pomodoroTimerModel.updateTimer(minutesLeft, secondsLeft);
+        }
+    }
+
+    public void modelInactive() {
+        this.pomodoroTimerModel = null;
+        this.pomodoroTimerManager.pomodoroTimerControllerInactive();
     }
 }
