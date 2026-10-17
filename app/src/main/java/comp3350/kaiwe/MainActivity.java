@@ -27,10 +27,7 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        // TODO: Ensure this is in the correct activity
-        AppManager.init();
-
-        Intent intent = new Intent(MainActivity.this, PomodoroTimerCreationModel.class);
-        startActivity(intent);
+        AppManager.init(this);
+        AppManager.beginPomodoroTimerCreationActivity();
     }
 }

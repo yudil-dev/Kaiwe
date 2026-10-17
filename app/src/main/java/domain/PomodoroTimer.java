@@ -4,31 +4,68 @@ import android.os.CountDownTimer;
 
 public class PomodoroTimer {
 
-    public static int maxSessionMinutes = 20;
+    public static int maxPeriodMinutes = 20;
+    public static int minPeriodMinutes = 2;
     public static int maxNumSessions = 5;
-    public static int minSessionMinutes = 2;
+
     private int breakLengthMinutes;
     private int workLengthMinutes;
     private CountDownTimer currTimer;
-    private int numSessions;
-    private int sessionsCompleted;
-    private boolean onWorkSession;
+    private int sessionsToComplete;
+    private boolean onWorkPeriod;
 
     public PomodoroTimer(int breakLengthMinutes, int workLengthMinutes, CountDownTimer currTimer, int numSessions) {
 
         if (breakLengthMinutes < 1 || workLengthMinutes < 1) {
-            throw new InvalidSessionLengthException();
+            throw new InvalidPeriodLengthException("Length of break or work periods must be greater than 0.");
         }
 
         if (numSessions < 1) {
-            throw new InvalidSessionNumberException();
+            throw new InvalidSessionNumberException("Amount of sessions must be greater than 0.");
         }
 
         this.breakLengthMinutes = breakLengthMinutes;
         this.workLengthMinutes = workLengthMinutes;
         this.currTimer = currTimer;
-        this.numSessions = numSessions;
-        this.sessionsCompleted = 0;
-        this.onWorkSession = true;
+        this.sessionsToComplete = numSessions;
+        this.onWorkPeriod = true;
+    }
+
+    public boolean isOnWorkPeriod() {
+        return this.isOnWorkPeriod();
+    }
+
+    public int getBreakLengthMinutes() {
+        return this.breakLengthMinutes;
+    }
+
+    public int getWorkLengthMinutes() {
+        return this.workLengthMinutes;
+    }
+
+    public void beginBreak(CountDownTimer breakTimer) {
+        this.onWorkPeriod = false;
+        this.currTimer = breakTimer;
+        this.currTimer.start();
+    }
+
+    public void beginWork(CountDownTimer workTimer) {
+        this.onWorkPeriod = true;
+        this.currTimer = workTimer;
+        this.sessionsToComplete--;
+        this.currTimer.start();
+    }
+
+    public boolean completedAllSessions() {
+        return (this.sessionsToComplete == 0);
+    }
+
+    public void resetTimer(CountDownTimer freshTimer) {
+        this.currTimer.cancel();
+        this.currTimer = freshTimer;
+    }
+
+    public void resumeTimer() {
+        this.currTimer.start();
     }
 }

@@ -4,6 +4,8 @@ import android.os.CountDownTimer;
 
 import java.util.concurrent.TimeUnit;
 
+import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.R;
 import domain.PomodoroTimer;
 import presentation.PomodoroTimerController;
 import presentation.PomodoroTimerCreationController;
@@ -11,52 +13,39 @@ import presentation.PomodoroTimerCreationController;
 public class PomodoroTimerManager {
 
     private PomodoroTimerController pomodoroTimerController;
-    private PomodoroTimerCreationController pomodoroTimerCreationController;
-    private CountDownTimer currTimer;
-    private long millisecondsRemaining;
+    private PomodoroTimer currSession;
 
     public void setPomodoroTimerController(PomodoroTimerController pomodoroTimerController) {
         this.pomodoroTimerController = pomodoroTimerController;
     }
 
-    public void setPomodoroTimerCreationController(PomodoroTimerCreationController pomodoroTimerCreationController) {
-        this.pomodoroTimerCreationController = pomodoroTimerCreationController;
+    public int getMaxPeriodMinutes() {
+        return PomodoroTimer.maxPeriodMinutes;
     }
 
-    public int getMaxSessionMinutes() {
-        return PomodoroTimer.maxSessionMinutes;
-    }
-
-    public int getMinSessionMinutes() {
-        return PomodoroTimer.minSessionMinutes;
+    public int getMinPeriodMinutes() {
+        return PomodoroTimer.minPeriodMinutes;
     }
 
     public int getMaxNumSessions() {
         return PomodoroTimer.maxNumSessions;
     }
 
-    public void startNewTimer() {
-        // TODO: Make this not hard coded
-        long duration = TimeUnit.MINUTES.toMillis(2);
-        initTimer(duration);
-        this.currTimer.start();
-    }
-
     public void resumeTimer() {
-        initTimer(this.millisecondsRemaining);
-        this.currTimer.start();
+        this.currSession.resumeTimer();
     }
 
-    private void initTimer(long duration) {
+    private CountDownTimer initTimer(long periodLengthMillis) {
 
+        final int MILLISECONDS_IN_SECOND = 1000;
         PomodoroTimerController pomodoroController = this.pomodoroTimerController;
         PomodoroTimerManager currManager = this;
-        final int MILLISECONDS_IN_SECOND = 1000;
 
-        this.currTimer = new CountDownTimer(duration, MILLISECONDS_IN_SECOND) {
+        return new CountDownTimer(periodLengthMillis,
+                MILLISECONDS_IN_SECOND) {
             @Override
             public void onFinish() {
-                //TODO: Set up notification system
+                currManager.periodComplete();
             }
 
             @Override
@@ -66,21 +55,55 @@ public class PomodoroTimerManager {
                         - TimeUnit.MINUTES.toSeconds(minutes);
                 // Alert model and manager that the time remaining has changed
                 pomodoroController.updateTimer(minutes, seconds);
-                currManager.updateMilliseconds(millisUntilFinished);
             }
         };
     }
 
-    public void createNewSession() {
+    public void createNewSession(int workLengthMinutes, int breakLengthMinutes, int numSessions) {
 
+        CountDownTimer newTimer = initTimer(TimeUnit.MINUTES.toMillis(workLengthMinutes));
+
+        this.currSession = new PomodoroTimer(breakLengthMinutes,
+                                                        workLengthMinutes, newTimer, numSessions);
+        this.currSession.beginWork(newTimer);
     }
 
-    public void updateMilliseconds(long millisecondsRemaining) {
-        this.millisecondsRemaining = millisecondsRemaining;
+    public void periodComplete() {
+        if (this.currSession.isOnWorkPeriod()) {
+            CountDownTimer newTimer = initTimer(TimeUnit.MINUTES.toMillis(this.currSession.getBreakLengthMinutes()));
+            this.currSession.beginBreak(newTimer);
+            this.pomodoroTimerController.updatePeriod(false);
+        }
+        else if (!this.currSession.completedAllSessions()) {
+            // If a break period has just ended and another session is left, start a new timer
+            CountDownTimer newTimer = initTimer(TimeUnit.MINUTES.toMillis(this.currSession.getWorkLengthMinutes()));
+            this.currSession.beginWork(newTimer);
+            this.pomodoroTimerController.updatePeriod(true);
+        }
+        else {
+            stopTimer();
+        }
+    }
+
+    public void pauseTimer(String timeRemaining) {
+
+        if (!timeRemaining.matches("\\d{1,2}:\\d{2}")) {
+            throw new IllegalArgumentException("Pomodoro timer must be in the format mm:ss or m:ss");
+        }
+
+        String[] timeUnits = timeRemaining.split(String.valueOf(R.string.TimeSeparator));
+        int minutes = Integer.parseInt(timeUnits[0]);
+        int seconds = Integer.parseInt(timeUnits[1]);
+
+        CountDownTimer newTimer = initTimer(TimeUnit.MINUTES.toMillis(minutes)
+                                                        + TimeUnit.SECONDS.toMillis(seconds));
+
+        this.currSession.resetTimer(newTimer);
+
     }
 
     public void stopTimer() {
-        this.currTimer.cancel();
+        AppManager.beginPomodoroTimerCreationActivity();
     }
 
     public void pomodoroTimerControllerInactive() {

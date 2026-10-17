@@ -3,7 +3,6 @@ package presentation;
 import android.view.View;
 import android.widget.ImageButton;
 
-import domain.PomodoroTimer;
 import logic.PomodoroTimerManager;
 
 public class PomodoroTimerCreationController {
@@ -19,21 +18,24 @@ public class PomodoroTimerCreationController {
     public void setUpListeners(ImageButton createSessionButton) {
 
         PomodoroTimerManager pomodoroManager = this.pomodoroTimerManager;
+        PomodoroTimerCreationModel creationModel = this.pomodoroTimerCreationModel;
 
         createSessionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                pomodoroManager.createNewSession();
+                pomodoroManager.createNewSession(creationModel.getWorkSessionMinutes(),
+                                                 creationModel.getBreakSessionMinutes(),
+                                                 creationModel.getNumSessions());
             }
         });
     }
 
-    public int getMaxSessionMinutes() {
-        return this.pomodoroTimerManager.getMaxSessionMinutes();
+    public int getMaxPeriodMinutes() {
+        return this.pomodoroTimerManager.getMaxPeriodMinutes();
     }
 
-    public int getMinSessionMinutes() {
-        return this.pomodoroTimerManager.getMinSessionMinutes();
+    public int getMinPeriodMinutes() {
+        return this.pomodoroTimerManager.getMinPeriodMinutes();
     }
 
     public int getMaxNumSessions() {

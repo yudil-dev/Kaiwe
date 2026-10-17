@@ -30,12 +30,7 @@ public class PomodoroTimerController {
         startButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (pomodoroModel.hasActiveSession()) {
-                    pomodoroManager.resumeTimer();
-                }
-                else {
-                    pomodoroManager.startNewTimer();
-                }
+                pomodoroManager.resumeTimer();
                 pomodoroModel.displayRunningTimer();
             }
         });
@@ -44,15 +39,14 @@ public class PomodoroTimerController {
             @Override
             public void onClick(View v) {
                 pomodoroManager.stopTimer();
-                pomodoroModel.displayPausedTimer(true);
             }
         });
 
         pauseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                pomodoroManager.stopTimer();
-                pomodoroModel.displayPausedTimer(false);
+                String timeRemaining = pomodoroModel.displayPausedTimer();
+                pomodoroManager.pauseTimer(timeRemaining);
             }
         });
     }
@@ -66,5 +60,9 @@ public class PomodoroTimerController {
     public void modelInactive() {
         this.pomodoroTimerModel = null;
         this.pomodoroTimerManager.pomodoroTimerControllerInactive();
+    }
+
+    public void updatePeriod(boolean workPeriod) {
+        this.pomodoroTimerModel.updatePeriod(workPeriod);
     }
 }

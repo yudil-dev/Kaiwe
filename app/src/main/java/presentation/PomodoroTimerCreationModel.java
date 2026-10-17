@@ -1,17 +1,10 @@
 package presentation;
 
 import android.os.Bundle;
-import android.view.View;
-import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.NumberPicker;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
@@ -25,15 +18,38 @@ public class PomodoroTimerCreationModel extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pomodoro_timer_creation_view);
 
+        AppManager.setContext(this);
         this.pomodoroTimerCreationController = AppManager.setPomodoroTimerCreationActivity(this);
 
+        NumberPicker workSessionMinutes = findViewById(R.id.numberPickerWorkSessionInput);
+        workSessionMinutes.setMinValue(this.pomodoroTimerCreationController.getMinPeriodMinutes());
+        workSessionMinutes.setMaxValue(this.pomodoroTimerCreationController.getMaxPeriodMinutes());
+
+        NumberPicker breakSessionMinutes = findViewById(R.id.numberPickerBreakSessionInput);
+        breakSessionMinutes.setMinValue(this.pomodoroTimerCreationController.getMinPeriodMinutes());
+        breakSessionMinutes.setMaxValue(this.pomodoroTimerCreationController.getMaxPeriodMinutes());
+
+        NumberPicker numSessions = findViewById(R.id.numberPickerNumberSessionsInput);
+        numSessions.setMinValue(1);
+        numSessions.setMaxValue(this.pomodoroTimerCreationController.getMaxNumSessions());
     }
 
     public ImageButton getCreateTimerButton() {
         return findViewById(R.id.imageButtonCreateTimer);
     }
 
-//    public int getWorkSessionMinutes() {
-//        //return findViewById(R.id.numberPickerNumberSessionsInput).get
-//    }
+    public int getWorkSessionMinutes() {
+        NumberPicker numberPicker = findViewById(R.id.numberPickerWorkSessionInput);
+        return numberPicker.getValue();
+    }
+    public int getBreakSessionMinutes() {
+        NumberPicker numberPicker = findViewById(R.id.numberPickerBreakSessionInput);
+        return numberPicker.getValue();
+    }
+
+    public int getNumSessions() {
+        NumberPicker numberPicker = findViewById(R.id.numberPickerNumberSessionsInput);
+        return numberPicker.getValue();
+    }
+
 }

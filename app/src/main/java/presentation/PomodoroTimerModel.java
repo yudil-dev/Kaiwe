@@ -15,13 +15,13 @@ import comp3350.kaiwe.R;
 public class PomodoroTimerModel extends AppCompatActivity {
 
     private PomodoroTimerController pomodoroTimerController;
-    private boolean hasActiveSession;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pomodoro_timer_view);
 
+        AppManager.setContext(this);
         this.pomodoroTimerController = AppManager.setPomodoroTimerActivity(this);
     }
 
@@ -58,27 +58,35 @@ public class PomodoroTimerModel extends AppCompatActivity {
         timerTextView.setText(updatedTime);
     }
 
+    public void updatePeriod(boolean workPeriod) {
+        TextView pomodoroHeader = findViewById(R.id.textViewPomodoroHeader);
+
+        if (workPeriod) {
+            pomodoroHeader.setText(R.string.PomodoroWorkHeader);
+            findViewById(R.id.main).setBackgroundColor(getResources().getColor(R.color.breakPeriod, null));
+        }
+        else {
+            findViewById(R.id.main).setBackgroundColor(getResources().getColor(R.color.mainBackground, null));
+            pomodoroHeader.setText(R.string.PomodoroBreakHeader);
+        }
+    }
+
     public void displayRunningTimer() {
         ImageButton startButton = findViewById(R.id.imageButtonPomodoroStart);
         ImageButton pauseButton = findViewById(R.id.imageButtonPomodoroPause);
 
         startButton.setVisibility(INVISIBLE);
         pauseButton.setVisibility(VISIBLE);
-        this.hasActiveSession = true;
     }
 
-    public void displayPausedTimer(boolean sessionCancelled) {
+    public String displayPausedTimer() {
         ImageButton startButton = findViewById(R.id.imageButtonPomodoroStart);
         ImageButton pauseButton = findViewById(R.id.imageButtonPomodoroPause);
 
         pauseButton.setVisibility(INVISIBLE);
         startButton.setVisibility(VISIBLE);
-        this.hasActiveSession = !sessionCancelled;
+
+        TextView countDownView = findViewById(R.id.textViewPomodoroCountDown);
+        return countDownView.getText().toString();
     }
-
-    public boolean hasActiveSession() {
-        return this.hasActiveSession;
-    }
-
-
 }
