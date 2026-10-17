@@ -23,18 +23,22 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+
     <TextView
         android:id="@+id/textViewTimerWorkSession"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="76dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="88dp"
         android:fontFamily="@font/quicksand"
         android:gravity="center_vertical|end"
         android:includeFontPadding="false"
         android:text="@string/WorkSessionLabel"
+        android:textColor="#FFFFFF"
         android:textSize="24sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.187"
+        app:layout_constraintHorizontal_bias="0.004"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textViewCreateTimerHeader" />
 
@@ -42,59 +46,66 @@
         android:id="@+id/textViewTimerBreakSession"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="72dp"
+        android:layout_marginTop="84dp"
+        android:layout_marginEnd="40dp"
         android:fontFamily="@font/quicksand"
         android:includeFontPadding="false"
         android:text="@string/BreakSessionLabel"
-        android:textAlignment="textEnd"
+        android:textAlignment="textStart"
+        android:textColor="#FFFFFF"
         android:textSize="24sp"
-        app:layout_constraintEnd_toEndOf="@+id/textViewTimerWorkSession"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toStartOf="@+id/textViewTimerWorkSession"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textViewTimerWorkSession" />
 
     <TextView
         android:id="@+id/textViewTimerNumberSessions"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="72dp"
+        android:layout_marginTop="84dp"
         android:fontFamily="@font/quicksand"
         android:includeFontPadding="false"
         android:text="@string/NumberSessionsLabel"
         android:textAlignment="textEnd"
+        android:textColor="#FFFFFF"
         android:textSize="24sp"
-        app:layout_constraintEnd_toEndOf="@+id/textViewTimerBreakSession"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/textViewTimerWorkSession"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textViewTimerBreakSession" />
-
 
     <NumberPicker
         android:id="@+id/numberPickerWorkSessionInput"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="45dp"
         android:backgroundTint="#FFFFFF"
         android:foregroundTint="#FFFFFF"
         android:gravity="center"
         app:layout_constraintBottom_toBottomOf="@+id/textViewTimerWorkSession"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.447"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toEndOf="@+id/textViewTimerWorkSession"
         app:layout_constraintTop_toTopOf="@+id/textViewTimerWorkSession"
-        app:layout_constraintVertical_bias=".5" />
+        app:layout_constraintVertical_bias="0.5" />
 
     <NumberPicker
         android:id="@+id/numberPickerBreakSessionInput"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="68dp"
+        android:layout_marginEnd="45dp"
         android:backgroundTint="#FFFFFF"
         android:foregroundTint="#FFFFFF"
         android:gravity="center"
         app:layout_constraintBottom_toBottomOf="@+id/textViewTimerBreakSession"
-        app:layout_constraintEnd_toEndOf="@+id/numberPickerWorkSessionInput"
-        app:layout_constraintStart_toStartOf="@+id/numberPickerWorkSessionInput"
-        app:layout_constraintTop_toTopOf="@+id/textViewTimerBreakSession"
-        app:layout_constraintVertical_bias="0.466" />
+        app:layout_constraintEnd_toStartOf="@+id/textViewTimerBreakSession"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/textViewTimerBreakSession" />
 
     <NumberPicker
         android:id="@+id/numberPickerNumberSessionsInput"
@@ -104,19 +115,19 @@
         android:foregroundTint="#FFFFFF"
         android:gravity="center"
         app:layout_constraintBottom_toBottomOf="@+id/textViewTimerNumberSessions"
-        app:layout_constraintEnd_toEndOf="@+id/numberPickerBreakSessionInput"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="@+id/numberPickerBreakSessionInput"
+        app:layout_constraintEnd_toEndOf="@+id/numberPickerWorkSessionInput"
+        app:layout_constraintStart_toStartOf="@+id/numberPickerWorkSessionInput"
         app:layout_constraintTop_toTopOf="@+id/textViewTimerNumberSessions" />
 
     <ImageButton
         android:id="@+id/imageButtonCreateTimer"
         android:layout_width="84dp"
         android:layout_height="80dp"
+        android:layout_marginTop="8dp"
         android:background="@android:color/transparent"
         android:contentDescription="@string/PomodoroCreateIcon"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.951"
+        app:layout_constraintHorizontal_bias="0.874"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/numberPickerNumberSessionsInput"
         app:srcCompat="@drawable/play_icon"

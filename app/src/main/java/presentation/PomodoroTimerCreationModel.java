@@ -21,17 +21,25 @@ public class PomodoroTimerCreationModel extends AppCompatActivity {
         AppManager.setContext(this);
         this.pomodoroTimerCreationController = AppManager.setPomodoroTimerCreationActivity(this);
 
+        int minPeriodMinutes = this.pomodoroTimerCreationController.getMinPeriodMinutes();
+        int maxPeriodMinutes = this.pomodoroTimerCreationController.getMaxPeriodMinutes();
+        int maxNumSessions = this.pomodoroTimerCreationController.getMaxNumSessions();
+
         NumberPicker workSessionMinutes = findViewById(R.id.numberPickerWorkSessionInput);
-        workSessionMinutes.setMinValue(this.pomodoroTimerCreationController.getMinPeriodMinutes());
-        workSessionMinutes.setMaxValue(this.pomodoroTimerCreationController.getMaxPeriodMinutes());
+        workSessionMinutes.setMinValue(minPeriodMinutes);
+        workSessionMinutes.setMaxValue(maxPeriodMinutes);
+        // Set the default value to the middle of the range
+        workSessionMinutes.setValue((maxPeriodMinutes + minPeriodMinutes) / 2);
 
         NumberPicker breakSessionMinutes = findViewById(R.id.numberPickerBreakSessionInput);
-        breakSessionMinutes.setMinValue(this.pomodoroTimerCreationController.getMinPeriodMinutes());
-        breakSessionMinutes.setMaxValue(this.pomodoroTimerCreationController.getMaxPeriodMinutes());
+        breakSessionMinutes.setMinValue(minPeriodMinutes);
+        breakSessionMinutes.setMaxValue(maxPeriodMinutes);
+        breakSessionMinutes.setValue((maxPeriodMinutes + minPeriodMinutes) / 2);
 
         NumberPicker numSessions = findViewById(R.id.numberPickerNumberSessionsInput);
         numSessions.setMinValue(1);
-        numSessions.setMaxValue(this.pomodoroTimerCreationController.getMaxNumSessions());
+        numSessions.setMaxValue(maxNumSessions);
+        breakSessionMinutes.setValue((maxNumSessions + 1) / 2);
     }
 
     public ImageButton getCreateTimerButton() {

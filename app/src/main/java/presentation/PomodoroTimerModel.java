@@ -69,10 +69,10 @@ public class PomodoroTimerModel extends AppCompatActivity {
 
         if (workPeriod) {
             pomodoroHeader.setText(R.string.PomodoroWorkHeader);
-            findViewById(R.id.main).setBackgroundColor(getResources().getColor(R.color.breakPeriod, null));
+            findViewById(R.id.main).setBackgroundColor(getResources().getColor(R.color.mainBackground, null));
         }
         else {
-            findViewById(R.id.main).setBackgroundColor(getResources().getColor(R.color.mainBackground, null));
+            findViewById(R.id.main).setBackgroundColor(getResources().getColor(R.color.breakPeriod, null));
             pomodoroHeader.setText(R.string.PomodoroBreakHeader);
         }
     }
