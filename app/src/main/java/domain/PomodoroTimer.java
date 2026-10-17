@@ -14,7 +14,7 @@ public class PomodoroTimer {
     private int sessionsToComplete;
     private boolean onWorkPeriod;
 
-    public PomodoroTimer(int breakLengthMinutes, int workLengthMinutes, CountDownTimer currTimer, int numSessions) {
+    public PomodoroTimer(int breakLengthMinutes, int workLengthMinutes, int numSessions) {
 
         if (breakLengthMinutes < 1 || workLengthMinutes < 1) {
             throw new InvalidPeriodLengthException("Length of break or work periods must be greater than 0.");
@@ -26,13 +26,13 @@ public class PomodoroTimer {
 
         this.breakLengthMinutes = breakLengthMinutes;
         this.workLengthMinutes = workLengthMinutes;
-        this.currTimer = currTimer;
+        this.currTimer = null;
         this.sessionsToComplete = numSessions;
-        this.onWorkPeriod = true;
+        this.onWorkPeriod = false;
     }
 
     public boolean isOnWorkPeriod() {
-        return this.isOnWorkPeriod();
+        return this.onWorkPeriod;
     }
 
     public int getBreakLengthMinutes() {
@@ -66,6 +66,10 @@ public class PomodoroTimer {
     }
 
     public void resumeTimer() {
+        if (this.currTimer == null) {
+            throw new UnsupportedOperationException("Timer cannot be resumed if it has not been started.");
+        }
+
         this.currTimer.start();
     }
 }

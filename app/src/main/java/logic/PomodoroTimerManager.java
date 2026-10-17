@@ -5,10 +5,8 @@ import android.os.CountDownTimer;
 import java.util.concurrent.TimeUnit;
 
 import comp3350.kaiwe.AppManager;
-import comp3350.kaiwe.R;
 import domain.PomodoroTimer;
 import presentation.PomodoroTimerController;
-import presentation.PomodoroTimerCreationController;
 
 public class PomodoroTimerManager {
 
@@ -45,7 +43,7 @@ public class PomodoroTimerManager {
                 MILLISECONDS_IN_SECOND) {
             @Override
             public void onFinish() {
-                currManager.periodComplete();
+                currManager.initiateNewPeriod();
             }
 
             @Override
@@ -61,14 +59,11 @@ public class PomodoroTimerManager {
 
     public void createNewSession(int workLengthMinutes, int breakLengthMinutes, int numSessions) {
 
-        CountDownTimer newTimer = initTimer(TimeUnit.MINUTES.toMillis(workLengthMinutes));
-
-        this.currSession = new PomodoroTimer(breakLengthMinutes,
-                                                        workLengthMinutes, newTimer, numSessions);
-        this.currSession.beginWork(newTimer);
+        AppManager.beginPomodoroTimerActivity();
+        this.currSession = new PomodoroTimer(breakLengthMinutes, workLengthMinutes, numSessions);
     }
 
-    public void periodComplete() {
+    public void initiateNewPeriod() {
         if (this.currSession.isOnWorkPeriod()) {
             CountDownTimer newTimer = initTimer(TimeUnit.MINUTES.toMillis(this.currSession.getBreakLengthMinutes()));
             this.currSession.beginBreak(newTimer);
@@ -91,7 +86,7 @@ public class PomodoroTimerManager {
             throw new IllegalArgumentException("Pomodoro timer must be in the format mm:ss or m:ss");
         }
 
-        String[] timeUnits = timeRemaining.split(String.valueOf(R.string.TimeSeparator));
+        String[] timeUnits = timeRemaining.split(":");
         int minutes = Integer.parseInt(timeUnits[0]);
         int seconds = Integer.parseInt(timeUnits[1]);
 

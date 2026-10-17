@@ -26,6 +26,12 @@ public class PomodoroTimerModel extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        this.pomodoroTimerController.beginSession();
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
 

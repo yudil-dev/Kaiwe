@@ -65,4 +65,8 @@ public class PomodoroTimerController {
     public void updatePeriod(boolean workPeriod) {
         this.pomodoroTimerModel.updatePeriod(workPeriod);
     }
+
+    public void beginSession() {
+        this.pomodoroTimerManager.initiateNewPeriod();
+    }
 }

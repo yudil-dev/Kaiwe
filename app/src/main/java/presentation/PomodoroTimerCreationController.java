@@ -13,12 +13,14 @@ public class PomodoroTimerCreationController {
     public PomodoroTimerCreationController(PomodoroTimerManager pomodoroTimerManager, PomodoroTimerCreationModel pomodoroTimerCreationModel) {
         this.pomodoroTimerManager = pomodoroTimerManager;
         this.pomodoroTimerCreationModel = pomodoroTimerCreationModel;
+        setUpListeners();
     }
 
-    public void setUpListeners(ImageButton createSessionButton) {
+    public void setUpListeners() {
 
         PomodoroTimerManager pomodoroManager = this.pomodoroTimerManager;
         PomodoroTimerCreationModel creationModel = this.pomodoroTimerCreationModel;
+        ImageButton createSessionButton = this.pomodoroTimerCreationModel.getCreateTimerButton();
 
         createSessionButton.setOnClickListener(new View.OnClickListener() {
             @Override
