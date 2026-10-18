@@ -23,6 +23,5 @@ public class MainActivity extends AppCompatActivity {
 
         AppManager.init(this);
         AppManager.beginPomodoroTimerCreationActivity();
-        //AppManager.beginPomodoroTimerActivity();
     }
 }

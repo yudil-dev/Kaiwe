@@ -1,9 +1,9 @@
-package presentation;
+package comp3350.kaiwe.presentation;
 
 import android.view.View;
 import android.widget.ImageButton;
 
-import logic.PomodoroTimerManager;
+import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 public class PomodoroTimerController {
 

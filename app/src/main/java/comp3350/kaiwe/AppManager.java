@@ -3,11 +3,11 @@ package comp3350.kaiwe;
 import android.content.Context;
 import android.content.Intent;
 
-import logic.PomodoroTimerManager;
-import presentation.PomodoroTimerController;
-import presentation.PomodoroTimerCreationController;
-import presentation.PomodoroTimerCreationModel;
-import presentation.PomodoroTimerModel;
+import comp3350.kaiwe.logic.PomodoroTimerManager;
+import comp3350.kaiwe.presentation.PomodoroTimerController;
+import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
+import comp3350.kaiwe.presentation.PomodoroTimerCreationModel;
+import comp3350.kaiwe.presentation.PomodoroTimerModel;
 
 public class AppManager {
 

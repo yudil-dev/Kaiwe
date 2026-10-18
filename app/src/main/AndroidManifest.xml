@@ -22,7 +22,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="presentation.PomodoroTimerModel"
+            android:name=".presentation.PomodoroTimerModel"
             android:exported="false"
             android:windowSoftInputMode="adjustResize">
 <!--            <intent-filter>-->
@@ -37,7 +37,7 @@
             android:resource="@array/preloaded_fonts" />
 
         <activity
-            android:name="presentation.PomodoroTimerCreationModel"
+            android:name=".presentation.PomodoroTimerCreationModel"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
 <!--            <intent-filter>-->

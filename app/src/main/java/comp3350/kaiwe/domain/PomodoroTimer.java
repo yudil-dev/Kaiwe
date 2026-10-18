@@ -1,16 +1,18 @@
-package domain;
+package comp3350.kaiwe.domain;
 
-import android.os.CountDownTimer;
+import comp3350.kaiwe.domain.exceptions.InvalidPeriodLengthException;
+import comp3350.kaiwe.domain.exceptions.InvalidSessionNumberException;
+import comp3350.kaiwe.domain.exceptions.InvalidTimerOperationException;
 
 public class PomodoroTimer {
 
-    public static int maxPeriodMinutes = 20;
-    public static int minPeriodMinutes = 2;
-    public static int maxNumSessions = 5;
+    private static int maxPeriodMinutes = 20;
+    private static int minPeriodMinutes = 2;
+    private static int maxNumSessions = 5;
 
     private int breakLengthMinutes;
     private int workLengthMinutes;
-    private CountDownTimer currTimer;
+    private Timeable currTimer;
     private int sessionsToComplete;
     private boolean onWorkPeriod;
 
@@ -31,6 +33,18 @@ public class PomodoroTimer {
         this.onWorkPeriod = false;
     }
 
+    public static int getMaxPeriodMinutes() {
+        return maxPeriodMinutes;
+    }
+
+    public static int getMinPeriodMinutes() {
+        return minPeriodMinutes;
+    }
+
+    public static int getMaxNumSessions() {
+        return maxNumSessions;
+    }
+
     public boolean isOnWorkPeriod() {
         return this.onWorkPeriod;
     }
@@ -43,13 +57,13 @@ public class PomodoroTimer {
         return this.workLengthMinutes;
     }
 
-    public void beginBreak(CountDownTimer breakTimer) {
+    public void beginBreak(Timeable breakTimer) {
         this.onWorkPeriod = false;
         this.currTimer = breakTimer;
         this.currTimer.start();
     }
 
-    public void beginWork(CountDownTimer workTimer) {
+    public void beginWork(Timeable workTimer) {
         this.onWorkPeriod = true;
         this.currTimer = workTimer;
         this.sessionsToComplete--;
@@ -60,14 +74,14 @@ public class PomodoroTimer {
         return (this.sessionsToComplete == 0);
     }
 
-    public void resetTimer(CountDownTimer freshTimer) {
+    public void resetTimer(Timeable freshTimer) {
         this.currTimer.cancel();
         this.currTimer = freshTimer;
     }
 
     public void resumeTimer() {
         if (this.currTimer == null) {
-            throw new UnsupportedOperationException("Timer cannot be resumed if it has not been started.");
+            throw new InvalidTimerOperationException("Timer cannot be resumed if it has not been started.");
         }
 
         this.currTimer.start();
