@@ -5,6 +5,12 @@ import android.widget.ImageButton;
 
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
+/**
+ * PomodoroTimerController
+ * Responsible for communicating between a model and a manager
+ * regarding a currently active Pomodoro Timer session
+ */
+
 public class PomodoroTimerController {
 
     private PomodoroTimerManager pomodoroTimerManager;
@@ -16,13 +22,9 @@ public class PomodoroTimerController {
         setUpListeners();
     }
 
-    /*
-        Connect all listeners to appropriate implementation
-     */
+    // Connect all listeners to appropriate responsibilities
     public void setUpListeners() {
 
-        PomodoroTimerManager pomodoroManager = this.pomodoroTimerManager;
-        PomodoroTimerModel pomodoroModel = this.pomodoroTimerModel;
         ImageButton startButton = this.pomodoroTimerModel.getStartButton();
         ImageButton stopButton = this.pomodoroTimerModel.getStopButton();
         ImageButton pauseButton = this.pomodoroTimerModel.getPauseButton();
@@ -30,27 +32,31 @@ public class PomodoroTimerController {
         startButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                pomodoroManager.resumeTimer();
-                pomodoroModel.displayRunningTimer();
+                pomodoroTimerManager.resumeTimer();
+                pomodoroTimerModel.displayRunningTimer();
             }
         });
 
         stopButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                pomodoroManager.stopTimer();
+                pomodoroTimerManager.stopTimer();
             }
         });
 
         pauseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String timeRemaining = pomodoroModel.displayPausedTimer();
-                pomodoroManager.pauseTimer(timeRemaining);
+                String timeRemaining = pomodoroTimerModel.displayPausedTimer();
+                pomodoroTimerManager.pauseTimer(timeRemaining);
             }
         });
     }
 
+    /**
+     * @param minutesLeft a long of the minutes left
+     * @param secondsLeft a long of the seconds left
+     */
     public void updateTimer(long minutesLeft, long secondsLeft) {
         if (this.pomodoroTimerModel != null) {
             this.pomodoroTimerModel.updateTimer(minutesLeft, secondsLeft);

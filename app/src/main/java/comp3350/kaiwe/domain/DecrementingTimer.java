@@ -2,6 +2,11 @@ package comp3350.kaiwe.domain;
 
 import android.os.CountDownTimer;
 
+/**
+ * An implementation of the CountDownTimer object
+ * containing timeable characteristics
+ */
+
 public class DecrementingTimer implements Timeable {
 
     private CountDownTimer timer;

@@ -6,6 +6,12 @@ import android.widget.ImageButton;
 import comp3350.kaiwe.domain.PomodoroTimer;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
+/**
+ * PomodoroTimerCreationController
+ * Responsible for communicating between a model and a manager
+ * regarding the creation of a Pomodoro Timer cycle
+ */
+
 public class PomodoroTimerCreationController {
 
     private PomodoroTimerManager pomodoroTimerManager;
@@ -17,18 +23,18 @@ public class PomodoroTimerCreationController {
         setUpListeners();
     }
 
+    // Connect all listeners to appropriate responsibilities
     public void setUpListeners() {
 
-        PomodoroTimerManager pomodoroManager = this.pomodoroTimerManager;
-        PomodoroTimerCreationModel creationModel = this.pomodoroTimerCreationModel;
         ImageButton createSessionButton = this.pomodoroTimerCreationModel.getCreateTimerButton();
 
         createSessionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                pomodoroManager.createNewSession(new PomodoroTimer(creationModel.getWorkSessionMinutes(),
-                                                 creationModel.getBreakSessionMinutes(),
-                                                 creationModel.getNumSessions()));
+                pomodoroTimerManager.createNewSession(
+                        new PomodoroTimer(pomodoroTimerCreationModel.getWorkSessionMinutes(),
+                            pomodoroTimerCreationModel.getBreakSessionMinutes(),
+                            pomodoroTimerCreationModel.getNumSessions()));
             }
         });
     }

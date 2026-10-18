@@ -4,6 +4,13 @@ import comp3350.kaiwe.domain.exceptions.InvalidPeriodLengthException;
 import comp3350.kaiwe.domain.exceptions.InvalidSessionNumberException;
 import comp3350.kaiwe.domain.exceptions.InvalidTimerOperationException;
 
+/**
+ * PomodoroTimer
+ * A class modeling a timer with work and break period iterations.
+ * Any timer instance will have a set amount of iterations in the timer
+ * lifecycle.
+ */
+
 public class PomodoroTimer {
 
     private static int maxPeriodMinutes = 20;
@@ -16,7 +23,7 @@ public class PomodoroTimer {
     private int sessionsToComplete;
     private boolean onWorkPeriod;
 
-    public PomodoroTimer(int breakLengthMinutes, int workLengthMinutes, int numSessions) {
+    public PomodoroTimer(int workLengthMinutes, int breakLengthMinutes, int numSessions) {
 
         if (breakLengthMinutes < 1 || workLengthMinutes < 1) {
             throw new InvalidPeriodLengthException("Length of break or work periods must be greater than 0.");
@@ -57,12 +64,21 @@ public class PomodoroTimer {
         return this.workLengthMinutes;
     }
 
+    /**
+     * Initiates a new break period
+     * @param breakTimer a new timer for the break period
+     */
     public void beginBreak(Timeable breakTimer) {
         this.onWorkPeriod = false;
         this.currTimer = breakTimer;
         this.currTimer.start();
     }
 
+    /**
+     * Initiates a new work period, signaling the beginning
+     * of a new session
+     * @param workTimer a new timer for the break period
+     */
     public void beginWork(Timeable workTimer) {
         this.onWorkPeriod = true;
         this.currTimer = workTimer;
@@ -74,16 +90,27 @@ public class PomodoroTimer {
         return (this.sessionsToComplete == 0);
     }
 
+    /**
+     * Concludes the iteration of the current timer, and
+     * replaces it with a new one
+     * @param freshTimer a timer to replace the old running one
+     */
     public void resetTimer(Timeable freshTimer) {
         this.currTimer.cancel();
         this.currTimer = freshTimer;
     }
 
+    public void stopTimer() {
+        this.currTimer.cancel();
+    }
+
+    /**
+     * Given that a timer is currently active, begin its counting
+     */
     public void resumeTimer() {
         if (this.currTimer == null) {
             throw new InvalidTimerOperationException("Timer cannot be resumed if it has not been started.");
         }
-
         this.currTimer.start();
     }
 }

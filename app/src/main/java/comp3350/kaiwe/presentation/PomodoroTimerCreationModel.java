@@ -12,6 +12,12 @@ import androidx.core.view.WindowInsetsCompat;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 
+/**
+ * PomodoroTimerCreationModel
+ * Responsible for communicating the state of the user's creation
+ * of a Pomodoro Timer cycle
+ */
+
 public class PomodoroTimerCreationModel extends AppCompatActivity {
 
     private PomodoroTimerCreationController pomodoroTimerCreationController;
@@ -33,20 +39,22 @@ public class PomodoroTimerCreationModel extends AppCompatActivity {
         int maxPeriodMinutes = this.pomodoroTimerCreationController.getMaxPeriodMinutes();
         int maxNumSessions = this.pomodoroTimerCreationController.getMaxNumSessions();
 
+        // Set upper and lower bounds of number pickers
         NumberPicker workSessionMinutes = findViewById(R.id.numberPickerWorkSessionInput);
         workSessionMinutes.setMinValue(minPeriodMinutes);
         workSessionMinutes.setMaxValue(maxPeriodMinutes);
-        // Set the default value to the middle of the range
-        workSessionMinutes.setValue((maxPeriodMinutes + minPeriodMinutes) / 2);
 
         NumberPicker breakSessionMinutes = findViewById(R.id.numberPickerBreakSessionInput);
         breakSessionMinutes.setMinValue(minPeriodMinutes);
         breakSessionMinutes.setMaxValue(maxPeriodMinutes);
-        breakSessionMinutes.setValue((maxPeriodMinutes + minPeriodMinutes) / 2);
 
         NumberPicker numSessions = findViewById(R.id.numberPickerNumberSessionsInput);
         numSessions.setMinValue(1);
         numSessions.setMaxValue(maxNumSessions);
+
+        // Set the default value to the middle of the range
+        workSessionMinutes.setValue((maxPeriodMinutes + minPeriodMinutes) / 2);
+        breakSessionMinutes.setValue((maxPeriodMinutes + minPeriodMinutes) / 2);
         numSessions.setValue((maxNumSessions + 1) / 2);
     }
 
@@ -67,5 +75,4 @@ public class PomodoroTimerCreationModel extends AppCompatActivity {
         NumberPicker numberPicker = findViewById(R.id.numberPickerNumberSessionsInput);
         return numberPicker.getValue();
     }
-
 }

@@ -8,13 +8,23 @@ import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.domain.DecrementingTimer;
 import comp3350.kaiwe.domain.PomodoroTimer;
 import comp3350.kaiwe.domain.Timeable;
+import comp3350.kaiwe.logic.exceptions.InvalidTimerFormatException;
 import comp3350.kaiwe.presentation.PomodoroTimerController;
+
+/**
+ * PomodoroTimerManager
+ * Responsible for coordinating the logic related to the actions
+ * of the Pomodoro Timer feature
+ */
 
 public class PomodoroTimerManager {
 
     private PomodoroTimerController pomodoroTimerController;
     private PomodoroTimer currSession;
 
+    /**
+     * @param pomodoroTimerController a Controller for the timer display
+     */
     public void setPomodoroTimerController(PomodoroTimerController pomodoroTimerController) {
         this.pomodoroTimerController = pomodoroTimerController;
     }
@@ -31,15 +41,27 @@ public class PomodoroTimerManager {
         return PomodoroTimer.getMaxNumSessions();
     }
 
+    /**
+     * Commences a new Pomodoro cycle
+     * @param newTimer a timer for a brand new session
+     */
     public void createNewSession(PomodoroTimer newTimer) {
         initiateTimerTransition();
         this.currSession = newTimer;
     }
 
+    /**
+     * Transitions the focus to pomodoro running
+     */
     public void initiateTimerTransition() {
         AppManager.beginPomodoroTimerActivity();
     }
 
+    /**
+     * Creates a new Timeable object of a given length
+     * @param periodLengthMillis the length of the timer to create
+     * @return an object that is Timeable
+     */
     public Timeable initTimer(long periodLengthMillis) {
 
         final int MILLISECONDS_IN_SECOND = 1000;
@@ -52,6 +74,10 @@ public class PomodoroTimerManager {
                 timerUpdated(millisUntilFinished);}});
     }
 
+    /**
+     * Alerts controller of changed remaining period time
+     * @param millisRemaining the updated period time
+     */
     public void timerUpdated(long millisRemaining) {
         long minutes = TimeUnit.MILLISECONDS.toMinutes(millisRemaining);
 
@@ -60,14 +86,18 @@ public class PomodoroTimerManager {
                         - TimeUnit.MINUTES.toSeconds(minutes));
     }
 
+    /**
+     * Prompts the beginning of a new period based on the state of
+     * the session
+     */
     public void initiateNewPeriod() {
         if (this.currSession.isOnWorkPeriod()) {
             this.currSession.beginBreak(initTimer(TimeUnit.MINUTES.toMillis(
                                                     this.currSession.getBreakLengthMinutes())));
             this.pomodoroTimerController.updatePeriod(false);
         }
+        // If a break period has just ended and another session is left, start a new timer
         else if (!this.currSession.completedAllSessions()) {
-            // If a break period has just ended and another session is left, start a new timer
             this.currSession.beginWork(initTimer(TimeUnit.MINUTES.toMillis(
                                                     this.currSession.getWorkLengthMinutes())));
             this.pomodoroTimerController.updatePeriod(true);
@@ -77,6 +107,10 @@ public class PomodoroTimerManager {
         }
     }
 
+    /**
+     * Parses the time remaining and creates a fresh timer with the remaining time
+     * @param timeRemaining a String of format mm:ss or m:ss with the remaining period time
+     */
     public void pauseTimer(String timeRemaining) {
 
         if (!timeRemaining.matches("\\d{1,2}:\\d{2}")) {
@@ -95,8 +129,10 @@ public class PomodoroTimerManager {
         this.currSession.resumeTimer();
     }
 
+    // Transition out of the currently running timer
     public void stopTimer() {
         AppManager.beginPomodoroTimerCreationActivity();
+        this.currSession.stopTimer();
     }
 
     public void pomodoroTimerControllerInactive() {

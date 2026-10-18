@@ -15,6 +15,12 @@ import androidx.core.view.WindowInsetsCompat;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 
+/**
+ * PomodoroTimerModel
+ * Responsible for communicating the state of the user's interaction
+ * with a Pomodoro Timer cycle
+ */
+
 public class PomodoroTimerModel extends AppCompatActivity {
 
     private PomodoroTimerController pomodoroTimerController;
@@ -57,6 +63,11 @@ public class PomodoroTimerModel extends AppCompatActivity {
         return findViewById(R.id.imageButtonPomodoroPause);
     }
 
+    /**
+     * Updates the state of the time with appropriate formatting
+     * @param minutesLeft a long of the minutes left
+     * @param secondsLeft a long of the seconds left
+     */
     public void updateTimer(long minutesLeft, long secondsLeft) {
         TextView timerTextView = findViewById(R.id.textViewPomodoroCountDown);
         String seconds = "" + secondsLeft;
@@ -66,11 +77,14 @@ public class PomodoroTimerModel extends AppCompatActivity {
             seconds = "0" + secondsLeft;
         }
 
-        String updatedTime = minutesLeft + getResources().getString(R.string.TimeSeparator)
-                                        + seconds;
+        String updatedTime = minutesLeft + getResources().getString(R.string.TimeSeparator) + seconds;
         timerTextView.setText(updatedTime);
     }
 
+    /**
+     * Updates visual elements to reflect the current session state
+     * @param workPeriod a boolean indicating the state of the session
+     */
     public void updatePeriod(boolean workPeriod) {
         TextView pomodoroHeader = findViewById(R.id.textViewPomodoroHeader);
 
@@ -84,6 +98,7 @@ public class PomodoroTimerModel extends AppCompatActivity {
         }
     }
 
+    // Updates the button states to show an active timer
     public void displayRunningTimer() {
         ImageButton startButton = findViewById(R.id.imageButtonPomodoroStart);
         ImageButton pauseButton = findViewById(R.id.imageButtonPomodoroPause);
@@ -92,6 +107,7 @@ public class PomodoroTimerModel extends AppCompatActivity {
         pauseButton.setVisibility(VISIBLE);
     }
 
+    // Updates the button states to show a halted timer
     public String displayPausedTimer() {
         ImageButton startButton = findViewById(R.id.imageButtonPomodoroStart);
         ImageButton pauseButton = findViewById(R.id.imageButtonPomodoroPause);
