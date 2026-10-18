@@ -2,6 +2,7 @@ package comp3350.kaiwe.model;
 
 import java.util.ArrayList;
 
+import comp3350.kaiwe.model.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.model.exceptions.EmptyPromptException;
 
 public class Deck {
@@ -54,7 +55,7 @@ public class Deck {
      * @param answer Answer to prompt
      * @throws EmptyPromptException If Prompt is empty
      */
-    public void addCard(String prompt, String answer) throws EmptyPromptException {
+    public void addCard(String prompt, String answer) throws EmptyPromptException, EmptyAnswerException {
         FlashCard newCard = new FlashCard(prompt, answer);
         cards.add(newCard);
     }
@@ -66,7 +67,7 @@ public class Deck {
      * @param newAnswer New answer for the prompt
      * @throws EmptyPromptException If newPrompt is empty
      */
-    public void editCard(FlashCard card, String newPrompt, String newAnswer) throws EmptyPromptException{
+    public void editCard(FlashCard card, String newPrompt, String newAnswer) throws EmptyPromptException, EmptyAnswerException {
         card.setPrompt(newPrompt);
         card.setAnswer(newAnswer);
     }

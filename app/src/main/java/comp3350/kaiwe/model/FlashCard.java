@@ -1,5 +1,6 @@
 package comp3350.kaiwe.model;
 
+import comp3350.kaiwe.model.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.model.exceptions.EmptyPromptException;
 
 /**
@@ -19,9 +20,12 @@ public class FlashCard {
      * @param answer Definition of said term or answer to said question.
      * @throws EmptyPromptException if there is prompt field is empty.
      */
-    public FlashCard(String prompt, String answer) throws EmptyPromptException{
+    public FlashCard(String prompt, String answer) throws EmptyPromptException, EmptyAnswerException{
         if (prompt.isEmpty()){
             throw new EmptyPromptException();
+        }
+        if (answer.isEmpty()){
+            throw new EmptyAnswerException();
         }
         this.prompt = prompt;
         this.answer = answer;
@@ -31,7 +35,15 @@ public class FlashCard {
         return answer;
     }
 
-    public void setAnswer(String answer) {
+    /**
+     * Setter method to alter an answer
+     * @param answer
+     * @throws EmptyAnswerException if the new answer is empty
+     */
+    public void setAnswer(String answer) throws EmptyAnswerException{
+        if(answer.isEmpty()){
+            throw new EmptyAnswerException();
+        }
         this.answer = answer;
     }
 
