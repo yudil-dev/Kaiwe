@@ -16,7 +16,7 @@ public class FlashCardTest {
         } catch(EmptyPromptException epe) {
             fail("Prompt was not passed-in correctly.");
         } catch(EmptyAnswerException eae) {
-            fail("Answer was not set correctly.");
+            fail("Answer was not passed-in correctly.");
         }
     }
 
@@ -28,7 +28,7 @@ public class FlashCardTest {
         }catch(EmptyPromptException epe) {
             fail("Prompt was not passed-in correctly.");
         } catch(EmptyAnswerException eae) {
-            fail("Answer was not set correctly.");
+            fail("Answer was not passed-in correctly.");
         }
     }
 }
