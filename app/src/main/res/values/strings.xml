@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Kaiwe</string>
+    <string name="reveal_answer">Reveal Answer</string>
+    <string name="study">Study</string>
 </resources>
