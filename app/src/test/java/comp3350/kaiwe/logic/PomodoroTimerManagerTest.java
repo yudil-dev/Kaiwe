@@ -118,7 +118,7 @@ public class PomodoroTimerManagerTest {
             assertFalse(this.timerRunning);
         }
         catch (Exception e) {
-            fail();
+            fail("Pausing the timer should not throw an exception with a valid input");
         }
     }
 
@@ -155,7 +155,7 @@ public class PomodoroTimerManagerTest {
             assertTrue(this.timerRunning);
         }
         catch (Exception e) {
-            fail();
+            fail("Pausing the timer should not throw an exception with a valid input");
         }
     }
 
@@ -218,9 +218,5 @@ public class PomodoroTimerManagerTest {
 
         assertEquals(millisInput, TimeUnit.MINUTES.toMillis(timeLeft[0])
                         + TimeUnit.SECONDS.toMillis(timeLeft[1]));
-    }
-
-    @Test
-    public void pomodoroTimerControllerInactive() {
     }
 }
