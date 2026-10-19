@@ -1,4 +1,4 @@
-package comp3350.kaiwe.objects;
+package comp3350.kaiwe.objects.category;
 
 public interface Category {
     String getCategory();

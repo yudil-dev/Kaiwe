@@ -2,8 +2,7 @@ package comp3350.kaiwe.objects;
 
 import java.util.ArrayList;
 
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.objects.category.Category;
 
 public class Deck {
 
