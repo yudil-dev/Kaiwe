@@ -1,7 +1,7 @@
-package comp3350.kaiwe.model;
+package comp3350.kaiwe.objects;
 
-import comp3350.kaiwe.model.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.model.exceptions.EmptyPromptException;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
 /**
  * Class representing a fundamental Flash Card, which consists of a prompt and an answer

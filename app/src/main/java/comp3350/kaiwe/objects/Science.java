@@ -1,4 +1,4 @@
-package comp3350.kaiwe.model;
+package comp3350.kaiwe.objects;
 
 public class Science {
     public String getCategory(){

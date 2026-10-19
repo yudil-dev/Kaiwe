@@ -1,9 +1,9 @@
-package comp3350.kaiwe.model;
+package comp3350.kaiwe.objects;
 
 import java.util.ArrayList;
 
-import comp3350.kaiwe.model.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.model.exceptions.EmptyPromptException;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
 public class Deck {
 
