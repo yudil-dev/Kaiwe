@@ -9,8 +9,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.FlashCardManager;
-import comp3350.kaiwe.model.FlashCard;
 
 public class FlashCardDisplayActivity extends AppCompatActivity implements IFlashCardDisplay {
     private FlashCardDisplayController controller;
