@@ -1,4 +1,4 @@
-package comp3350.kaiwe.domain;
+package comp3350.kaiwe.objects;
 
 import android.os.CountDownTimer;
 

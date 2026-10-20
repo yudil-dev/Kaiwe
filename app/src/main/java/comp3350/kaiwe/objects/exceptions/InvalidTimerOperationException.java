@@ -1,4 +1,4 @@
-package comp3350.kaiwe.domain.exceptions;
+package comp3350.kaiwe.objects.exceptions;
 
 public class InvalidTimerOperationException extends RuntimeException {
     public InvalidTimerOperationException(String message) {

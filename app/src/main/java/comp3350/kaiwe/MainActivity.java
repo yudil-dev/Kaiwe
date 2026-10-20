@@ -21,7 +21,7 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        AppManager.init(this);
-        AppManager.beginPomodoroTimerCreationActivity();
+        AppManagerPomodoro.init(this);
+        AppManagerPomodoro.beginPomodoroTimerCreationActivity();
     }
 }

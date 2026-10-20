@@ -12,7 +12,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.AppManagerPomodoro;
 import comp3350.kaiwe.R;
 
 /**
@@ -35,8 +35,8 @@ public class PomodoroTimerModel extends AppCompatActivity {
             return insets;
         });
 
-        AppManager.setContext(this);
-        this.pomodoroTimerController = AppManager.setPomodoroTimerActivity(this);
+        AppManagerPomodoro.setContext(this);
+        this.pomodoroTimerController = AppManagerPomodoro.setPomodoroTimerActivity(this);
     }
 
     @Override

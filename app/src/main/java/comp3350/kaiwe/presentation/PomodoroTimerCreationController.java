@@ -3,7 +3,7 @@ package comp3350.kaiwe.presentation;
 import android.view.View;
 import android.widget.ImageButton;
 
-import comp3350.kaiwe.domain.PomodoroTimer;
+import comp3350.kaiwe.objects.PomodoroTimer;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 /**

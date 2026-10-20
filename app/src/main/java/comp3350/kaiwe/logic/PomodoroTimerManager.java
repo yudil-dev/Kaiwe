@@ -4,10 +4,10 @@ import android.os.CountDownTimer;
 
 import java.util.concurrent.TimeUnit;
 
-import comp3350.kaiwe.AppManager;
-import comp3350.kaiwe.domain.DecrementingTimer;
-import comp3350.kaiwe.domain.PomodoroTimer;
-import comp3350.kaiwe.domain.Timeable;
+import comp3350.kaiwe.AppManagerPomodoro;
+import comp3350.kaiwe.objects.DecrementingTimer;
+import comp3350.kaiwe.objects.PomodoroTimer;
+import comp3350.kaiwe.objects.Timeable;
 import comp3350.kaiwe.logic.exceptions.InvalidTimerFormatException;
 import comp3350.kaiwe.presentation.PomodoroTimerController;
 
@@ -54,7 +54,7 @@ public class PomodoroTimerManager {
      * Transitions the focus to pomodoro running
      */
     public void initiateTimerTransition() {
-        AppManager.beginPomodoroTimerActivity();
+        AppManagerPomodoro.beginPomodoroTimerActivity();
     }
 
     /**
@@ -131,7 +131,7 @@ public class PomodoroTimerManager {
 
     // Transition out of the currently running timer
     public void stopTimer() {
-        AppManager.beginPomodoroTimerCreationActivity();
+        AppManagerPomodoro.beginPomodoroTimerCreationActivity();
         this.currSession.stopTimer();
     }
 

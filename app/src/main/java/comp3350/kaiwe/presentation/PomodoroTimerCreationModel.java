@@ -9,7 +9,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.AppManagerPomodoro;
 import comp3350.kaiwe.R;
 
 /**
@@ -32,8 +32,8 @@ public class PomodoroTimerCreationModel extends AppCompatActivity {
             return insets;
         });
 
-        AppManager.setContext(this);
-        this.pomodoroTimerCreationController = AppManager.setPomodoroTimerCreationActivity(this);
+        AppManagerPomodoro.setContext(this);
+        this.pomodoroTimerCreationController = AppManagerPomodoro.setPomodoroTimerCreationActivity(this);
 
         int minPeriodMinutes = this.pomodoroTimerCreationController.getMinPeriodMinutes();
         int maxPeriodMinutes = this.pomodoroTimerCreationController.getMaxPeriodMinutes();

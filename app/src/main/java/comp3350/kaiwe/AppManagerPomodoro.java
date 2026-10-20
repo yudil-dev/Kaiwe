@@ -15,7 +15,7 @@ import comp3350.kaiwe.presentation.PomodoroTimerModel;
  * and connecting layers
  */
 
-public class AppManager {
+public class AppManagerPomodoro {
 
     private static PomodoroTimerManager pomodoroTimerManager;
     private static Context context;
@@ -25,7 +25,7 @@ public class AppManager {
      */
     public static void init(Context c) {
         setContext(c);
-        AppManager.pomodoroTimerManager = new PomodoroTimerManager();
+        AppManagerPomodoro.pomodoroTimerManager = new PomodoroTimerManager();
     }
 
     /**

@@ -1,8 +1,8 @@
-package comp3350.kaiwe.domain;
+package comp3350.kaiwe.objects;
 
-import comp3350.kaiwe.domain.exceptions.InvalidPeriodLengthException;
-import comp3350.kaiwe.domain.exceptions.InvalidSessionNumberException;
-import comp3350.kaiwe.domain.exceptions.InvalidTimerOperationException;
+import comp3350.kaiwe.objects.exceptions.InvalidPeriodLengthException;
+import comp3350.kaiwe.objects.exceptions.InvalidSessionNumberException;
+import comp3350.kaiwe.objects.exceptions.InvalidTimerOperationException;
 
 /**
  * PomodoroTimer
