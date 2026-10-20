@@ -1,27 +1,30 @@
 package comp3350.kaiwe;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import comp3350.kaiwe.persistence.FlashCardPersistenceStub;
+import comp3350.kaiwe.ui.FlashCardDisplayActivity;
 
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
-        AppManagerPomodoro.init(this);
-        AppManagerPomodoro.beginPomodoroTimerCreationActivity();
+        Button studyButton = findViewById(R.id.study);
+        studyButton.setOnClickListener(v -> openFlashCard());
+    }
+
+    private void openFlashCard() {
+        AppManager.setPersistence(new FlashCardPersistenceStub());
+        AppManager.loadCard();
+
+        Intent intent = new Intent(this, FlashCardDisplayActivity.class);
+        startActivity(intent);
     }
 }
