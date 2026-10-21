@@ -10,6 +10,12 @@ import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationModel;
 import comp3350.kaiwe.presentation.PomodoroTimerModel;
 
+/**
+ * AppManager
+ * Controls the flow of the application through coordinating
+ * and connecting layers
+ */
+
 public class AppManager {
 
     private static IFlashCardPersistence persistence;
@@ -46,6 +52,7 @@ public class AppManager {
         return flashCardManager;
     }
 
+    // Initialize Pomodoro Manager instance
     public static void setPomodoroTimerManager() {
         if (pomodoroTimerManager == null) {
             pomodoroTimerManager = new PomodoroTimerManager();
