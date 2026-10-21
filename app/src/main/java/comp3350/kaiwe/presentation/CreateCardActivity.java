@@ -8,9 +8,6 @@ import android.widget.Spinner;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -29,7 +26,7 @@ public class CreateCardActivity extends AppCompatActivity implements AdapterView
         BottomNavigationView navigationBar = findViewById(R.id.navigationBarCardCreation);
         navigationBar.setSelectedItemId(R.id.nav_manage_cards);
         NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
-                R.id.nav_manage_cards, R.id.nav_pomodoro_timer);
+                R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_manage_cards);
 
         // take the instance of Spinner and apply OnItemSelectedListener on it
         Spinner spin = findViewById(R.id.spinner);
@@ -49,11 +46,6 @@ public class CreateCardActivity extends AppCompatActivity implements AdapterView
         spin.setAdapter(ad);
 
         EdgeToEdge.enable(this);
-//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.createCard), (v, insets) -> {
-//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-//            return insets;
-//        });
     }
 
     @Override

@@ -30,9 +30,9 @@
         android:layout_height="wrap_content"
         android:background="@android:color/transparent"
         android:contentDescription="@string/PomodoroStopIcon"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/imageButtonPomodoroPause"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.15"
+        app:layout_constraintHorizontal_bias="0.158"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageViewPomodoroTimerContainer"
         app:layout_constraintVertical_bias="0.0"
@@ -50,21 +50,23 @@
         android:textAllCaps="true"
         android:textSize="48sp"
         android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/navigationBarPomodoroTimer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.100000024" />
 
     <ImageView
         android:id="@+id/imageViewPomodoroTimerContainer"
         android:layout_width="340dp"
         android:layout_height="367dp"
+        android:layout_marginBottom="144dp"
         android:contentDescription="@string/PomodoroTimerContainer"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/navigationBarPomodoroTimer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.492"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textViewPomodoroHeader"
-        app:layout_constraintVertical_bias="0.172"
         app:srcCompat="@drawable/timer_background"
         app:tint="@color/white" />
 
@@ -89,10 +91,12 @@
         android:background="@android:color/transparent"
         android:contentDescription="@string/PomodoroPauseIcon"
         android:visibility="visible"
+        app:layout_constraintBottom_toTopOf="@+id/navigationBarPomodoroTimer"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.726"
+        app:layout_constraintHorizontal_bias="0.721"
         app:layout_constraintStart_toEndOf="@+id/imageButtonPomodoroStop"
         app:layout_constraintTop_toBottomOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintVertical_bias="0.0"
         app:srcCompat="@drawable/pause_icon"
         app:tint="#FFFFFF" />
 

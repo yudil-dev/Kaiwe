@@ -6,9 +6,6 @@ import android.widget.ImageButton;
 import android.widget.NumberPicker;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -29,16 +26,11 @@ public class PomodoroTimerCreationModel extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pomodoro_timer_creation_view);
-//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-//            return insets;
-//        });
 
         BottomNavigationView navigationBar = findViewById(R.id.navigationBarPomodoroCreation);
         navigationBar.setSelectedItemId(R.id.nav_pomodoro_timer);
         NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
-                R.id.nav_manage_cards, R.id.nav_pomodoro_timer);
+                R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_pomodoro_timer);
 
         this.pomodoroTimerCreationController = AppManager.setPomodoroTimerCreationActivity(this);
 

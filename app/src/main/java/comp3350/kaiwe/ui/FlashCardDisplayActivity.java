@@ -27,7 +27,7 @@ public class FlashCardDisplayActivity extends AppCompatActivity implements IFlas
         BottomNavigationView navigationBar = findViewById(R.id.navigationBarPractice);
         navigationBar.setSelectedItemId(R.id.nav_practice);
         NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
-                R.id.nav_manage_cards, R.id.nav_pomodoro_timer);
+                R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_practice);
 
         promptTextView = findViewById(R.id.prompt_text);
         answerTextView = findViewById(R.id.answer_text);

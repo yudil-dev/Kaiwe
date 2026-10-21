@@ -22,7 +22,9 @@ public class PomodoroTimer {
     private Timeable currTimer;
     private int sessionsToComplete;
     private boolean onWorkPeriod;
-    private boolean currentlyRunning;
+    private boolean inProgress;
+    private boolean isPaused;
+    private long millisRemainingInSession;
 
     public PomodoroTimer(int workLengthMinutes, int breakLengthMinutes, int numSessions) {
 
@@ -39,7 +41,9 @@ public class PomodoroTimer {
         this.currTimer = null;
         this.sessionsToComplete = numSessions;
         this.onWorkPeriod = false;
-        this.currentlyRunning = false;
+        this.inProgress = false;
+        this.isPaused = false;
+        this.millisRemainingInSession = 0;
     }
 
     public static int getMaxPeriodMinutes() {
@@ -66,8 +70,16 @@ public class PomodoroTimer {
         return this.workLengthMinutes;
     }
 
-    public boolean isCurrentlyRunning() {
-        return this.currentlyRunning;
+    public long getMillisRemaining()  {
+        return this.millisRemainingInSession;
+    }
+
+    public boolean isInProgress() {
+        return this.inProgress;
+    }
+
+    public boolean isPaused() {
+        return this.isPaused;
     }
 
     /**
@@ -78,7 +90,7 @@ public class PomodoroTimer {
         this.onWorkPeriod = false;
         this.currTimer = breakTimer;
         this.currTimer.start();
-        this.currentlyRunning = true;
+        this.inProgress = true;
     }
 
     /**
@@ -91,7 +103,7 @@ public class PomodoroTimer {
         this.currTimer = workTimer;
         this.sessionsToComplete--;
         this.currTimer.start();
-        this.currentlyRunning = true;
+        this.inProgress = true;
     }
 
     public boolean completedAllSessions() {
@@ -106,12 +118,12 @@ public class PomodoroTimer {
     public void resetTimer(Timeable freshTimer) {
         this.currTimer.cancel();
         this.currTimer = freshTimer;
-        this.currentlyRunning = false;
+        this.isPaused = true;
     }
 
     public void stopTimer() {
         this.currTimer.cancel();
-        this.currentlyRunning = false;
+        this.inProgress = false;
     }
 
     /**
@@ -122,6 +134,10 @@ public class PomodoroTimer {
             throw new InvalidTimerOperationException("Timer cannot be resumed if it has not been started.");
         }
         this.currTimer.start();
-        this.currentlyRunning = true;
+        this.isPaused = false;
+    }
+
+    public void updateTimeLeftInSession(long millisRemaining) {
+        this.millisRemainingInSession = millisRemaining;
     }
 }

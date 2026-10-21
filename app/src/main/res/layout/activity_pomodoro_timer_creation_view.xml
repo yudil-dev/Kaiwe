@@ -19,16 +19,18 @@
         android:textAllCaps="true"
         android:textSize="48sp"
         android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/navigationBarPomodoroCreation"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.100000024" />
 
     <TextView
         android:id="@+id/textViewTimerWorkSession"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="40dp"
-        android:layout_marginTop="72dp"
+        android:layout_marginTop="85dp"
         android:fontFamily="@font/quicksand"
         android:gravity="center_vertical|end"
         android:includeFontPadding="false"
@@ -45,7 +47,7 @@
         android:id="@+id/textViewTimerBreakSession"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="84dp"
+        android:layout_marginTop="96dp"
         android:layout_marginEnd="40dp"
         android:fontFamily="@font/quicksand"
         android:includeFontPadding="false"
@@ -55,7 +57,7 @@
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintHorizontal_bias="0.995"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textViewTimerWorkSession" />
 
@@ -122,12 +124,12 @@
         android:id="@+id/imageButtonCreateTimer"
         android:layout_width="84dp"
         android:layout_height="80dp"
-        android:layout_marginBottom="32dp"
+        android:layout_marginBottom="80dp"
         android:background="@android:color/transparent"
         android:contentDescription="@string/PomodoroCreateIcon"
         app:layout_constraintBottom_toTopOf="@+id/navigationBarPomodoroCreation"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.92"
+        app:layout_constraintHorizontal_bias="0.911"
         app:layout_constraintStart_toStartOf="parent"
         app:srcCompat="@drawable/play_icon"
         app:tint="#FFFFFF" />
