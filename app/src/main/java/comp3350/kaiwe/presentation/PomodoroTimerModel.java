@@ -3,16 +3,16 @@ package comp3350.kaiwe.presentation;
 import static android.view.View.INVISIBLE;
 import static android.view.View.VISIBLE;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import comp3350.kaiwe.AppManagerPomodoro;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 
 /**
@@ -29,14 +29,12 @@ public class PomodoroTimerModel extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pomodoro_timer_view);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        BottomNavigationView navigationBar = findViewById(R.id.navigationBarPomodoroTimer);
+        navigationBar.setSelectedItemId(R.id.nav_pomodoro_timer);
+        NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
+                R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_pomodoro_timer);
 
-        AppManagerPomodoro.setContext(this);
-        this.pomodoroTimerController = AppManagerPomodoro.setPomodoroTimerActivity(this);
+        this.pomodoroTimerController = AppManager.setPomodoroTimerActivity(this);
     }
 
     @Override
@@ -61,6 +59,12 @@ public class PomodoroTimerModel extends AppCompatActivity {
 
     public ImageButton getPauseButton() {
         return findViewById(R.id.imageButtonPomodoroPause);
+    }
+
+    // Transfer to the Pomodoro creation screen
+    public void switchToPomodoroCreation() {
+        Intent intent = new Intent(this, PomodoroTimerCreationModel.class);
+        startActivity(intent);
     }
 
     /**

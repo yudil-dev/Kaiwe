@@ -50,4 +50,12 @@ public class PomodoroTimerCreationController {
     public int getMaxNumSessions() {
         return this.pomodoroTimerManager.getMaxNumSessions();
     }
+
+    public void switchToRunningTimer() {
+        this.pomodoroTimerCreationModel.switchToRunningTimer();
+    }
+
+    public void modelInactive() {
+        this.pomodoroTimerManager.pomodoroTimerCreationControllerInactive();
+    }
 }

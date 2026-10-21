@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_practice"
+        android:icon="@drawable/baseline_note_24"
+        android:title="@string/NavBarPractice" />
+
+    <item
+        android:id="@+id/nav_manage_cards"
+        android:icon="@drawable/outline_add_box_24"
+        android:title="@string/NavBarManageCards" />
+
+    <item
+        android:id="@+id/nav_pomodoro_timer"
+        android:icon="@drawable/outline_alarm_24"
+        android:title="@string/NavBarPomodoro" />
+</menu>

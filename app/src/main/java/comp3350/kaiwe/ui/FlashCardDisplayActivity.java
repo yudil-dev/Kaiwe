@@ -7,8 +7,11 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.presentation.NavigationBarController;
 
 public class FlashCardDisplayActivity extends AppCompatActivity implements IFlashCardDisplay {
     private FlashCardDisplayController controller;
@@ -20,6 +23,11 @@ public class FlashCardDisplayActivity extends AppCompatActivity implements IFlas
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.flashcard_display_activity);
+
+        BottomNavigationView navigationBar = findViewById(R.id.navigationBarPractice);
+        navigationBar.setSelectedItemId(R.id.nav_practice);
+        NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
+                R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_practice);
 
         promptTextView = findViewById(R.id.prompt_text);
         answerTextView = findViewById(R.id.answer_text);

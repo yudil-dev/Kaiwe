@@ -15,21 +15,17 @@ import comp3350.kaiwe.objects.PomodoroTimer;
 import comp3350.kaiwe.objects.Timeable;
 import comp3350.kaiwe.logic.exceptions.InvalidTimerFormatException;
 import comp3350.kaiwe.presentation.PomodoroTimerController;
+import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 
 public class PomodoroTimerManagerTest {
 
     private PomodoroTimerManager pomodoroTimerManager;
     private Boolean timerRunning;
-    private Boolean timerConcluded;
 
     @Before
     public void setUp() {
         this.timerRunning = false;
-        this.timerConcluded = false;
         this.pomodoroTimerManager = new PomodoroTimerManager() {
-            @Override
-            public void initiateTimerTransition() {
-            }
 
             @Override
             public Timeable initTimer(long periodLengthMillis) {
@@ -44,13 +40,9 @@ public class PomodoroTimerManagerTest {
                     }
                 };
             }
-
-            @Override
-            public void stopTimer() {
-                timerConcluded = true;
-            }
         };
 
+        this.pomodoroTimerManager.pomodoroTimerControllerInactive();
         PomodoroTimerController dummyController = new PomodoroTimerController(null, null) {
             @Override
             public void setUpListeners() {
@@ -64,9 +56,24 @@ public class PomodoroTimerManagerTest {
             public void updateTimer(long minutesLeft, long secondsLeft) {
 
             }
+            @Override
+            public void switchToTimerCreation() {
+            }
+        };
+
+        this.pomodoroTimerManager.pomodoroTimerCreationControllerInactive();
+        PomodoroTimerCreationController dummyCreationController = new PomodoroTimerCreationController(null, null) {
+            @Override
+            public void setUpListeners() {
+            }
+
+            @Override
+            public void switchToRunningTimer() {
+            }
         };
 
         this.pomodoroTimerManager.setPomodoroTimerController(dummyController);
+        this.pomodoroTimerManager.setPomodoroTimerCreationController(dummyCreationController);
     }
 
     @Test
@@ -187,13 +194,13 @@ public class PomodoroTimerManagerTest {
 
         this.pomodoroTimerManager.createNewSession(timer);
 
-        assertFalse(this.timerConcluded);
+        this.pomodoroTimerManager.initiateNewPeriod();
+        assertTrue(this.pomodoroTimerManager.isCurrentlyActive());
 
         this.pomodoroTimerManager.initiateNewPeriod();
         this.pomodoroTimerManager.initiateNewPeriod();
-        this.pomodoroTimerManager.initiateNewPeriod();
 
-        assertTrue(this.timerConcluded);
+        assertFalse(this.pomodoroTimerManager.isCurrentlyActive());
     }
 
     @Test
@@ -202,6 +209,7 @@ public class PomodoroTimerManagerTest {
         final long[] timeLeft = {0, 0};
         long millisInput = 90000;
 
+        this.pomodoroTimerManager.pomodoroTimerControllerInactive();
         this.pomodoroTimerManager.setPomodoroTimerController(
                     new PomodoroTimerController(null, null) {
                         @Override
@@ -212,11 +220,83 @@ public class PomodoroTimerManagerTest {
                             timeLeft[0] = minutesLeft;
                             timeLeft[1] = secondsLeft;
                         }
+                        @Override
+                        public void switchToTimerCreation() {
+                        }
                     });
 
+        this.pomodoroTimerManager.createNewSession(new PomodoroTimer(1,1,1));
         this.pomodoroTimerManager.timerUpdated(millisInput);
 
         assertEquals(millisInput, TimeUnit.MINUTES.toMillis(timeLeft[0])
                         + TimeUnit.SECONDS.toMillis(timeLeft[1]));
+    }
+
+    @Test
+    public void currentlyActiveValidity() {
+
+        assertFalse(this.pomodoroTimerManager.isCurrentlyActive());
+
+        this.pomodoroTimerManager.createNewSession(new PomodoroTimer(1,1,1));
+        assertTrue(this.pomodoroTimerManager.isCurrentlyActive());
+    }
+
+    @Test
+    public void renewingSessionStateValidity() {
+        final long[] timeLeft = {0, 0};
+        final long MILLISECONDS_TEST = 90000;
+        final long MINUTES = TimeUnit.MILLISECONDS.toMinutes(MILLISECONDS_TEST);
+        final long SECONDS = TimeUnit.MILLISECONDS.toSeconds(MILLISECONDS_TEST)
+                                - TimeUnit.MINUTES.toSeconds(MINUTES);
+        PomodoroTimer timer = new PomodoroTimer(1,1,1);
+
+        this.pomodoroTimerManager.pomodoroTimerControllerInactive();
+        this.pomodoroTimerManager.setPomodoroTimerController(
+                new PomodoroTimerController(null, null) {
+                    @Override
+                    public void setUpListeners() {
+                    }
+                    @Override
+                    public void updateTimer(long minutesLeft, long secondsLeft) {
+                    }
+                    @Override
+                    public void switchToTimerCreation() {
+                    }
+                    @Override
+                    public void updatePeriod(boolean workPeriod) {
+                    }
+
+                    @Override
+                    public void setPausedState(long minutesLeft, long secondsLeft) {
+                        timeLeft[0] = minutesLeft;
+                        timeLeft[1] = secondsLeft;
+                    }
+
+                });
+
+        // Ensure timer begins properly when it isn't in progress
+        this.pomodoroTimerManager.createNewSession(timer);
+        this.pomodoroTimerManager.renewSession();
+
+        assertTrue(timer.isOnWorkPeriod());
+        assertTrue(timer.isInProgress());
+
+        this.pomodoroTimerManager.timerUpdated(MILLISECONDS_TEST);
+        // Pause timer to trigger other branch of renew timer
+        timer.resetTimer(new Timeable() {
+            @Override
+            public void start() {
+
+            }
+
+            @Override
+            public void cancel() {
+
+            }
+        });
+        this.pomodoroTimerManager.renewSession();
+
+        assertEquals(MINUTES,timeLeft[0]);
+        assertEquals(SECONDS, timeLeft[1]);
     }
 }
