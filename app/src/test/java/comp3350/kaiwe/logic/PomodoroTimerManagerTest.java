@@ -28,7 +28,7 @@ public class PomodoroTimerManagerTest {
         this.timerConcluded = false;
         this.pomodoroTimerManager = new PomodoroTimerManager() {
             @Override
-            public void initiateTimerTransition() {
+            public void beginRunningTimer() {
             }
 
             @Override

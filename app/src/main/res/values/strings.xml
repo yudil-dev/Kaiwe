@@ -7,4 +7,7 @@
     <string name="hint_prompt">Prompt…</string>
     <string name="hint_notes">Notes…</string>
     <string name="hint_answer">Answer…</string>
+    <string name="NavBarPractice">Practice</string>
+    <string name="NavBarManageCards">Add Cards</string>
+    <string name="NavBarPomodoro">Pomodoro</string>
 </resources>

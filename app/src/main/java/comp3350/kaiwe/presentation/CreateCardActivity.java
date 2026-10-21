@@ -1,4 +1,4 @@
-package comp3350.kaiwe;
+package comp3350.kaiwe.presentation;
 
 import android.os.Bundle;
 import android.view.View;
@@ -12,6 +12,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+import comp3350.kaiwe.R;
+
 public class CreateCardActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
 
     // wow, we'll need a way to load these! from! persistence!
@@ -21,6 +25,11 @@ public class CreateCardActivity extends AppCompatActivity implements AdapterView
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_card_creation);
+
+        BottomNavigationView navigationBar = findViewById(R.id.navigationBarCardCreation);
+        navigationBar.setSelectedItemId(R.id.nav_manage_cards);
+        NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
+                R.id.nav_manage_cards, R.id.nav_pomodoro_timer);
 
         // take the instance of Spinner and apply OnItemSelectedListener on it
         Spinner spin = findViewById(R.id.spinner);
@@ -39,13 +48,12 @@ public class CreateCardActivity extends AppCompatActivity implements AdapterView
         // set the ArrayAdapter data on the Spinner which binds data to spinner
         spin.setAdapter(ad);
 
-        // stuff we did in the other method i dunno if we need to keep this
         EdgeToEdge.enable(this);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.createCard), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.createCard), (v, insets) -> {
+//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+//            return insets;
+//        });
     }
 
     @Override

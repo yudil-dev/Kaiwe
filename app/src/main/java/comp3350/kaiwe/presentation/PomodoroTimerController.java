@@ -75,4 +75,8 @@ public class PomodoroTimerController {
     public void beginSession() {
         this.pomodoroTimerManager.initiateNewPeriod();
     }
+
+    public void switchToTimerCreation() {
+        this.pomodoroTimerModel.switchToPomodoroCreation();
+    }
 }

@@ -43,7 +43,7 @@
         android:id="@+id/textViewPomodoroHeader"
         android:layout_width="179dp"
         android:layout_height="68dp"
-        android:layout_marginTop="84dp"
+        android:layout_marginTop="40dp"
         android:fontFamily="@font/quicksand"
         android:text="@string/PomodoroWorkHeader"
         android:textAlignment="center"
@@ -95,5 +95,18 @@
         app:layout_constraintTop_toBottomOf="@+id/imageViewPomodoroTimerContainer"
         app:srcCompat="@drawable/pause_icon"
         app:tint="#FFFFFF" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navigationBarPomodoroTimer"
+        android:layout_width="409dp"
+        android:layout_height="77dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginEnd="1dp"
+        android:layout_marginBottom="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/bottom_nav_menu"
+        app:labelVisibilityMode="unlabeled"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

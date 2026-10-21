@@ -8,28 +8,27 @@
     android:background="@color/mainBackground"
     tools:context=".presentation.PomodoroTimerCreationModel">
 
+
     <TextView
         android:id="@+id/textViewCreateTimerHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="52dp"
+        android:layout_marginTop="32dp"
         android:fontFamily="@font/quicksand"
         android:text="@string/CreateTimerHeader"
         android:textAllCaps="true"
         android:textSize="48sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
 
     <TextView
         android:id="@+id/textViewTimerWorkSession"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="40dp"
-        android:layout_marginTop="88dp"
+        android:layout_marginTop="72dp"
         android:fontFamily="@font/quicksand"
         android:gravity="center_vertical|end"
         android:includeFontPadding="false"
@@ -38,7 +37,7 @@
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.004"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textViewCreateTimerHeader" />
 
@@ -123,14 +122,26 @@
         android:id="@+id/imageButtonCreateTimer"
         android:layout_width="84dp"
         android:layout_height="80dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginBottom="32dp"
         android:background="@android:color/transparent"
         android:contentDescription="@string/PomodoroCreateIcon"
+        app:layout_constraintBottom_toTopOf="@+id/navigationBarPomodoroCreation"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.874"
+        app:layout_constraintHorizontal_bias="0.92"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/numberPickerNumberSessionsInput"
         app:srcCompat="@drawable/play_icon"
         app:tint="#FFFFFF" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navigationBarPomodoroCreation"
+        android:layout_width="409dp"
+        android:layout_height="77dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginEnd="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/bottom_nav_menu"
+        app:labelVisibilityMode="unlabeled"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

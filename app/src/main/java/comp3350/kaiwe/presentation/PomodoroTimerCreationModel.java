@@ -1,5 +1,6 @@
 package comp3350.kaiwe.presentation;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.NumberPicker;
@@ -9,7 +10,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import comp3350.kaiwe.AppManagerPomodoro;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 
 /**
@@ -26,14 +29,18 @@ public class PomodoroTimerCreationModel extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pomodoro_timer_creation_view);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+//            return insets;
+//        });
 
-        AppManagerPomodoro.setContext(this);
-        this.pomodoroTimerCreationController = AppManagerPomodoro.setPomodoroTimerCreationActivity(this);
+        BottomNavigationView navigationBar = findViewById(R.id.navigationBarPomodoroCreation);
+        navigationBar.setSelectedItemId(R.id.nav_pomodoro_timer);
+        NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
+                R.id.nav_manage_cards, R.id.nav_pomodoro_timer);
+
+        this.pomodoroTimerCreationController = AppManager.setPomodoroTimerCreationActivity(this);
 
         int minPeriodMinutes = this.pomodoroTimerCreationController.getMinPeriodMinutes();
         int maxPeriodMinutes = this.pomodoroTimerCreationController.getMaxPeriodMinutes();
@@ -58,8 +65,20 @@ public class PomodoroTimerCreationModel extends AppCompatActivity {
         numSessions.setValue((maxNumSessions + 1) / 2);
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        pomodoroTimerCreationController.modelInactive();
+    }
+
     public ImageButton getCreateTimerButton() {
         return findViewById(R.id.imageButtonCreateTimer);
+    }
+
+    // Transfer to the Pomodoro running screen
+    public void switchToRunningTimer() {
+        Intent intent = new Intent(this, PomodoroTimerModel.class);
+        startActivity(intent);
     }
 
     public int getWorkSessionMinutes() {
