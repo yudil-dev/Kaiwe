@@ -43,7 +43,7 @@ public class NavigationBarController {
             }
 
             if (id == practiceTabId) {
-                owner.startActivity(new Intent(owner, FlashCardDisplayActivity.class));
+                owner.startActivity(new Intent(owner, DeckDisplayActivity.class));
                 return true;
             }
             else if (id == creationTabId) {
