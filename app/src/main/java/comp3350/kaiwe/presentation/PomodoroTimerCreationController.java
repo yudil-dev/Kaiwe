@@ -3,7 +3,6 @@ package comp3350.kaiwe.presentation;
 import android.view.View;
 import android.widget.ImageButton;
 
-import comp3350.kaiwe.objects.PomodoroTimer;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 /**
@@ -31,10 +30,10 @@ public class PomodoroTimerCreationController {
         createSessionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                pomodoroTimerManager.createNewSession(
-                        new PomodoroTimer(pomodoroTimerCreationActivity.getWorkSessionMinutes(),
+                pomodoroTimerManager.initiateSession(
+                            pomodoroTimerCreationActivity.getWorkSessionMinutes(),
                             pomodoroTimerCreationActivity.getBreakSessionMinutes(),
-                            pomodoroTimerCreationActivity.getNumSessions()));
+                            pomodoroTimerCreationActivity.getNumSessions());
             }
         });
     }
