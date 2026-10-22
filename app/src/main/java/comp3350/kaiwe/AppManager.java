@@ -10,7 +10,7 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 import comp3350.kaiwe.presentation.PomodoroTimerController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationActivity;
-import comp3350.kaiwe.presentation.PomodoroTimerModel;
+import comp3350.kaiwe.presentation.PomodoroTimerActivity;
 
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.persistence.DeckPersistenceStub;
@@ -68,12 +68,12 @@ public class AppManager extends Application {
     }
 
     /**
-     * @param pomodoroTimerModel the model responsible for Pomodoro timer display
+     * @param pomodoroTimerActivity the model responsible for Pomodoro timer display
      * @return the controller connected to the given model
      */
-    public PomodoroTimerController setPomodoroTimerActivity(PomodoroTimerModel pomodoroTimerModel) {
+    public PomodoroTimerController setPomodoroTimerActivity(PomodoroTimerActivity pomodoroTimerActivity) {
         PomodoroTimerController pomodoroTimerController
-                = new PomodoroTimerController(pomodoroTimerManager, pomodoroTimerModel);
+                = new PomodoroTimerController(pomodoroTimerManager, pomodoroTimerActivity);
         pomodoroTimerManager.setPomodoroTimerController(pomodoroTimerController);
         return pomodoroTimerController;
     }

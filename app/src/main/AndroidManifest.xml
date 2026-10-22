@@ -23,7 +23,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".presentation.PomodoroTimerModel"
+            android:name=".presentation.PomodoroTimerActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize">
         </activity>
