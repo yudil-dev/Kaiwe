@@ -7,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import comp3350.kaiwe.AppManager;
-import comp3350.kaiwe.ui.FlashCardDisplayActivity;
 
 /**
  * NavigationBarController
@@ -55,7 +54,7 @@ public class NavigationBarController {
                     owner.startActivity(new Intent(owner, PomodoroTimerModel.class));
                 }
                 else {
-                    owner.startActivity(new Intent(owner, PomodoroTimerCreationModel.class));
+                    owner.startActivity(new Intent(owner, PomodoroTimerCreationActivity.class));
                 }
 
                 return true;
