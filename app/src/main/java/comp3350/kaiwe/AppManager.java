@@ -17,25 +17,17 @@ import comp3350.kaiwe.persistence.DeckPersistenceStub;
 import comp3350.kaiwe.persistence.IDeckPersistence;
 import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 
-
 /**
  * Global application class serving as the single point of initialization
  * and service locator for application-wide dependencies and business managers.
  */
 public class AppManager extends Application {
 
-    private static PomodoroTimerManager pomodoroTimerManager;
-
     private IDeckPersistence deckPersistence;
     private DeckManager deckManager;
     private InvalidAppManagerException initException;
-
-    public static void init() {
-        setPomodoroTimerManager();
-    }
-
-    public static PomodoroTimerManager getPomodoroTimerManager() {return pomodoroTimerManager;}
-
+    private PomodoroTimerManager pomodoroTimerManager;
+    public PomodoroTimerManager getPomodoroTimerManager() {return pomodoroTimerManager;}
 
     /**
      * Initializes the persistence layer and loads default application data
@@ -44,10 +36,10 @@ public class AppManager extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-
         try {
             deckPersistence = new DeckPersistenceStub();
             deckManager = new DeckManager(deckPersistence.load());
+            pomodoroTimerManager = new PomodoroTimerManager();
         } catch (InvalidDeckException  | NullDeckException e) {
             this.initException = new InvalidAppManagerException();
         }
@@ -75,19 +67,11 @@ public class AppManager extends Application {
         return new FlashCardManager((deckManager.getCurrCard()));
     }
 
-    // Initialize Pomodoro Manager instance
-    public static void setPomodoroTimerManager() {
-        if (pomodoroTimerManager == null) {
-            pomodoroTimerManager = new PomodoroTimerManager();
-        }
-    }
-
-
     /**
      * @param pomodoroTimerModel the model responsible for Pomodoro timer display
      * @return the controller connected to the given model
      */
-    public static PomodoroTimerController setPomodoroTimerActivity(PomodoroTimerModel pomodoroTimerModel) {
+    public PomodoroTimerController setPomodoroTimerActivity(PomodoroTimerModel pomodoroTimerModel) {
         PomodoroTimerController pomodoroTimerController
                 = new PomodoroTimerController(pomodoroTimerManager, pomodoroTimerModel);
         pomodoroTimerManager.setPomodoroTimerController(pomodoroTimerController);
@@ -95,12 +79,12 @@ public class AppManager extends Application {
     }
 
     /**
-     * @param pomodoroTimerCreationActivity the model responsible for Pomodoro timer creation display
+     * @param pomodoroTimerCreationModel the model responsible for Pomodoro timer creation display
      * @return the controller connected to the given model
      */
-    public static PomodoroTimerCreationController setPomodoroTimerCreationActivity(PomodoroTimerCreationActivity pomodoroTimerCreationActivity) {
+    public PomodoroTimerCreationController setPomodoroTimerCreationActivity(PomodoroTimerCreationActivity pomodoroTimerCreationModel) {
         PomodoroTimerCreationController pomodoroTimerCreationController =
-                new PomodoroTimerCreationController(pomodoroTimerManager, pomodoroTimerCreationActivity);
+                new PomodoroTimerCreationController(pomodoroTimerManager, pomodoroTimerCreationModel);
         pomodoroTimerManager.setPomodoroTimerCreationController(pomodoroTimerCreationController);
         return pomodoroTimerCreationController;
     }
