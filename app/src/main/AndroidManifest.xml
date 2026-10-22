@@ -28,7 +28,7 @@
             android:windowSoftInputMode="adjustResize">
         </activity>
         <activity
-            android:name=".presentation.PomodoroTimerCreationModel"
+            android:name=".presentation.PomodoroTimerCreationActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
         </activity>

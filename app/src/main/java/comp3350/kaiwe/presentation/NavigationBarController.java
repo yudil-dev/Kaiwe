@@ -54,7 +54,7 @@ public class NavigationBarController {
                     owner.startActivity(new Intent(owner, PomodoroTimerModel.class));
                 }
                 else {
-                    owner.startActivity(new Intent(owner, PomodoroTimerCreationModel.class));
+                    owner.startActivity(new Intent(owner, PomodoroTimerCreationActivity.class));
                 }
 
                 return true;
