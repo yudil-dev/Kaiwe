@@ -8,12 +8,21 @@ This document outlines the architecture of the application, detailing the major 
 
 The application source code is located under `app/src/main/java/comp3350/kaiwe/` and is organized into the following packages and key components:
 
-*   **`presentation/` & `ui/`**: Contains Android Activities, UI controllers, and view-related classes. Key components include `MainActivity`, `CreateCardActivity`, `FlashCardDisplayActivity`, `PomodoroTimerController`, `PomodoroTimerCreationController.`, `PomodoroTimerCreationModel`, `PomodoroTimerModel`, `FlashCardDisplayController`, `IFlashCardDisplay` and `NavigationBarController`.
-*   **`logic/`**: Contains the businee corss logic, managers, and service coordinators, such as `FlashCardManager`, `PomodoroTimerManager`, and `AccessFlashCards`.
-*   **`model/` & `objects/`**: Houses the domain entities, data structures, and category classifications. Key classes include `FlashCard`, `Deck`, `PomodoroTimer`, `Timeable`, and category classes (`Language`, `Math`, `Science`, `Miscellaneous`).
-*   **`persistence/`**: Handles data access and storage abstraction through interfaces like `IFlashCardPersistence` and concrete implementations such as `FlashCardPersistenceStub`.
-*   **Application Entry Point**: 
-    *   `AppManager.java`: Manages global application initialization and state.
+*   **`presentation/` & `ui/`**  
+    *   *What it is*: Contains Android Activities, UI controllers, and view-related classes.  
+    *   *Key components*: `MainActivity`, `CreateCardActivity`, `FlashCardDisplayActivity`, `PomodoroTimerController`, `PomodoroTimerCreationController`,`PomodoroTimerCreationModel`,`PomodoroTimerModel`,`NavigationBarController`, `FlashCardDisplayActivity`, `FlashCardDisplayController`.
+*   **`logic/`**  
+    *   *What it is*: Contains the core business logic, managers, and service coordinators  
+    *   *Key components*: `FlashCardManager`, `PomodoroTimerManager`, `AccessFlashCards`.
+*   **`model/` & `objects/`**  
+    *   *What it is*: Houses the domain entities, data structures, and category classifications.  
+    *   *Key components*: `FlashCard`, `Deck`, `PomodoroTimer`, `Timeable`, and category subtypes (`Language`, `Math`, `Science`, `Miscellaneous`).
+*   **`persistence/`**  
+    *   *What it is*: Handles data access and storage abstraction through interfaces
+    *   *Key components*: `IFlashCardPersistence`, `FlashCardPersistenceStub`.
+*   **Application Entry Point**  
+    *   *What it is*: Manages global application initialization and state. 
+    *   *Key component*: `AppManager.java`.
 
 ---
 
