@@ -8,7 +8,7 @@ This document outlines the architecture of the application, detailing the major 
 
 The application source code is located under `app/src/main/java/comp3350/kaiwe/` and is organized into the following packages and key components:
 
-*   **`presentation/` & `ui/`**: Contains Android Activities, UI controllers, and view-related classes. Key components include `MainActivity`, `CreateCardActivity`, `FlashCardDisplayActivity`, `PomodoroTimerController`, and `NavigationBarController`.
+*   **`presentation/` & `ui/`**: Contains Android Activities, UI controllers, and view-related classes. Key components include `MainActivity`, `CreateCardActivity`, `FlashCardDisplayActivity`, `PomodoroTimerController`, `PomodoroTimerCreationController.`, `PomodoroTimerCreationModel`, `PomodoroTimerModel`, `FlashCardDisplayController`, `IFlashCardDisplay` and `NavigationBarController`.
 *   **`logic/`**: Contains the businee corss logic, managers, and service coordinators, such as `FlashCardManager`, `PomodoroTimerManager`, and `AccessFlashCards`.
 *   **`model/` & `objects/`**: Houses the domain entities, data structures, and category classifications. Key classes include `FlashCard`, `Deck`, `PomodoroTimer`, `Timeable`, and category classes (`Language`, `Math`, `Science`, `Miscellaneous`).
 *   **`persistence/`**: Handles data access and storage abstraction through interfaces like `IFlashCardPersistence` and concrete implementations such as `FlashCardPersistenceStub`.
