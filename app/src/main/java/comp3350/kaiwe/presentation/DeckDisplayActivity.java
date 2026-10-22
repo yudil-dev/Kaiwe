@@ -27,6 +27,11 @@ public class DeckDisplayActivity extends AppCompatActivity {
     AppManager appManager;
 
     TextView deckNameTextView;
+    Button nextButton;
+    Button previousButton;
+    private TextView cardCounterTextView;
+
+
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -41,13 +46,17 @@ public class DeckDisplayActivity extends AppCompatActivity {
 
         deckManager = appManager.getDeckManager();
 
+        //Bind the activity elements with xml elements
         deckNameTextView = findViewById(R.id.deck_name);
         deckNameTextView.setText(deckManager.getName());
 
-        Button nextButton = findViewById(R.id.next_button);
+        cardCounterTextView = findViewById(R.id.card_counter);
+        updateCardCounter();
+
+        nextButton = findViewById(R.id.next_button);
         nextButton.setOnClickListener(v -> showNextCard());
 
-        Button previousButton = findViewById(R.id.previous_button);
+        previousButton = findViewById(R.id.previous_button);
         previousButton.setOnClickListener(v -> showPreviousCard());
     }
 
@@ -59,6 +68,7 @@ public class DeckDisplayActivity extends AppCompatActivity {
         try {
             FlashCard next = deckManager.getNextCard();
             notifyFragmentCardChanged();
+            updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {
             showWarning("You have reached the end of the deck");
         }
@@ -72,6 +82,7 @@ public class DeckDisplayActivity extends AppCompatActivity {
         try {
             FlashCard prev = deckManager.getPreviousCard();
             notifyFragmentCardChanged();
+            updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {
             showWarning("You are already at the first card");
         }
@@ -115,5 +126,10 @@ public class DeckDisplayActivity extends AppCompatActivity {
         }
 
         return hasError;
+    }
+
+    private void updateCardCounter() {
+        String counterText = deckManager.getCurrentCardNumber() + " / " + deckManager.getTotalCardCount();
+        cardCounterTextView.setText(counterText);
     }
 }

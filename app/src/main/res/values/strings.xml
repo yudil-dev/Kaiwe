@@ -10,4 +10,5 @@
     <string name="previous">Previous</string>
     <string name="next">Next</string>
     <string name="deck_title_placeHolder">Deck Title Placeholder</string>
+    <string name="card_counter_placeholder">0 / 0</string>
 </resources>

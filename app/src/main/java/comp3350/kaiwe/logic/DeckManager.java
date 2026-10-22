@@ -70,4 +70,17 @@ public class DeckManager {
         return deck.getCards().get(currCardIndex);
     }
 
+    /**
+     * Retrieves the 1-based (NOT 0-based !!) display position of the current card within the deck.
+     *
+     * @return the active card position suitable for UI presentation
+     */
+    public int getCurrentCardNumber() {
+        return currCardIndex + 1;
+    }
+
+    public int getTotalCardCount() {
+        return deck.getCards().size();
+    }
+
 }

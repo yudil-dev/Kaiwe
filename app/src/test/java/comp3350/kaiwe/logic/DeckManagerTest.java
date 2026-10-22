@@ -109,4 +109,33 @@ public class DeckManagerTest {
         assertThrows(DeckIndexOutOfBoundsException.class, manager::getNextCard);
         assertThrows(DeckIndexOutOfBoundsException.class, manager::getPreviousCard);
     }
+
+    @Test
+    @DisplayName("getTotalCardCount returns the correct total number of cards in the deck")
+    void testGetTotalCardCount() throws NullDeckException {
+        DeckManager manager = new DeckManager(sampleDeck);
+
+        assertEquals(3, manager.getTotalCardCount());
+    }
+
+    @Test
+    @DisplayName("getCurrentCardNumber reflects the 1-based index as cards advance and retreat")
+    void testGetCurrentCardNumberTracking() throws NullDeckException, DeckIndexOutOfBoundsException {
+        DeckManager manager = new DeckManager(sampleDeck);
+
+        // Starts on card 1
+        assertEquals(1, manager.getCurrentCardNumber());
+
+        // Advance to card 2
+        manager.getNextCard();
+        assertEquals(2, manager.getCurrentCardNumber());
+
+        // Advance to card 3
+        manager.getNextCard();
+        assertEquals(3, manager.getCurrentCardNumber());
+
+        // Step back to card 2
+        manager.getPreviousCard();
+        assertEquals(2, manager.getCurrentCardNumber());
+    }
 }
