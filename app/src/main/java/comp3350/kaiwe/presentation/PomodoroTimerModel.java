@@ -63,7 +63,7 @@ public class PomodoroTimerModel extends AppCompatActivity {
 
     // Transfer to the Pomodoro creation screen
     public void switchToPomodoroCreation() {
-        Intent intent = new Intent(this, PomodoroTimerCreationModel.class);
+        Intent intent = new Intent(this, PomodoroTimerCreationActivity.class);
         startActivity(intent);
     }
 
