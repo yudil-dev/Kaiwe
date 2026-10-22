@@ -14,26 +14,26 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 public class PomodoroTimerController {
 
     private PomodoroTimerManager pomodoroTimerManager;
-    private PomodoroTimerModel pomodoroTimerModel;
+    private PomodoroTimerActivity pomodoroTimerActivity;
 
-    public PomodoroTimerController(PomodoroTimerManager pomodoroTimerManager, PomodoroTimerModel pomodoroTimerModel) {
+    public PomodoroTimerController(PomodoroTimerManager pomodoroTimerManager, PomodoroTimerActivity pomodoroTimerActivity) {
         this.pomodoroTimerManager = pomodoroTimerManager;
-        this.pomodoroTimerModel = pomodoroTimerModel;
+        this.pomodoroTimerActivity = pomodoroTimerActivity;
         setUpListeners();
     }
 
     // Connect all listeners to appropriate responsibilities
     public void setUpListeners() {
 
-        ImageButton startButton = this.pomodoroTimerModel.getStartButton();
-        ImageButton stopButton = this.pomodoroTimerModel.getStopButton();
-        ImageButton pauseButton = this.pomodoroTimerModel.getPauseButton();
+        ImageButton startButton = this.pomodoroTimerActivity.getStartButton();
+        ImageButton stopButton = this.pomodoroTimerActivity.getStopButton();
+        ImageButton pauseButton = this.pomodoroTimerActivity.getPauseButton();
 
         startButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 pomodoroTimerManager.resumeTimer();
-                pomodoroTimerModel.displayRunningTimer();
+                pomodoroTimerActivity.displayRunningTimer();
             }
         });
 
@@ -47,7 +47,7 @@ public class PomodoroTimerController {
         pauseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String timeRemaining = pomodoroTimerModel.displayPausedTimer();
+                String timeRemaining = pomodoroTimerActivity.displayPausedTimer();
                 pomodoroTimerManager.pauseTimer(timeRemaining);
             }
         });
@@ -58,18 +58,18 @@ public class PomodoroTimerController {
      * @param secondsLeft a long of the seconds left
      */
     public void updateTimer(long minutesLeft, long secondsLeft) {
-        if (this.pomodoroTimerModel != null) {
-            this.pomodoroTimerModel.updateTimer(minutesLeft, secondsLeft);
+        if (this.pomodoroTimerActivity != null) {
+            this.pomodoroTimerActivity.updateTimer(minutesLeft, secondsLeft);
         }
     }
 
     public void modelInactive() {
-        this.pomodoroTimerModel = null;
+        this.pomodoroTimerActivity = null;
         this.pomodoroTimerManager.pomodoroTimerControllerInactive();
     }
 
     public void updatePeriod(boolean workPeriod) {
-        this.pomodoroTimerModel.updatePeriod(workPeriod);
+        this.pomodoroTimerActivity.updatePeriod(workPeriod);
     }
 
     public void beginSession() {
@@ -77,11 +77,11 @@ public class PomodoroTimerController {
     }
 
     public void switchToTimerCreation() {
-        this.pomodoroTimerModel.switchToPomodoroCreation();
+        this.pomodoroTimerActivity.switchToPomodoroCreation();
     }
 
     public void setPausedState(long minutesLeft, long secondsLeft) {
-        this.pomodoroTimerModel.displayPausedTimer();
-        this.pomodoroTimerModel.updateTimer(minutesLeft, secondsLeft);
+        this.pomodoroTimerActivity.displayPausedTimer();
+        this.pomodoroTimerActivity.updateTimer(minutesLeft, secondsLeft);
     }
 }

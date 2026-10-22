@@ -51,7 +51,7 @@ public class NavigationBarController {
             }
             else if (id == pomodoroTabId) {
                 if (((AppManager) owner.getApplicationContext()).getPomodoroTimerManager().isCurrentlyActive()) {
-                    owner.startActivity(new Intent(owner, PomodoroTimerModel.class));
+                    owner.startActivity(new Intent(owner, PomodoroTimerActivity.class));
                 }
                 else {
                     owner.startActivity(new Intent(owner, PomodoroTimerCreationActivity.class));

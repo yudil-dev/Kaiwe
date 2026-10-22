@@ -21,7 +21,7 @@ import comp3350.kaiwe.R;
  * with a Pomodoro Timer cycle
  */
 
-public class PomodoroTimerModel extends AppCompatActivity {
+public class PomodoroTimerActivity extends AppCompatActivity {
 
     private PomodoroTimerController pomodoroTimerController;
 
