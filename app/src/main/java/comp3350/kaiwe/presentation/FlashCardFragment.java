@@ -1,0 +1,85 @@
+package comp3350.kaiwe.presentation;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.R;
+
+
+/**
+ * Fragment responsible for rendering an individual flashcard view, displaying
+ * the prompt, handling the reveal action, and showing the hidden answer.
+ * Implements {@link IFlashCardDisplay} to allow decoupling from {@link FlashCardDisplayController}.
+ */
+public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
+    private FlashCardDisplayController controller;
+    private TextView promptTextView;
+    private TextView answerTextView;
+
+
+    public FlashCardFragment() {
+        super(R.layout.fragment_flashcard_display);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        super.onViewCreated(view, savedInstanceState);
+
+        promptTextView = view.findViewById(R.id.prompt_text);
+        answerTextView = view.findViewById(R.id.answer_text);
+
+        AppManager appManager = (AppManager) requireActivity().getApplicationContext();
+        controller = new FlashCardDisplayController(this, appManager.getCurrentCardManager());
+
+        Button revealAnswerButton = view.findViewById(R.id.reveal_answer_button);
+        revealAnswerButton.setOnClickListener(v -> controller.onRevealAnswerClicked());
+
+        setupController();
+    }
+
+    /**
+     * Displays the answer on the screen and makes the view visible.
+     *
+     * @param answer the answer text to reveal
+     */
+    public void revealAnswer(String answer) {
+        answerTextView.setText(answer);
+        answerTextView.setVisibility(View.VISIBLE);
+    }
+
+    /**
+     * Sets the card prompt question and ensures the answer view is hidden.
+     *
+     * @param prompt the prompt text to display
+     */
+    public void showPrompt(String prompt) {
+        promptTextView.setText(prompt);
+        answerTextView.setVisibility(View.INVISIBLE);
+    }
+
+    /**
+     * Instantiates the controller with the current card data from {@link AppManager}
+     * and triggers initial display setup.
+     */
+    private void setupController() {
+        AppManager appManager = (AppManager) requireActivity().getApplicationContext();
+        controller = new FlashCardDisplayController(this, appManager.getCurrentCardManager());
+        controller.init();
+    }
+
+    /**
+     * Refreshes the fragment's UI and controller when the parent activity
+     * changes the active card index.
+     */
+    public void refreshCurrentCard() {
+        setupController();
+    }
+}
