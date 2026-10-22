@@ -73,6 +73,15 @@ public class PomodoroTimerController {
     }
 
     public void beginSession() {
-        this.pomodoroTimerManager.initiateNewPeriod();
+        this.pomodoroTimerManager.renewSession();
+    }
+
+    public void switchToTimerCreation() {
+        this.pomodoroTimerModel.switchToPomodoroCreation();
+    }
+
+    public void setPausedState(long minutesLeft, long secondsLeft) {
+        this.pomodoroTimerModel.displayPausedTimer();
+        this.pomodoroTimerModel.updateTimer(minutesLeft, secondsLeft);
     }
 }
