@@ -6,8 +6,7 @@ import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import comp3350.kaiwe.persistence.FlashCardPersistenceStub;
-import comp3350.kaiwe.ui.FlashCardDisplayActivity;
+import comp3350.kaiwe.presentation.DeckDisplayActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -17,14 +16,13 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         Button studyButton = findViewById(R.id.study);
-        studyButton.setOnClickListener(v -> openFlashCard());
+        studyButton.setOnClickListener(v -> openDeck());
     }
 
-    private void openFlashCard() {
-        AppManager.setPersistence(new FlashCardPersistenceStub());
-        AppManager.loadCard();
-
-        Intent intent = new Intent(this, FlashCardDisplayActivity.class);
+    private void openDeck() {
+        Intent intent = new Intent(this, DeckDisplayActivity.class);
         startActivity(intent);
     }
+
+
 }

@@ -1,8 +1,10 @@
 package comp3350.kaiwe.logic;
 
-import comp3350.kaiwe.model.FlashCard;
-import comp3350.kaiwe.model.exceptions.EmptyPromptException;
+import comp3350.kaiwe.objects.FlashCard;
 
+/**
+ * Manages access and interactions for a single active {@link FlashCard}.
+ */
 public class FlashCardManager {
 
     FlashCard flashCard;

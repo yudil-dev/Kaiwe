@@ -1,39 +1,66 @@
 package comp3350.kaiwe;
 
+import android.app.Application;
+
+import comp3350.kaiwe.exceptions.InvalidAppManagerException;
+import comp3350.kaiwe.logic.DeckManager;
 import comp3350.kaiwe.logic.FlashCardManager;
-import comp3350.kaiwe.model.FlashCard;
-import comp3350.kaiwe.persistence.FlashCardPersistenceStub;
-import comp3350.kaiwe.persistence.IFlashCardPersistence;
+import comp3350.kaiwe.logic.exceptions.NullDeckException;
+import comp3350.kaiwe.persistence.DeckPersistenceStub;
+import comp3350.kaiwe.persistence.IDeckPersistence;
+import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 
-public class AppManager {
 
-    private static IFlashCardPersistence persistence;
-    private static FlashCardManager flashCardManager;
+/**
+ * Global application class serving as the single point of initialization
+ * and service locator for application-wide dependencies and business managers.
+ */
+public class AppManager extends Application {
 
-    private AppManager() {}
+    private IDeckPersistence deckPersistence;
+    private DeckManager deckManager;
+    private InvalidAppManagerException initException;
 
-    public static IFlashCardPersistence getPersistence() {
-        return persistence;
-    }
+    /**
+     * Initializes the persistence layer and loads default application data
+     * into the domain logic layer upon startup.
+     */
+    @Override
+    public void onCreate() {
+        super.onCreate();
 
-    public static void setPersistence(IFlashCardPersistence setTo) {
-        persistence = setTo;
-    }
-
-    public static boolean loadCard() {
-        FlashCard card = getPersistence().getCard();
-        if (card != null) {
-            flashCardManager = new FlashCardManager(card);
-            return true;
+        try {
+            deckPersistence = new DeckPersistenceStub();
+            deckManager = new DeckManager(deckPersistence.load());
+        } catch (InvalidDeckException  | NullDeckException e) {
+            this.initException = new InvalidAppManagerException();
         }
-        return false;
+
+
     }
 
-    public static FlashCardManager getFlashCardManager() {
-        return flashCardManager;
+    /**
+     * Retrieves any exception encountered during the application startup lifecycle.
+     *
+     * @return the {@link InvalidAppManagerException} if initialization failed, or null if successful
+     */
+    public InvalidAppManagerException getInitException() {
+        return initException;
     }
 
-    public static void setFlashCardManager(FlashCardManager manager) {
-        flashCardManager = manager;
+    /**
+     * Checks whether an initialization error occurred during application startup.
+     *
+     * @return true if initialization failed; false otherwise
+     */
+    public boolean hasInitError() {
+        return initException != null;
     }
+
+    public FlashCardManager getCurrentCardManager() {
+        return new FlashCardManager((deckManager.getCurrCard()));
+    }
+
+    public DeckManager getDeckManager() {return deckManager;}
+
 }
