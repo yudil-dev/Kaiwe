@@ -34,7 +34,7 @@ public class PomodoroTimerModel extends AppCompatActivity {
         NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
                 R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_pomodoro_timer);
 
-        this.pomodoroTimerController = AppManager.setPomodoroTimerActivity(this);
+        this.pomodoroTimerController = ((AppManager) getApplicationContext()).setPomodoroTimerActivity(this);
     }
 
     @Override
