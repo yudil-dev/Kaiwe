@@ -1,34 +1,25 @@
 package comp3350.kaiwe.objects;
 
-import org.junit.Test;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
 public class FlashCardTest {
-
     @Test
-    public void retrievePrompt() {
-        try {
-            FlashCard card = new FlashCard("What is the Answer to the Ultimate Question of Life, the Universe, and Everything?", "dummy");
-            assertEquals("What is the Answer to the Ultimate Question of Life, the Universe, and Everything?", card.getPrompt());
-        } catch(EmptyPromptException epe) {
-            fail("Prompt was not passed-in correctly.");
-        } catch(EmptyAnswerException eae) {
-            fail("Answer was not passed-in correctly.");
-        }
+    @DisplayName("Retrieves Prompt from a created card.")
+    public void retrievePrompt() throws EmptyPromptException, EmptyAnswerException {
+        FlashCard card = new FlashCard("What is the Answer to the Ultimate Question of Life, the Universe, and Everything?", "dummy");
+        assertEquals("What is the Answer to the Ultimate Question of Life, the Universe, and Everything?", card.getPrompt());
     }
 
     @Test
-    public void retrieveAnswer() {
-        try {
-            FlashCard card = new FlashCard("dummy", "Forty-Two");
-            assertEquals("Forty-Two", card.getAnswer());
-        }catch(EmptyPromptException epe) {
-            fail("Prompt was not passed-in correctly.");
-        } catch(EmptyAnswerException eae) {
-            fail("Answer was not passed-in correctly.");
-        }
+    @DisplayName("Retrieves Answer from a created card.")
+    public void retrieveAnswer() throws EmptyPromptException, EmptyAnswerException {
+        FlashCard card = new FlashCard("dummy", "Forty-Two");
+        assertEquals("Forty-Two", card.getAnswer());
     }
 }

@@ -43,6 +43,5 @@ public class AccessFlashCardTest {
     public void addCardSuccess() throws EmptyAnswerException, EmptyPromptException{
         test.addCard("What is the Answer to Life, the Universe, and Everything?", "Forty-Two");
         assert(!deck.getCards().isEmpty());
-
     }
 }
