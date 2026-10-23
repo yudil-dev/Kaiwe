@@ -83,4 +83,10 @@ public class DeckManager {
         return deck.getCards().size();
     }
 
+    /**
+     * Add a flashcard to the Deck.
+     *
+     * @param fc the FlashCard to add to the deck
+     */
+    public void addCard(FlashCard fc) { deck.addCard(fc);}
 }
