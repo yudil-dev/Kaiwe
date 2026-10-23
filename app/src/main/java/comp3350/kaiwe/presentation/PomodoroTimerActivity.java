@@ -21,7 +21,7 @@ import comp3350.kaiwe.R;
  * with a Pomodoro Timer cycle
  */
 
-public class PomodoroTimerModel extends AppCompatActivity {
+public class PomodoroTimerActivity extends AppCompatActivity {
 
     private PomodoroTimerController pomodoroTimerController;
 
@@ -34,7 +34,7 @@ public class PomodoroTimerModel extends AppCompatActivity {
         NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
                 R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_pomodoro_timer);
 
-        this.pomodoroTimerController = AppManager.setPomodoroTimerActivity(this);
+        this.pomodoroTimerController = ((AppManager) getApplicationContext()).setPomodoroTimerActivity(this);
     }
 
     @Override
@@ -63,7 +63,7 @@ public class PomodoroTimerModel extends AppCompatActivity {
 
     // Transfer to the Pomodoro creation screen
     public void switchToPomodoroCreation() {
-        Intent intent = new Intent(this, PomodoroTimerCreationModel.class);
+        Intent intent = new Intent(this, PomodoroTimerCreationActivity.class);
         startActivity(intent);
     }
 
