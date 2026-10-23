@@ -7,6 +7,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,7 +18,6 @@ import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckManager;
 import comp3350.kaiwe.logic.FlashCardManager;
-import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
@@ -73,9 +73,11 @@ public class CreateCardActivity extends AppCompatActivity implements AdapterView
                 try {
                     FlashCardManager flashCardManager = new FlashCardManager(prompt, answer);
                     deckManager.addCard(flashCardManager.getCard());
-                } catch (EmptyPromptException | EmptyAnswerException e) {
-                    throw new RuntimeException(e);
-                    }
+                } catch (EmptyPromptException e) {
+                    showWarning("Prompt cannot be empty!");
+                } catch (EmptyAnswerException e) {
+                    showWarning("Answer cannot be empty!");
+                }
             });
         }
     }
@@ -97,5 +99,9 @@ public class CreateCardActivity extends AppCompatActivity implements AdapterView
     @Override
     public void onNothingSelected(AdapterView<?> parent) {
         // no action needed when no selection is made
+    }
+
+    private void showWarning(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 }

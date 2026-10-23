@@ -15,7 +15,6 @@ import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckManager;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
-import comp3350.kaiwe.objects.FlashCard;
 
 
 /**
@@ -73,7 +72,7 @@ public class DeckDisplayActivity extends AppCompatActivity {
      */
     private void showNextCard() {
         try {
-            FlashCard next = deckManager.getNextCard();
+            deckManager.getNextCard();
             notifyFragmentCardChanged();
             updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {
@@ -87,7 +86,7 @@ public class DeckDisplayActivity extends AppCompatActivity {
      */
     private void showPreviousCard() {
         try {
-            FlashCard prev = deckManager.getPreviousCard();
+            deckManager.getPreviousCard();
             notifyFragmentCardChanged();
             updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {

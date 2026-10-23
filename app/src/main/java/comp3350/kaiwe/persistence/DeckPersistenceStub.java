@@ -67,5 +67,4 @@ public class DeckPersistenceStub implements IDeckPersistence{
     public Deck load() {
         return stubDeck;
     }
-    public void save() {}
 }
