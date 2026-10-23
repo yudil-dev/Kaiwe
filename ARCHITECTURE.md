@@ -10,16 +10,16 @@ The application source code is located under `app/src/main/java/comp3350/kaiwe/`
 
 *   **`presentation/`**  
     *   *What it is*: Contains Android Activities, UI controllers, and view-related classes.  
-    *   *Key components*: `MainActivity`, `CreateCardActivity`, `FlashCardDisplayActivity`, `PomodoroTimerController`, `PomodoroTimerCreationController`,`PomodoroTimerCreationModel`,`PomodoroTimerModel`,`NavigationBarController`, `FlashCardDisplayActivity`, `FlashCardDisplayController`.
+    *   *Key components*: `MainActivity`, `CreateCardActivity`, `FlashCardDisplayActivity`, `PomodoroTimerController`, `PomodoroTimerCreationController`,`PomodoroTimerCreationActivity`,`PomodoroTimerActivity`,`NavigationBarController`, `FlashCardDisplayActivity`, `FlashCardDisplayController`.
 *   **`logic/`**  
     *   *What it is*: Contains the core business logic, managers, and service coordinators  
     *   *Key components*: `FlashCardManager`, `PomodoroTimerManager`, `AccessFlashCards`.
 *   **`objects/`**  
     *   *What it is*: Houses the domain entities, data structures, and category classifications.  
-    *   *Key components*: `FlashCard`, `Deck`, `PomodoroTimer`, `Timeable`, and category subtypes (`Language`, `Math`, `Science`, `Miscellaneous`).
+    *   *Key components*: `FlashCard`, `Deck`, `PomodoroTimer`, `Timeable`.
 *   **`persistence/`**  
     *   *What it is*: Handles data access and storage abstraction through interfaces
-    *   *Key components*: `IFlashCardPersistence`, `FlashCardPersistenceStub`.
+    *   *Key components*: `IDeckPersistence`, `DeckPersistenceStub`.
 *   **Application Entry Point**  
     *   *What it is*: Manages global application initialization and state. 
     *   *Key component*: `AppManager.java`.
@@ -30,12 +30,12 @@ The application source code is located under `app/src/main/java/comp3350/kaiwe/`
 
 Responsibilities are divided across a multi-tier architecture to maintain a clear separation of concerns:
 
-| Layer | Packages | Responsibilities |
-| :--- | :--- | :--- |
-| **Presentation Layer** | `presentation/` | Managing user interfaces, handling user touch events and input, rendering activity views, and binding user actions to controllers. |
+| Layer | Packages                      | Responsibilities |
+| :--- |:------------------------------| :--- |
+| **Presentation Layer** | `presentation/`               | Managing user interfaces, handling user touch events and input, rendering activity views, and binding user actions to controllers. |
 | **Logic Layer** | `logic/`, `logic/exceptions/` | Enforcing business rules, processing user workflows (e.g., managing flashcard study sessions and pomodoro intervals), and handling logic-specific exceptions. |
-| **Domain Model Layer** | `objects/`, `objects/category/` | Representing core business concepts, data structures, and intrinsic properties (e.g., card prompts and answers, timer settings). |
-| **Persistence Layer** | `persistence/` | Abstracting and managing data storage operations through persistence interfaces and supplying the underlying data sources. |
+| **Domain Model Layer** | `objects/`                    | Representing core business concepts, data structures, and intrinsic properties (e.g., card prompts and answers, timer settings). |
+| **Persistence Layer** | `persistence/`                | Abstracting and managing data storage operations through persistence interfaces and supplying the underlying data sources. |
 
 ---
 
@@ -90,15 +90,7 @@ classDiagram
         </ul>
     """
     Deck "1" --* "*" Card
-    Deck --o Label
     
-    class Label {
-        <<Enumeration>>
-        SCIENCE
-        MATH
-        LANGUAGE
-        MISC    
-    }
     class Card {
         - id: number
         - deckId: number
