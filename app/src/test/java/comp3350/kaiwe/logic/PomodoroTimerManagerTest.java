@@ -6,8 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.TimeUnit;
 
@@ -22,7 +23,7 @@ public class PomodoroTimerManagerTest {
     private PomodoroTimerManager pomodoroTimerManager;
     private Boolean timerRunning;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         this.timerRunning = false;
         this.pomodoroTimerManager = new PomodoroTimerManager() {
@@ -77,6 +78,7 @@ public class PomodoroTimerManagerTest {
     }
 
     @Test
+    @DisplayName("The maximum period of time is correctly larger than the minimum period of time")
     public void periodMinutesDefaultsValid() {
 
         int maxPeriodMinutes = this.pomodoroTimerManager.getMaxPeriodMinutes();
@@ -86,6 +88,7 @@ public class PomodoroTimerManagerTest {
     }
 
     @Test
+    @DisplayName("The maximum amount of sessions is a valid positive number")
     public void maxNumSessionsValid() {
 
         int maxNumSessions = this.pomodoroTimerManager.getMaxNumSessions();
@@ -94,6 +97,7 @@ public class PomodoroTimerManagerTest {
     }
 
     @Test
+    @DisplayName("Initiating a timer correctly starts the timer.")
     public void initiatingPeriodStartsTimer() {
         int workMinutes = 5;
         int breakMinutes = 10;
@@ -110,6 +114,7 @@ public class PomodoroTimerManagerTest {
     }
 
     @Test
+    @DisplayName("Pausing a timer with a correct time format works")
     public void pauseTimerAcceptsValidInput() {
         int workMinutes = 5;
         int breakMinutes = 10;
@@ -130,6 +135,7 @@ public class PomodoroTimerManagerTest {
     }
 
     @Test
+    @DisplayName("Pausing a timer an incorrect amount of time correctly fails")
     public void pauseTimerRejectsInvalidInput() {
         int workMinutes = 5;
         int breakMinutes = 10;
@@ -145,6 +151,7 @@ public class PomodoroTimerManagerTest {
     }
 
     @Test
+    @DisplayName("Resuming a timer correctly starts running the timer again")
     public void resumedSessionContinuesTimer() {
 
         int workMinutes = 5;
@@ -167,6 +174,7 @@ public class PomodoroTimerManagerTest {
     }
 
     @Test
+    @DisplayName("Toggling a timer between work and break states correctly updates the state of the timer object.")
     public void breakTimerToggles() {
 
         int workMinutes = 5;
@@ -185,6 +193,7 @@ public class PomodoroTimerManagerTest {
     }
 
     @Test
+    @DisplayName("Finishing the last break period in a session correctly deactivates the timer")
     public void sessionsTriggerCompletion() {
         int workMinutes = 5;
         int breakMinutes = 10;
@@ -204,6 +213,7 @@ public class PomodoroTimerManagerTest {
     }
 
     @Test
+    @DisplayName("Amount of milliseconds left in the logic matches the minutes and seconds displayed to the user")
     public void clockUpdatingCalculations() {
 
         final long[] timeLeft = {0, 0};
@@ -233,6 +243,7 @@ public class PomodoroTimerManagerTest {
     }
 
     @Test
+    @DisplayName("Initializing a Timer triggers it as active")
     public void currentlyActiveValidity() {
 
         assertFalse(this.pomodoroTimerManager.isCurrentlyActive());
@@ -242,6 +253,7 @@ public class PomodoroTimerManagerTest {
     }
 
     @Test
+    @DisplayName("Resuming a timer has accurate amount of time after being paused")
     public void renewingSessionStateValidity() {
         final long[] timeLeft = {0, 0};
         final long MILLISECONDS_TEST = 90000;
