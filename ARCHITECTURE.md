@@ -60,6 +60,12 @@ Data and control flow through a structured top-down architecture:
  Presentation Layer (Refreshes UI)
 ```
 
+### Architecture Diagram
+Architecture Diagram for the **Kà ìwé** app.
+
+![KaIweArchitectureDiagram.jpg](./KaIweArchitectureDiagram.jpg)
+
+
 ## Domain Model
 
 Domain model for the **Kà ìwé** app.
