@@ -25,14 +25,12 @@ public class CreateCardActivity extends AppCompatActivity implements AdapterView
 
     private AppManager appManager;
     private DeckManager deckManager;
-    private FlashCardManager flashCardManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         // set instance vars
         this.appManager = (AppManager) getApplicationContext();
         this.deckManager = appManager.getDeckManager();
-        this.flashCardManager = appManager.getCurrentCardManager();
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_card_creation);
@@ -73,8 +71,7 @@ public class CreateCardActivity extends AppCompatActivity implements AdapterView
                 String prompt = editPrompt.getText().toString();
                 String answer = editAnswer.getText().toString();
                 try {
-                    flashCardManager.setPrompt(prompt);
-                    flashCardManager.setAnswer(answer);
+                    FlashCardManager flashCardManager = new FlashCardManager(prompt, answer);
                     deckManager.addCard(flashCardManager.getCard());
                 } catch (EmptyPromptException | EmptyAnswerException e) {
                     throw new RuntimeException(e);

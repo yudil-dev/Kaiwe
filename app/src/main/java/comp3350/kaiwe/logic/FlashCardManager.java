@@ -15,6 +15,10 @@ public class FlashCardManager {
         this.flashCard = flashCard;
     }
 
+    public FlashCardManager(String prompt, String answer) throws EmptyPromptException, EmptyAnswerException {
+        this.flashCard = new FlashCard(prompt, answer);
+    }
+
     public String getPrompt() {
         return flashCard.getPrompt();
     }
@@ -22,10 +26,6 @@ public class FlashCardManager {
     public String getAnswer() {
         return flashCard.getAnswer();
     }
-
-    public void setPrompt(String prompt) throws EmptyPromptException { this.flashCard.setPrompt(prompt); }
-
-    public void setAnswer(String answer) throws EmptyAnswerException { this.flashCard.setAnswer(answer); }
 
     public FlashCard getCard() { return this.flashCard; }
 
