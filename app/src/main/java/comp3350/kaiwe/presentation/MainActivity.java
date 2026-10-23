@@ -5,9 +5,7 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.ui.FlashCardDisplayActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -16,8 +14,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        AppManager.init();
-        Intent intent = new Intent(this, FlashCardDisplayActivity.class);
+        Intent intent = new Intent(this, DeckDisplayActivity.class);
         startActivity(intent);
     }
+
 }

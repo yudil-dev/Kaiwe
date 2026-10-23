@@ -3,7 +3,6 @@ package comp3350.kaiwe.presentation;
 import android.view.View;
 import android.widget.ImageButton;
 
-import comp3350.kaiwe.objects.PomodoroTimer;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 /**
@@ -15,26 +14,26 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 public class PomodoroTimerCreationController {
 
     private PomodoroTimerManager pomodoroTimerManager;
-    private PomodoroTimerCreationModel pomodoroTimerCreationModel;
+    private PomodoroTimerCreationActivity pomodoroTimerCreationActivity;
 
-    public PomodoroTimerCreationController(PomodoroTimerManager pomodoroTimerManager, PomodoroTimerCreationModel pomodoroTimerCreationModel) {
+    public PomodoroTimerCreationController(PomodoroTimerManager pomodoroTimerManager, PomodoroTimerCreationActivity pomodoroTimerCreationActivity) {
         this.pomodoroTimerManager = pomodoroTimerManager;
-        this.pomodoroTimerCreationModel = pomodoroTimerCreationModel;
+        this.pomodoroTimerCreationActivity = pomodoroTimerCreationActivity;
         setUpListeners();
     }
 
     // Connect all listeners to appropriate responsibilities
     public void setUpListeners() {
 
-        ImageButton createSessionButton = this.pomodoroTimerCreationModel.getCreateTimerButton();
+        ImageButton createSessionButton = this.pomodoroTimerCreationActivity.getCreateTimerButton();
 
         createSessionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                pomodoroTimerManager.createNewSession(
-                        new PomodoroTimer(pomodoroTimerCreationModel.getWorkSessionMinutes(),
-                            pomodoroTimerCreationModel.getBreakSessionMinutes(),
-                            pomodoroTimerCreationModel.getNumSessions()));
+                pomodoroTimerManager.initiateSession(
+                            pomodoroTimerCreationActivity.getWorkSessionMinutes(),
+                            pomodoroTimerCreationActivity.getBreakSessionMinutes(),
+                            pomodoroTimerCreationActivity.getNumSessions());
             }
         });
     }
@@ -52,7 +51,7 @@ public class PomodoroTimerCreationController {
     }
 
     public void switchToRunningTimer() {
-        this.pomodoroTimerCreationModel.switchToRunningTimer();
+        this.pomodoroTimerCreationActivity.switchToRunningTimer();
     }
 
     public void modelInactive() {

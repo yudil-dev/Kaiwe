@@ -1,4 +1,4 @@
-package comp3350.kaiwe.ui;
+package comp3350.kaiwe.presentation;
 
 public interface IFlashCardDisplay {
     public void revealAnswer(String answer);

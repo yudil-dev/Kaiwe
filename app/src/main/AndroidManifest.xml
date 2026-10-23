@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name=".AppManager"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -22,23 +23,26 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".presentation.PomodoroTimerModel"
+            android:name=".presentation.PomodoroTimerActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize">
         </activity>
         <activity
-            android:name=".presentation.PomodoroTimerCreationModel"
+            android:name=".presentation.PomodoroTimerCreationActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
         </activity>
         <activity
-            android:name=".ui.FlashCardDisplayActivity"
+            android:name=".presentation.DeckDisplayActivity"
             android:exported="false" />
         <activity
             android:name=".presentation.CreateCardActivity"
             android:exported="false" />
+
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
+
     </application>
+
 </manifest>
