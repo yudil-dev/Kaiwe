@@ -46,15 +46,6 @@ public class AppManager extends Application {
     }
 
     /**
-     * Retrieves any exception encountered during the application startup lifecycle.
-     *
-     * @return the {@link InvalidAppManagerException} if initialization failed, or null if successful
-     */
-    public InvalidAppManagerException getInitException() {
-        return initException;
-    }
-
-    /**
      * Checks whether an initialization error occurred during application startup.
      *
      * @return true if initialization failed; false otherwise

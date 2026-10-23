@@ -8,7 +8,6 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
  */
 public class FlashCard {
     int id;
-    int deckId;
 
     private String prompt;
     private String answer;
@@ -69,26 +68,5 @@ public class FlashCard {
 
     public void setId(int id) {
         this.id = id;
-    }
-
-    public int getDeckId() {
-        return deckId;
-    }
-
-    public void setDeckId(int deckId) {
-        this.deckId = deckId;
-    }
-
-    /**
-     * Compares the contents of two cards to check if equal
-     * @param compareTo Card being compared with
-     * @return Boolean value confirming whether the contents of the cards are the same
-     */
-    public boolean equals(FlashCard compareTo){
-        boolean isEqual = false;
-        if ((this.getPrompt().equals(compareTo.getPrompt())) && (this.getAnswer().equals(compareTo.getAnswer()))){
-            isEqual = true;
-        }
-        return isEqual;
     }
 }
