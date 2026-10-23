@@ -63,7 +63,7 @@ Data and control flow through a structured top-down architecture:
 ### Architecture Diagram
 Architecture Diagram for the **Kà ìwé** app.
 
-![KaIweArchitectureDiagram.jpg](./KaIweArchitectureDiagram.jpg)
+![KaIweArchitecture.png](./KaIweArchitectureDiagram.jpg)
 
 
 ## Domain Model
