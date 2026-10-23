@@ -23,12 +23,12 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".presentation.PomodoroTimerModel"
+            android:name=".presentation.PomodoroTimerActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize">
         </activity>
         <activity
-            android:name=".presentation.PomodoroTimerCreationModel"
+            android:name=".presentation.PomodoroTimerCreationActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
         </activity>

@@ -7,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import comp3350.kaiwe.AppManager;
-import comp3350.kaiwe.ui.FlashCardDisplayActivity;
 
 /**
  * NavigationBarController
@@ -51,11 +50,11 @@ public class NavigationBarController {
                 return true;
             }
             else if (id == pomodoroTabId) {
-                if (AppManager.getPomodoroTimerManager().isCurrentlyActive()) {
-                    owner.startActivity(new Intent(owner, PomodoroTimerModel.class));
+                if (((AppManager) owner.getApplicationContext()).getPomodoroTimerManager().isCurrentlyActive()) {
+                    owner.startActivity(new Intent(owner, PomodoroTimerActivity.class));
                 }
                 else {
-                    owner.startActivity(new Intent(owner, PomodoroTimerCreationModel.class));
+                    owner.startActivity(new Intent(owner, PomodoroTimerCreationActivity.class));
                 }
 
                 return true;

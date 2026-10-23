@@ -53,6 +53,10 @@ public class PomodoroTimerManager {
         return (this.currSession != null);
     }
 
+    public void initiateSession(int workSessionMinutes, int breakSessionMinutes, int numSessions) {
+        createNewSession(new PomodoroTimer(workSessionMinutes, breakSessionMinutes, numSessions));
+    }
+
     /**
      * Commences a new Pomodoro cycle
      * @param newTimer a timer for a brand new session
