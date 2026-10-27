@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit;
 import comp3350.kaiwe.objects.PomodoroTimer;
 import comp3350.kaiwe.objects.Timeable;
 import comp3350.kaiwe.logic.exceptions.InvalidTimerFormatException;
-import comp3350.kaiwe.presentation.PomodoroTimerController;
+import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 
 public class PomodoroTimerManagerTest {
@@ -44,7 +44,7 @@ public class PomodoroTimerManagerTest {
         };
 
         this.pomodoroTimerManager.pomodoroTimerControllerInactive();
-        PomodoroTimerController dummyController = new PomodoroTimerController(null, null) {
+        PomodoroTimerRunningController dummyController = new PomodoroTimerRunningController(null, null) {
             @Override
             public void setUpListeners() {
             }
@@ -221,7 +221,7 @@ public class PomodoroTimerManagerTest {
 
         this.pomodoroTimerManager.pomodoroTimerControllerInactive();
         this.pomodoroTimerManager.setPomodoroTimerController(
-                    new PomodoroTimerController(null, null) {
+                    new PomodoroTimerRunningController(null, null) {
                         @Override
                         public void setUpListeners() {
                         }
@@ -264,7 +264,7 @@ public class PomodoroTimerManagerTest {
 
         this.pomodoroTimerManager.pomodoroTimerControllerInactive();
         this.pomodoroTimerManager.setPomodoroTimerController(
-                new PomodoroTimerController(null, null) {
+                new PomodoroTimerRunningController(null, null) {
                     @Override
                     public void setUpListeners() {
                     }

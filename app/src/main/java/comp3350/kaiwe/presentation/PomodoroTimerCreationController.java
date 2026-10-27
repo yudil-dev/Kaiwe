@@ -14,26 +14,26 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 public class PomodoroTimerCreationController {
 
     private PomodoroTimerManager pomodoroTimerManager;
-    private PomodoroTimerCreationActivity pomodoroTimerCreationActivity;
+    private PomodoroTimerCreationFragment pomodoroTimerCreationFragment;
 
-    public PomodoroTimerCreationController(PomodoroTimerManager pomodoroTimerManager, PomodoroTimerCreationActivity pomodoroTimerCreationActivity) {
+    public PomodoroTimerCreationController(PomodoroTimerManager pomodoroTimerManager, PomodoroTimerCreationFragment pomodoroTimerCreationFragment) {
         this.pomodoroTimerManager = pomodoroTimerManager;
-        this.pomodoroTimerCreationActivity = pomodoroTimerCreationActivity;
+        this.pomodoroTimerCreationFragment = pomodoroTimerCreationFragment;
         setUpListeners();
     }
 
     // Connect all listeners to appropriate responsibilities
     public void setUpListeners() {
 
-        ImageButton createSessionButton = this.pomodoroTimerCreationActivity.getCreateTimerButton();
+        ImageButton createSessionButton = this.pomodoroTimerCreationFragment.getCreateTimerButton();
 
         createSessionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 pomodoroTimerManager.initiateSession(
-                            pomodoroTimerCreationActivity.getWorkSessionMinutes(),
-                            pomodoroTimerCreationActivity.getBreakSessionMinutes(),
-                            pomodoroTimerCreationActivity.getNumSessions());
+                            pomodoroTimerCreationFragment.getWorkSessionMinutes(),
+                            pomodoroTimerCreationFragment.getBreakSessionMinutes(),
+                            pomodoroTimerCreationFragment.getNumSessions());
             }
         });
     }
@@ -51,7 +51,7 @@ public class PomodoroTimerCreationController {
     }
 
     public void switchToRunningTimer() {
-        this.pomodoroTimerCreationActivity.switchToRunningTimer();
+        this.pomodoroTimerCreationFragment.switchToRunningTimer();
     }
 
     public void modelInactive() {

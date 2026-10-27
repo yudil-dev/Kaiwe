@@ -8,7 +8,7 @@ import comp3350.kaiwe.objects.DecrementingTimer;
 import comp3350.kaiwe.objects.PomodoroTimer;
 import comp3350.kaiwe.objects.Timeable;
 import comp3350.kaiwe.logic.exceptions.InvalidTimerFormatException;
-import comp3350.kaiwe.presentation.PomodoroTimerController;
+import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 
 /**
@@ -19,17 +19,17 @@ import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 
 public class PomodoroTimerManager {
 
-    private PomodoroTimerController pomodoroTimerController;
+    private PomodoroTimerRunningController pomodoroTimerRunningController;
     private PomodoroTimerCreationController pomodoroTimerCreationController;
     private PomodoroTimer currSession;
 
     /**
-     * @param pomodoroTimerController a Controller for the timer display
+     * @param pomodoroTimerRunningController a Controller for the timer display
      */
-    public void setPomodoroTimerController(PomodoroTimerController pomodoroTimerController) {
-        this.pomodoroTimerController = pomodoroTimerController;
+    public void setPomodoroTimerController(PomodoroTimerRunningController pomodoroTimerRunningController) {
+        this.pomodoroTimerRunningController = pomodoroTimerRunningController;
         if (this.currSession != null && !this.currSession.isOnWorkPeriod()) {
-            this.pomodoroTimerController.updatePeriod(false);
+            this.pomodoroTimerRunningController.updatePeriod(false);
         }
     }
 
@@ -97,7 +97,7 @@ public class PomodoroTimerManager {
     public void timerUpdated(long millisRemaining) {
         long minutes = TimeUnit.MILLISECONDS.toMinutes(millisRemaining);
 
-        this.pomodoroTimerController.updateTimer(minutes,
+        this.pomodoroTimerRunningController.updateTimer(minutes,
                 TimeUnit.MILLISECONDS.toSeconds(millisRemaining)
                         - TimeUnit.MINUTES.toSeconds(minutes));
         this.currSession.updateTimeLeftInSession(millisRemaining);
@@ -110,7 +110,7 @@ public class PomodoroTimerManager {
         }
         else if (this.currSession.isPaused()){
             long minutes = TimeUnit.MILLISECONDS.toMinutes(this.currSession.getMillisRemaining());
-            this.pomodoroTimerController.setPausedState(minutes,
+            this.pomodoroTimerRunningController.setPausedState(minutes,
                     TimeUnit.MILLISECONDS.toSeconds(this.currSession.getMillisRemaining())
                     - TimeUnit.MINUTES.toSeconds(minutes));
         }
@@ -125,13 +125,13 @@ public class PomodoroTimerManager {
             if (this.currSession.isOnWorkPeriod()) {
                 this.currSession.beginBreak(initTimer(TimeUnit.MINUTES.toMillis(
                         this.currSession.getBreakLengthMinutes())));
-                this.pomodoroTimerController.updatePeriod(false);
+                this.pomodoroTimerRunningController.updatePeriod(false);
             }
             // If a break period has just ended and another session is left, start a new timer
             else if (!this.currSession.completedAllSessions()) {
                 this.currSession.beginWork(initTimer(TimeUnit.MINUTES.toMillis(
                         this.currSession.getWorkLengthMinutes())));
-                this.pomodoroTimerController.updatePeriod(true);
+                this.pomodoroTimerRunningController.updatePeriod(true);
             }
             else {
                 stopTimer();
@@ -163,13 +163,13 @@ public class PomodoroTimerManager {
 
     // Transition out of the currently running timer
     public void stopTimer() {
-        this.pomodoroTimerController.switchToTimerCreation();
+        this.pomodoroTimerRunningController.switchToTimerCreation();
         this.currSession.stopTimer();
         this.currSession = null;
     }
 
     public void pomodoroTimerControllerInactive() {
-        this.pomodoroTimerController = null;
+        this.pomodoroTimerRunningController = null;
     }
     public void pomodoroTimerCreationControllerInactive() {
         this.pomodoroTimerCreationController = null;

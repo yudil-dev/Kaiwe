@@ -7,15 +7,16 @@ import comp3350.kaiwe.logic.DeckManager;
 import comp3350.kaiwe.logic.FlashCardManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
-import comp3350.kaiwe.presentation.PomodoroTimerController;
+import comp3350.kaiwe.presentation.DeckDisplayFragment;
+import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
+import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
-import comp3350.kaiwe.presentation.PomodoroTimerCreationActivity;
-import comp3350.kaiwe.presentation.PomodoroTimerActivity;
 
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.persistence.DeckPersistenceStub;
 import comp3350.kaiwe.persistence.IDeckPersistence;
 import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
+import comp3350.kaiwe.presentation.PomodoroTimerRunningFragment;
 
 /**
  * Global application class serving as the single point of initialization
@@ -58,24 +59,28 @@ public class AppManager extends Application {
         return new FlashCardManager((deckManager.getCurrCard()));
     }
 
-    /**
-     * @param pomodoroTimerActivity the model responsible for Pomodoro timer display
-     * @return the controller connected to the given model
-     */
-    public PomodoroTimerController setPomodoroTimerActivity(PomodoroTimerActivity pomodoroTimerActivity) {
-        PomodoroTimerController pomodoroTimerController
-                = new PomodoroTimerController(pomodoroTimerManager, pomodoroTimerActivity);
-        pomodoroTimerManager.setPomodoroTimerController(pomodoroTimerController);
-        return pomodoroTimerController;
+    public void mainActivityLoaded(DeckDisplayFragment deckDisplayFragment) {
+        this.deckManager.setDeckFragment(deckDisplayFragment);
     }
 
     /**
-     * @param pomodoroTimerCreationModel the model responsible for Pomodoro timer creation display
+     * @param pomodoroTimerRunningFragment the fragment responsible for Pomodoro timer display
      * @return the controller connected to the given model
      */
-    public PomodoroTimerCreationController setPomodoroTimerCreationActivity(PomodoroTimerCreationActivity pomodoroTimerCreationModel) {
+    public PomodoroTimerRunningController setPomodoroTimerActivity(PomodoroTimerRunningFragment pomodoroTimerRunningFragment) {
+        PomodoroTimerRunningController pomodoroTimerRunningController
+                = new PomodoroTimerRunningController(pomodoroTimerManager, pomodoroTimerRunningFragment);
+        pomodoroTimerManager.setPomodoroTimerController(pomodoroTimerRunningController);
+        return pomodoroTimerRunningController;
+    }
+
+    /**
+     * @param pomodoroTimerCreationFragment the fragment responsible for Pomodoro timer creation display
+     * @return the controller connected to the given model
+     */
+    public PomodoroTimerCreationController setPomodoroTimerCreationActivity(PomodoroTimerCreationFragment pomodoroTimerCreationFragment) {
         PomodoroTimerCreationController pomodoroTimerCreationController =
-                new PomodoroTimerCreationController(pomodoroTimerManager, pomodoroTimerCreationModel);
+                new PomodoroTimerCreationController(pomodoroTimerManager, pomodoroTimerCreationFragment);
         pomodoroTimerManager.setPomodoroTimerCreationController(pomodoroTimerCreationController);
         return pomodoroTimerCreationController;
     }

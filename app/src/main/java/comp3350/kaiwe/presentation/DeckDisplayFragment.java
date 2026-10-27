@@ -1,45 +1,55 @@
 package comp3350.kaiwe.presentation;
 
 import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.fragment.app.Fragment;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-
-import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
-
-
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckManager;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 
-
 /**
- * Activity responsible for displaying an active deck session and coordinating
- * card navigation between the logic layer ({@link DeckManager}) and the embedded
- * card presentation ({@link FlashCardFragment}).
+ * DeckDisplayFragment
+ * Responsible for the current state of the view of a practice deck
  */
-public class DeckDisplayActivity extends AppCompatActivity {
 
-    DeckManager deckManager;
-    AppManager appManager;
+public class DeckDisplayFragment extends Fragment {
 
-    TextView deckNameTextView;
-    Button nextButton;
-    Button previousButton;
+    private DeckManager deckManager;
+    private AppManager appManager;
+
+    private TextView deckNameTextView;
+    private Button nextButton;
+    private Button previousButton;
     private TextView cardCounterTextView;
 
 
+    public DeckDisplayFragment() {}
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_deck_display);
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        return inflater.inflate(R.layout.fragment_deck_display, container, false);
+    }
 
-        appManager = (AppManager) getApplicationContext();
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        super.onViewCreated(view, savedInstanceState);
+
+        appManager = (AppManager) requireContext().getApplicationContext();
 
         if (handleInitError()) {
             return;
@@ -48,22 +58,17 @@ public class DeckDisplayActivity extends AppCompatActivity {
         deckManager = appManager.getDeckManager();
 
         //Bind the activity elements with xml elements
-        deckNameTextView = findViewById(R.id.deck_name);
+        deckNameTextView = view.findViewById(R.id.deck_name);
         deckNameTextView.setText(deckManager.getName());
 
-        cardCounterTextView = findViewById(R.id.card_counter);
+        cardCounterTextView = view.findViewById(R.id.card_counter);
         updateCardCounter();
 
-        nextButton = findViewById(R.id.next_button);
+        nextButton = view.findViewById(R.id.next_button);
         nextButton.setOnClickListener(v -> showNextCard());
 
-        previousButton = findViewById(R.id.previous_button);
+        previousButton = view.findViewById(R.id.previous_button);
         previousButton.setOnClickListener(v -> showPreviousCard());
-
-        BottomNavigationView navigationBar = findViewById(R.id.navigationBarPractice);
-        navigationBar.setSelectedItemId(R.id.nav_practice);
-        NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
-                R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_practice);
     }
 
     /**
@@ -100,7 +105,7 @@ public class DeckDisplayActivity extends AppCompatActivity {
      */
     private void notifyFragmentCardChanged() {
 
-        FlashCardFragment fragment = (FlashCardFragment) getSupportFragmentManager()
+        FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
                 .findFragmentById(R.id.flashcard_container);
 
         if (fragment != null && fragment.isAdded()) {
@@ -109,7 +114,7 @@ public class DeckDisplayActivity extends AppCompatActivity {
     }
 
     private void showWarning(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
     }
 
     /**
@@ -123,10 +128,10 @@ public class DeckDisplayActivity extends AppCompatActivity {
         boolean hasError = appManager.hasInitError();
 
         if (hasError) {
-            new AlertDialog.Builder(this)
+            new AlertDialog.Builder(requireContext())
                     .setTitle("Initialization Error")
                     .setMessage("Failed to Initialize App")
-                    .setPositiveButton("Exit", (dialog, which) -> finish())
+                    .setPositiveButton("Exit", (dialog, which) -> requireActivity().finish())
                     .setCancelable(false)
                     .show();
         }
@@ -134,7 +139,7 @@ public class DeckDisplayActivity extends AppCompatActivity {
         return hasError;
     }
 
-    private void updateCardCounter() {
+    public void updateCardCounter() {
         String counterText = deckManager.getCurrentCardNumber() + " / " + deckManager.getTotalCardCount();
         cardCounterTextView.setText(counterText);
     }
