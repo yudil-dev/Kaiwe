@@ -16,6 +16,11 @@ import androidx.fragment.app.Fragment;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 
+/**
+ * PomodoroTimerRunningFragment
+ * Responsible for the current state of the view of a running Pomodoro timer
+ */
+
 public class PomodoroTimerRunningFragment extends Fragment {
 
     private ImageButton imageButtonPomodoroStart;

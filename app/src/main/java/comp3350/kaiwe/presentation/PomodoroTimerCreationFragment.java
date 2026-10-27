@@ -12,6 +12,11 @@ import androidx.fragment.app.Fragment;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 
+/**
+ * PomodoroTimerCreationFragment
+ * Responsible for the current state of the view of pomodoro timer creation
+ */
+
 public class PomodoroTimerCreationFragment extends Fragment {
 
     private PomodoroTimerCreationController pomodoroTimerCreationController;

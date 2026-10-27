@@ -12,10 +12,14 @@ import android.view.View;
 import android.view.ViewGroup;
 import comp3350.kaiwe.R;
 
+/**
+ * PomodoroTimerFragment
+ * Responsible for the current state of the view of the pomodoro timer tab
+ */
+
 public class PomodoroTimerFragment extends Fragment {
 
     private Fragment activeSettingsFragment;
-
 
     public PomodoroTimerFragment() {
 
@@ -33,8 +37,8 @@ public class PomodoroTimerFragment extends Fragment {
 
         super.onViewCreated(view, savedInstanceState);
 
+        // Display creation screen on first display
         FragmentManager childManager = getChildFragmentManager();
-
         this.activeSettingsFragment = new PomodoroTimerCreationFragment();
 
         childManager.beginTransaction()
@@ -43,9 +47,9 @@ public class PomodoroTimerFragment extends Fragment {
                 .commit();
     }
 
+    // Toggle Pomodoro screen to timer creation
     public void switchToRunningTimer() {
         FragmentManager childManager = getChildFragmentManager();
-
         this.activeSettingsFragment = new PomodoroTimerRunningFragment();
 
         childManager.beginTransaction()
@@ -53,9 +57,9 @@ public class PomodoroTimerFragment extends Fragment {
                 .commit();
     }
 
+    // Toggle Pomodoro screen to running timer
     public void switchToCreateTimer() {
         FragmentManager childManager = getChildFragmentManager();
-
         this.activeSettingsFragment = new PomodoroTimerCreationFragment();
 
         childManager.beginTransaction()

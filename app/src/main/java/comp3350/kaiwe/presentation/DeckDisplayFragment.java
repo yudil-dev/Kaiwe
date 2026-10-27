@@ -19,14 +19,19 @@ import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckManager;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 
+/**
+ * DeckDisplayFragment
+ * Responsible for the current state of the view of a practice deck
+ */
+
 public class DeckDisplayFragment extends Fragment {
 
-    DeckManager deckManager;
-    AppManager appManager;
+    private DeckManager deckManager;
+    private AppManager appManager;
 
-    TextView deckNameTextView;
-    Button nextButton;
-    Button previousButton;
+    private TextView deckNameTextView;
+    private Button nextButton;
+    private Button previousButton;
     private TextView cardCounterTextView;
 
 
@@ -36,7 +41,7 @@ public class DeckDisplayFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.new_fragment_flashcard_display, container, false);
+        return inflater.inflate(R.layout.fragment_deck_display, container, false);
     }
 
     @Override

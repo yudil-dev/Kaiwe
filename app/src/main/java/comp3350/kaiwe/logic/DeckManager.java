@@ -5,7 +5,6 @@ import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.presentation.DeckDisplayFragment;
-import comp3350.kaiwe.presentation.FlashCardDisplayController;
 
 /**
  * Manages study session operations and card navigation state for an active {@link Deck}.
@@ -14,7 +13,6 @@ public class DeckManager {
 
     private Deck deck;
     private int currCardIndex;
-
     private DeckDisplayFragment deckFragment;
 
     /**

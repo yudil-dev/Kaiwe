@@ -24,6 +24,7 @@ public class MainActivity extends AppCompatActivity {
 
         DeckDisplayFragment deckDisplayFragment = new DeckDisplayFragment();
 
+        // Set up navigation bar and different tabs
         createCardFragment = new CreateCardFragment();
         practiceFragment = deckDisplayFragment;
         pomodoroTimerFragment = new PomodoroTimerFragment();
@@ -42,11 +43,19 @@ public class MainActivity extends AppCompatActivity {
 
         activeFragment = practiceFragment;
 
-        setUpNavListener(savedInstanceState);
+        setUpNavListener();
+
+        BottomNavigationView nav =
+                findViewById(R.id.main_navigation_bar);
+        nav.setSelectedItemId(R.id.nav_practice);
         ((AppManager) getApplicationContext()).mainActivityLoaded(deckDisplayFragment);
     }
 
-    private void setUpNavListener(Bundle savedInstanceState) {
+    /**
+     * Set up the listener for the navigation bar
+     * When an icon is clicked, the screen switches to that tab
+     */
+    private void setUpNavListener() {
 
         BottomNavigationView nav =
                 findViewById(R.id.main_navigation_bar);
@@ -70,6 +79,7 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
 
+            // Hide old tab and display new one
             getSupportFragmentManager()
                     .beginTransaction()
                     .hide(activeFragment)
@@ -79,10 +89,5 @@ public class MainActivity extends AppCompatActivity {
             activeFragment = selected;
             return true;
         });
-
-        if (savedInstanceState == null) {
-            nav.setSelectedItemId(R.id.nav_practice);
-        }
     }
-
 }

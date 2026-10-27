@@ -23,6 +23,11 @@ import comp3350.kaiwe.logic.FlashCardManager;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
+/**
+ * CreateCardFragment
+ * Responsible for the current state of the view of card creation
+ */
+
 public class CreateCardFragment extends Fragment implements AdapterView.OnItemSelectedListener {
 
     private AppManager appManager;
