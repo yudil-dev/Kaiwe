@@ -7,6 +7,7 @@ import comp3350.kaiwe.logic.DeckManager;
 import comp3350.kaiwe.logic.FlashCardManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
+import comp3350.kaiwe.presentation.CreatePomodoroTimerFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationActivity;
@@ -70,12 +71,12 @@ public class AppManager extends Application {
     }
 
     /**
-     * @param pomodoroTimerCreationModel the model responsible for Pomodoro timer creation display
+     * @param pomodoroTimerCreationFragment the fragment responsible for Pomodoro timer creation display
      * @return the controller connected to the given model
      */
-    public PomodoroTimerCreationController setPomodoroTimerCreationActivity(PomodoroTimerCreationActivity pomodoroTimerCreationModel) {
+    public PomodoroTimerCreationController setPomodoroTimerCreationActivity(CreatePomodoroTimerFragment pomodoroTimerCreationFragment) {
         PomodoroTimerCreationController pomodoroTimerCreationController =
-                new PomodoroTimerCreationController(pomodoroTimerManager, pomodoroTimerCreationModel);
+                new PomodoroTimerCreationController(pomodoroTimerManager, pomodoroTimerCreationFragment);
         pomodoroTimerManager.setPomodoroTimerCreationController(pomodoroTimerCreationController);
         return pomodoroTimerCreationController;
     }

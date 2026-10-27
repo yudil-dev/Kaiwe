@@ -32,7 +32,7 @@ public class PomodoroTimerCreationActivity extends AppCompatActivity {
         NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
                 R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_pomodoro_timer);
 
-        this.pomodoroTimerCreationController = ((AppManager) getApplicationContext()).setPomodoroTimerCreationActivity(this);
+        //this.pomodoroTimerCreationController = ((AppManager) getApplicationContext()).setPomodoroTimerCreationActivity(this);
 
         int minPeriodMinutes = this.pomodoroTimerCreationController.getMinPeriodMinutes();
         int maxPeriodMinutes = this.pomodoroTimerCreationController.getMaxPeriodMinutes();

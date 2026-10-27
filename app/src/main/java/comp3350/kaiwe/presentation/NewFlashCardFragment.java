@@ -2,15 +2,33 @@ package comp3350.kaiwe.presentation;
 
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
 
+import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.logic.DeckManager;
+import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 
 public class NewFlashCardFragment extends Fragment {
+
+    DeckManager deckManager;
+    AppManager appManager;
+
+    TextView deckNameTextView;
+    Button nextButton;
+    Button previousButton;
+    private TextView cardCounterTextView;
+
 
     public NewFlashCardFragment() {}
 
@@ -19,5 +37,105 @@ public class NewFlashCardFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.new_fragment_flashcard_display, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        super.onViewCreated(view, savedInstanceState);
+
+        appManager = (AppManager) requireContext().getApplicationContext();
+
+        if (handleInitError()) {
+            return;
+        }
+
+        deckManager = appManager.getDeckManager();
+
+        //Bind the activity elements with xml elements
+        deckNameTextView = view.findViewById(R.id.deck_name);
+        deckNameTextView.setText(deckManager.getName());
+
+        cardCounterTextView = view.findViewById(R.id.card_counter);
+        updateCardCounter();
+
+        nextButton = view.findViewById(R.id.next_button);
+        nextButton.setOnClickListener(v -> showNextCard());
+
+        previousButton = view.findViewById(R.id.previous_button);
+        previousButton.setOnClickListener(v -> showPreviousCard());
+    }
+
+    /**
+     * Advances to the subsequent card in the deck and refreshes the UI.
+     * Displays a boundary notification if the user is already on the final card.
+     */
+    private void showNextCard() {
+        try {
+            deckManager.getNextCard();
+            notifyFragmentCardChanged();
+            updateCardCounter();
+        } catch (DeckIndexOutOfBoundsException e) {
+            showWarning("You have reached the end of the deck");
+        }
+    }
+
+    /**
+     * Navigates back to the preceding card in the deck and refreshes the UI.
+     * Displays a boundary notification if the user is already on the first card.
+     */
+    private void showPreviousCard() {
+        try {
+            deckManager.getPreviousCard();
+            notifyFragmentCardChanged();
+            updateCardCounter();
+        } catch (DeckIndexOutOfBoundsException e) {
+            showWarning("You are already at the first card");
+        }
+    }
+
+    /**
+     * Locates the active child {@link FlashCardFragment} within its layout container
+     * and instructs it to reload its view model and state for the newly selected card.
+     */
+    private void notifyFragmentCardChanged() {
+
+        FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
+                .findFragmentById(R.id.flashcard_container);
+
+        if (fragment != null && fragment.isAdded()) {
+            fragment.refreshCurrentCard();
+        }
+    }
+
+    private void showWarning(String message) {
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+    }
+
+    /**
+     * Checks if the application encountered an initialization failure.
+     * Displays a blocking alert dialog and exits the activity if an error exists.
+     *
+     * @return true if an initialization error occurred, false otherwise
+     */
+    private boolean handleInitError() {
+
+        boolean hasError = appManager.hasInitError();
+
+        if (hasError) {
+            new AlertDialog.Builder(requireContext())
+                    .setTitle("Initialization Error")
+                    .setMessage("Failed to Initialize App")
+                    .setPositiveButton("Exit", (dialog, which) -> requireActivity().finish())
+                    .setCancelable(false)
+                    .show();
+        }
+
+        return hasError;
+    }
+
+    private void updateCardCounter() {
+        String counterText = deckManager.getCurrentCardNumber() + " / " + deckManager.getTotalCardCount();
+        cardCounterTextView.setText(counterText);
     }
 }

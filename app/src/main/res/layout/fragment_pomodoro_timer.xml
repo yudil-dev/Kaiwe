@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mainBackground"
+    tools:context=".presentation.PomodoroTimerActivity">
+
+    <ImageButton
+        android:id="@+id/imageButtonPomodoroStart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="invisible"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/PomodoroStartIcon"
+        android:src="@drawable/play_icon"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.85"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintVertical_bias="0.0"
+        app:tint="@color/white" />
+
+    <ImageButton
+        android:id="@+id/imageButtonPomodoroStop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/PomodoroStopIcon"
+        app:layout_constraintBottom_toBottomOf="@+id/imageButtonPomodoroPause"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.158"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintVertical_bias="0.0"
+        app:srcCompat="@drawable/stop_icon"
+        app:tint="@color/white" />
+
+    <TextView
+        android:id="@+id/textViewPomodoroHeader"
+        android:layout_width="179dp"
+        android:layout_height="68dp"
+        android:layout_marginTop="56dp"
+        android:fontFamily="@font/quicksand"
+        android:text="@string/PomodoroWorkHeader"
+        android:textAlignment="center"
+        android:textAllCaps="true"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.100000024" />
+
+    <ImageView
+        android:id="@+id/imageViewPomodoroTimerContainer"
+        android:layout_width="340dp"
+        android:layout_height="367dp"
+        android:layout_marginTop="72dp"
+        android:layout_marginBottom="144dp"
+        android:contentDescription="@string/PomodoroTimerContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.492"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textViewPomodoroHeader"
+        app:srcCompat="@drawable/timer_background"
+        app:tint="@color/white" />
+
+    <TextView
+        android:id="@+id/textViewPomodoroCountDown"
+        android:layout_width="228dp"
+        android:layout_height="124dp"
+        android:fontFamily="@font/quicksand"
+        android:text="@string/PomodoroCountDown"
+        android:textAlignment="center"
+        android:textSize="80sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintEnd_toEndOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintStart_toStartOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintTop_toTopOf="@+id/imageViewPomodoroTimerContainer" />
+
+    <ImageButton
+        android:id="@+id/imageButtonPomodoroPause"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/PomodoroPauseIcon"
+        android:visibility="visible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.721"
+        app:layout_constraintStart_toEndOf="@+id/imageButtonPomodoroStop"
+        app:layout_constraintTop_toBottomOf="@+id/imageViewPomodoroTimerContainer"
+        app:layout_constraintVertical_bias="0.0"
+        app:srcCompat="@drawable/pause_icon"
+        app:tint="#FFFFFF" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

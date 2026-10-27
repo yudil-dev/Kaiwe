@@ -16,7 +16,6 @@ import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckManager;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 
-
 /**
  * Activity responsible for displaying an active deck session and coordinating
  * card navigation between the logic layer ({@link DeckManager}) and the embedded

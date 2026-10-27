@@ -35,20 +35,32 @@
         app:layout_constraintTop_toTopOf="@+id/previous_button"
         tools:text="@string/card_counter_placeholder" />
 
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/flashcard_container"
+        android:name="comp3350.kaiwe.presentation.FlashCardFragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/previous_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/deck_name" />
+
     <Button
         android:id="@+id/previous_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="44dp"
-        android:layout_marginTop="652dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginStart="45dp"
+        android:layout_marginTop="640dp"
         android:backgroundTint="@color/white"
         android:fontFamily="@font/quicksand"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
         android:text="@string/previous"
         android:textColor="@color/black"
-        app:layout_constraintBottom_toTopOf="@+id/navigationBarPractice"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -56,7 +68,7 @@
         android:id="@+id/next_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="44dp"
+        android:layout_marginEnd="45dp"
         android:backgroundTint="@color/white"
         android:fontFamily="@font/quicksand"
         android:paddingStart="24dp"
@@ -68,57 +80,5 @@
         app:layout_constraintTop_toTopOf="@+id/previous_button"
         app:layout_constraintVertical_bias="1.0" />
 
-    <TextView
-        android:id="@+id/prompt_text"
-        android:layout_width="322dp"
-        android:layout_height="266dp"
-        android:layout_marginTop="48dp"
-        android:background="@drawable/rounded_box"
-        android:fontFamily="@font/quicksand"
-        android:gravity="center"
-        android:padding="24dp"
-        android:textColor="@color/black"
-        android:textSize="20sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.45"
-        app:layout_constraintHorizontal_bias="0.494"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/deck_name"
-        tools:text="What organelle is known as the powerhouse of the cell?" />
-
-    <Button
-        android:id="@+id/reveal_answer_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="36dp"
-        android:backgroundTint="@color/white"
-        android:fontFamily="@font/quicksand"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:text="@string/reveal_answer"
-        android:textColor="@color/black"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.501"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/prompt_text" />
-
-    <TextView
-        android:id="@+id/answer_text"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="144dp"
-        android:fontFamily="@font/quicksand"
-        android:gravity="center"
-        android:textColor="@color/black"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:visibility="invisible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/reveal_answer_button"
-        tools:text="Mitochondria"
-        tools:visibility="visible" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
