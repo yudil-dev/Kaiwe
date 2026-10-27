@@ -19,7 +19,7 @@ import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckManager;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 
-public class NewFlashCardFragment extends Fragment {
+public class DeckDisplayFragment extends Fragment {
 
     DeckManager deckManager;
     AppManager appManager;
@@ -30,7 +30,7 @@ public class NewFlashCardFragment extends Fragment {
     private TextView cardCounterTextView;
 
 
-    public NewFlashCardFragment() {}
+    public DeckDisplayFragment() {}
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -134,7 +134,7 @@ public class NewFlashCardFragment extends Fragment {
         return hasError;
     }
 
-    private void updateCardCounter() {
+    public void updateCardCounter() {
         String counterText = deckManager.getCurrentCardNumber() + " / " + deckManager.getTotalCardCount();
         cardCounterTextView.setText(counterText);
     }

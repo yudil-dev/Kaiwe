@@ -23,12 +23,12 @@ import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
  */
 public class DeckDisplayActivity extends AppCompatActivity {
 
-    DeckManager deckManager;
-    AppManager appManager;
+    private DeckManager deckManager;
+    private AppManager appManager;
 
-    TextView deckNameTextView;
-    Button nextButton;
-    Button previousButton;
+    private TextView deckNameTextView;
+    private Button nextButton;
+    private Button previousButton;
     private TextView cardCounterTextView;
 
 

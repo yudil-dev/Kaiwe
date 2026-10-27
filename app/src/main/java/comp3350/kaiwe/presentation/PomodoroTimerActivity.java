@@ -12,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 
 /**
@@ -23,7 +22,7 @@ import comp3350.kaiwe.R;
 
 public class PomodoroTimerActivity extends AppCompatActivity {
 
-    private PomodoroTimerController pomodoroTimerController;
+    private PomodoroTimerRunningController pomodoroTimerRunningController;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,19 +33,19 @@ public class PomodoroTimerActivity extends AppCompatActivity {
         NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
                 R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_pomodoro_timer);
 
-        this.pomodoroTimerController = ((AppManager) getApplicationContext()).setPomodoroTimerActivity(this);
+        //this.pomodoroTimerRunningController = ((AppManager) getApplicationContext()).setPomodoroTimerActivity(this);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        this.pomodoroTimerController.beginSession();
+        this.pomodoroTimerRunningController.beginSession();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        pomodoroTimerController.modelInactive();
+        pomodoroTimerRunningController.modelInactive();
     }
 
     public ImageButton getStartButton() {
@@ -94,10 +93,10 @@ public class PomodoroTimerActivity extends AppCompatActivity {
 
         if (workPeriod) {
             pomodoroHeader.setText(R.string.PomodoroWorkHeader);
-            findViewById(R.id.main).setBackgroundColor(getResources().getColor(R.color.mainBackground, null));
+            findViewById(R.id.running_timer_main).setBackgroundColor(getResources().getColor(R.color.mainBackground, null));
         }
         else {
-            findViewById(R.id.main).setBackgroundColor(getResources().getColor(R.color.breakPeriod, null));
+            findViewById(R.id.running_timer_main).setBackgroundColor(getResources().getColor(R.color.breakPeriod, null));
             pomodoroHeader.setText(R.string.PomodoroBreakHeader);
         }
     }

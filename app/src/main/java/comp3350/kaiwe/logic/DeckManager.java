@@ -4,14 +4,18 @@ import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.presentation.DeckDisplayFragment;
+import comp3350.kaiwe.presentation.FlashCardDisplayController;
 
 /**
  * Manages study session operations and card navigation state for an active {@link Deck}.
  */
 public class DeckManager {
 
-    Deck deck;
-    int currCardIndex;
+    private Deck deck;
+    private int currCardIndex;
+
+    private DeckDisplayFragment deckFragment;
 
     /**
      * Initializes a new session with the specified deck, starting at the first card.
@@ -26,6 +30,10 @@ public class DeckManager {
 
         this.deck = deck;
         currCardIndex = 0;
+    }
+
+    public void setDeckFragment(DeckDisplayFragment deckDisplayFragment) {
+        this.deckFragment = deckDisplayFragment;
     }
 
     /**
@@ -88,5 +96,10 @@ public class DeckManager {
      *
      * @param fc the FlashCard to add to the deck
      */
-    public void addCard(FlashCard fc) { deck.addCard(fc);}
+    public void addCard(FlashCard fc) {
+        deck.addCard(fc);
+        if (this.deckFragment != null) {
+            this.deckFragment.updateCardCounter();
+        }
+    }
 }

@@ -1,6 +1,5 @@
 package comp3350.kaiwe.presentation;
 
-import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,6 +7,7 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 
 public class MainActivity extends AppCompatActivity {
@@ -22,51 +22,28 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        BottomNavigationView nav =
-                findViewById(R.id.main_navigation_bar);
+        DeckDisplayFragment deckDisplayFragment = new DeckDisplayFragment();
 
-        //if (savedInstanceState == null) {
-            createCardFragment = new CreateCardFragment();
-            practiceFragment = new NewFlashCardFragment();
-            pomodoroTimerFragment = new CreatePomodoroTimerFragment();
+        createCardFragment = new CreateCardFragment();
+        practiceFragment = deckDisplayFragment;
+        pomodoroTimerFragment = new PomodoroTimerFragment();
 
-            getSupportFragmentManager()
-                    .beginTransaction()
-                    .add(R.id.fragment_container,
-                            createCardFragment, "createCard")
-                    .hide(createCardFragment)
-                    .add(R.id.fragment_container,
-                            pomodoroTimerFragment, "pomodoroTimer")
-                    .hide(pomodoroTimerFragment)
-                    .add(R.id.fragment_container,
-                            practiceFragment, "practice")
-                    .commit();
+        getSupportFragmentManager()
+                .beginTransaction()
+                .add(R.id.fragment_container,
+                        createCardFragment, "createCard")
+                .hide(createCardFragment)
+                .add(R.id.fragment_container,
+                        pomodoroTimerFragment, "pomodoroTimer")
+                .hide(pomodoroTimerFragment)
+                .add(R.id.fragment_container,
+                        practiceFragment, "practice")
+                .commit();
 
-            activeFragment = practiceFragment;
-//        }
-//        else {
-//            createCardFragment = getSupportFragmentManager()
-//                    .findFragmentByTag("createCard");
-//            practiceFragment = getSupportFragmentManager()
-//                    .findFragmentByTag("practice");
-//            pomodoroTimerFragment = getSupportFragmentManager()
-//                    .findFragmentByTag("pomodoroTimer");
-//
-//            int selectedId = nav.getSelectedItemId();
-//
-//            if (selectedId == R.id.nav_practice) {
-//                activeFragment = practiceFragment;
-//            } else if (selectedId == R.id.nav_pomodoro_timer) {
-//                activeFragment = pomodoroTimerFragment;
-//            } else if (selectedId == R.id.nav_manage_cards) {
-//                activeFragment = createCardFragment;
-//            }
-//        }
+        activeFragment = practiceFragment;
 
         setUpNavListener(savedInstanceState);
-
-//        Intent intent = new Intent(this, DeckDisplayActivity.class);
-//        startActivity(intent);
+        ((AppManager) getApplicationContext()).mainActivityLoaded(deckDisplayFragment);
     }
 
     private void setUpNavListener(Bundle savedInstanceState) {
