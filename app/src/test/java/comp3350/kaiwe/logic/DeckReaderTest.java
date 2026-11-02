@@ -8,6 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
+import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
@@ -69,7 +70,7 @@ public class DeckReaderTest {
 
     @Test
     @DisplayName("getPreviousCard throws DeckIndexOutOfBoundsException at the start of the deck")
-    void getPreviousCardBoundaryException() throws NullDeckException {
+    void getPreviousCardBoundaryException() {
 
         assertThrows(DeckIndexOutOfBoundsException.class, reader::getPreviousCard);
         assertEquals(first, deck.getCurrCard());
@@ -77,7 +78,7 @@ public class DeckReaderTest {
 
     @Test
     @DisplayName("getCurrentCardNumber reflects the 1-based index as cards advance and retreat")
-    void getCurrentCardNumberTracking() throws NullDeckException, DeckIndexOutOfBoundsException {
+    void getCurrentCardNumberTracking() throws DeckIndexOutOfBoundsException {
         // Starts on card 1
         assertEquals(0, deck.getCurrCardIndex());
 
@@ -90,5 +91,41 @@ public class DeckReaderTest {
         reader.getPreviousCard();
         assertEquals(1, deck.getCurrCardIndex());
 
+    }
+
+    @Test
+    @DisplayName("removeCurrentCardIndexing ensures that deck indexing is properly updated after removing a card")
+    void removeCurrentCardIndexing() {
+        // Starts on card index 0
+        assertEquals(0, deck.getCurrCardIndex());
+
+        // Increments to 1
+        deck.incrementCurrCardIndex();
+        reader.removeCurrentCard();
+
+       assertEquals(2, deck.getCards().size());
+       assertEquals(0, deck.getCurrCardIndex());
+
+    }
+
+    @Test
+    @DisplayName("removeLastCurrentCard ensures that deck indexing and error handling is properly updated after removing the last card")
+    void removeLastCurrentCard() throws DeckIndexOutOfBoundsException {
+
+        // Increments to last card
+        deck.incrementCurrCardIndex();
+        deck.incrementCurrCardIndex();
+
+        // Removes all cards, updating to the next card in the queue
+        reader.removeCurrentCard();
+        reader.getNextCard();
+        reader.removeCurrentCard();
+        reader.getNextCard();
+        reader.removeCurrentCard();
+        assertThrows(EmptyDeckException.class, () -> reader.getNextCard());
+        assertThrows(EmptyDeckException.class, () -> reader.getPreviousCard());
+
+        assertEquals(0, deck.getCards().size());
+        assertEquals(-1, deck.getCurrCardIndex());
     }
 }

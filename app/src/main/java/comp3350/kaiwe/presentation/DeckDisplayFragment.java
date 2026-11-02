@@ -1,5 +1,7 @@
 package comp3350.kaiwe.presentation;
 
+import static android.view.View.INVISIBLE;
+
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -19,6 +21,7 @@ import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckReader;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
+import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
 import comp3350.kaiwe.objects.Deck;
 
 /**
@@ -76,7 +79,15 @@ public class DeckDisplayFragment extends Fragment {
         previousButton.setOnClickListener(v -> showPreviousCard());
 
         markKnownButton = view.findViewById(R.id.buttonKnown);
-        //previousButton.setOnClickListener();
+        markKnownButton.setOnClickListener(v -> markCardAsKnown());
+    }
+
+    /**
+     * Marks the current card as known, so it does not need to be practiced anymore
+     */
+    private void markCardAsKnown() {
+       reader.removeCurrentCard();
+       showNextCard();
     }
 
     /**
@@ -90,6 +101,31 @@ public class DeckDisplayFragment extends Fragment {
             updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {
             showWarning("You have reached the end of the deck");
+        } catch (EmptyDeckException e) {
+            hideButtons();
+            notifyFragmentNoCardsRemaining();
+            cardCounterTextView.setText("0/0");
+        }
+    }
+
+    /*
+    Removes practice buttons from user view
+     */
+    private void hideButtons() {
+        markKnownButton.setVisibility(INVISIBLE);
+        nextButton.setVisibility(INVISIBLE);
+        previousButton.setVisibility(INVISIBLE);
+    }
+
+    /**
+     * Alerts the flash card fragment that no cards remain to be studied
+     */
+    private void notifyFragmentNoCardsRemaining() {
+        FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
+                .findFragmentById(R.id.flashcard_container);
+
+        if (fragment != null && fragment.isAdded()) {
+            fragment.displayNoCards();
         }
     }
 
@@ -104,6 +140,9 @@ public class DeckDisplayFragment extends Fragment {
             updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {
             showWarning("You are already at the first card");
+        } catch (EmptyDeckException e) {
+            hideButtons();
+            notifyFragmentNoCardsRemaining();
         }
     }
 

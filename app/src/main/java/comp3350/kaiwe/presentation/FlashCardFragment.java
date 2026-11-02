@@ -1,5 +1,7 @@
 package comp3350.kaiwe.presentation;
 
+import static android.view.View.INVISIBLE;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -66,7 +68,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      */
     public void setPrompt(String prompt) {
         promptTextView.setText(prompt);
-        this.toggleAnswerButton.setText(R.string.reveal_answer);
+        toggleAnswerButton.setText(R.string.reveal_answer);
     }
 
     /**
@@ -85,5 +87,10 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      */
     public void refreshCurrentCard() {
         setupController();
+    }
+
+    public void displayNoCards() {
+        toggleAnswerButton.setVisibility(INVISIBLE);
+        promptTextView.setText(R.string.NoCardsRemaining);
     }
 }
