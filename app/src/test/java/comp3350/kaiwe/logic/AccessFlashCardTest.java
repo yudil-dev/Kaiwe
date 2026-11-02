@@ -13,12 +13,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class AccessFlashCardTest {
 
     private Deck deck;
-    private AccessFlashCards test;
+    private ModifyDeck test;
 
     @BeforeEach
     public void setup() {
         this.deck = new Deck("Testing Deck");
-        this.test = new AccessFlashCards(this.deck);
+        this.test = new ModifyDeck(this.deck);
     }
 
     @Test

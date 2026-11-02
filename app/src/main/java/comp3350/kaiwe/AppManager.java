@@ -3,6 +3,7 @@ package comp3350.kaiwe;
 import android.app.Application;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
+import comp3350.kaiwe.logic.DeckReader;
 import comp3350.kaiwe.logic.FlashCardManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
@@ -24,7 +25,9 @@ import comp3350.kaiwe.presentation.PomodoroTimerRunningFragment;
 public class AppManager extends Application {
 
     private IDeckPersistence deckPersistence;
+
     private Deck deck;
+    private DeckReader reader;
     private InvalidAppManagerException initException;
     private PomodoroTimerManager pomodoroTimerManager;
     public PomodoroTimerManager getPomodoroTimerManager() {return pomodoroTimerManager;}
@@ -39,6 +42,7 @@ public class AppManager extends Application {
         try {
             deckPersistence = new DeckPersistenceStub();
             deck = deckPersistence.load();
+            reader = new DeckReader(deck);
             pomodoroTimerManager = new PomodoroTimerManager();
         } catch (InvalidDeckException e) {
             this.initException = new InvalidAppManagerException();
@@ -59,7 +63,7 @@ public class AppManager extends Application {
     }
 
     public void mainActivityLoaded(DeckDisplayFragment deckDisplayFragment) {
-        this.deck.setDeckFragment(deckDisplayFragment);
+        this.reader.setDeckFragment(deckDisplayFragment);
     }
 
     /**
@@ -85,5 +89,6 @@ public class AppManager extends Application {
     }
 
     public Deck getDeck() {return deck;}
+    public DeckReader getReader() {return reader;}
 
 }

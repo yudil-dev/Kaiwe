@@ -1,0 +1,94 @@
+package comp3350.kaiwe.logic;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
+import comp3350.kaiwe.logic.exceptions.NullDeckException;
+import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.FlashCard;
+
+public class DeckReaderTest {
+    private Deck deck;
+    private DeckReader reader;
+
+    private FlashCard first;
+    private FlashCard second;
+    private FlashCard third;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        deck = new Deck("Biology");
+        reader = new DeckReader(deck);
+
+        first = new FlashCard("Prompt 1", "Answer 1");
+        second = new FlashCard("Prompt 2", "Answer 2");
+        third = new FlashCard("Prompt 3", "Answer 3");
+
+        deck.addCard(first);
+        deck.addCard(second);
+        deck.addCard(third);
+    }
+
+    @Test
+    @DisplayName("getNextCard advances index sequentially and returns expected cards")
+    void getNextCardSuccess() throws DeckIndexOutOfBoundsException {
+        reader.getNextCard();
+        assertEquals(second, deck.getCurrCard());
+
+        reader.getNextCard();
+        assertEquals(third, deck.getCurrCard());
+    }
+
+    @Test
+    @DisplayName("getNextCard throws DeckIndexOutOfBoundsException at the end of the deck")
+    void getNextCardBoundaryException() throws DeckIndexOutOfBoundsException {
+
+        reader.getNextCard(); // Index 1 (card2)
+        reader.getNextCard(); // Index 2 (card3 - last card)
+
+        assertThrows(DeckIndexOutOfBoundsException.class, reader::getNextCard);
+        assertEquals(third, deck.getCurrCard());
+    }
+
+    @Test
+    @DisplayName("getPreviousCard moves back to the preceding card after advancing")
+    void getPreviousCardSuccess() throws DeckIndexOutOfBoundsException {
+        reader.getNextCard();
+        reader.getNextCard();
+
+        reader.getPreviousCard();
+        assertEquals(second, deck.getCurrCard());
+        reader.getPreviousCard();
+        assertEquals(third, deck.getCurrCard());
+    }
+
+    @Test
+    @DisplayName("getPreviousCard throws DeckIndexOutOfBoundsException at the start of the deck")
+    void getPreviousCardBoundaryException() throws NullDeckException {
+
+        assertThrows(DeckIndexOutOfBoundsException.class, reader::getPreviousCard);
+        assertEquals(first, deck.getCurrCard());
+    }
+
+    @Test
+    @DisplayName("getCurrentCardNumber reflects the 1-based index as cards advance and retreat")
+    void getCurrentCardNumberTracking() throws NullDeckException, DeckIndexOutOfBoundsException {
+        // Starts on card 1
+        assertEquals(0, deck.getCurrCardIndex());
+
+        reader.getNextCard();
+        assertEquals(1, deck.getCurrCardIndex());
+
+        reader.getNextCard();
+        assertEquals(2, deck.getCurrCardIndex());
+
+        reader.getPreviousCard();
+        assertEquals(1, deck.getCurrCardIndex());
+
+    }
+}
