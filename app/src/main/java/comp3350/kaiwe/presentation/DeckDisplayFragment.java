@@ -18,6 +18,7 @@ import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckManager;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
+import comp3350.kaiwe.objects.Deck;
 
 /**
  * DeckDisplayFragment
@@ -26,7 +27,7 @@ import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 
 public class DeckDisplayFragment extends Fragment {
 
-    private DeckManager deckManager;
+    private Deck deck;
     private AppManager appManager;
 
     private TextView deckNameTextView;
@@ -55,11 +56,11 @@ public class DeckDisplayFragment extends Fragment {
             return;
         }
 
-        deckManager = appManager.getDeckManager();
+        deck = appManager.getDeck();
 
         //Bind the activity elements with xml elements
         deckNameTextView = view.findViewById(R.id.deck_name);
-        deckNameTextView.setText(deckManager.getName());
+        deckNameTextView.setText(deck.getName());
 
         cardCounterTextView = view.findViewById(R.id.card_counter);
         updateCardCounter();
@@ -77,7 +78,7 @@ public class DeckDisplayFragment extends Fragment {
      */
     private void showNextCard() {
         try {
-            deckManager.getNextCard();
+            deck.getNextCard();
             notifyFragmentCardChanged();
             updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {
@@ -91,7 +92,7 @@ public class DeckDisplayFragment extends Fragment {
      */
     private void showPreviousCard() {
         try {
-            deckManager.getPreviousCard();
+            deck.getPreviousCard();
             notifyFragmentCardChanged();
             updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {
@@ -140,7 +141,7 @@ public class DeckDisplayFragment extends Fragment {
     }
 
     public void updateCardCounter() {
-        String counterText = deckManager.getCurrentCardNumber() + " / " + deckManager.getTotalCardCount();
+        String counterText = deck.getCurrentCardNumber() + " / " + deck.getTotalCardCount();
         cardCounterTextView.setText(counterText);
     }
 }
