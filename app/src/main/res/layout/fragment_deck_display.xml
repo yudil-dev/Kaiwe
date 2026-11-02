@@ -43,42 +43,50 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="20dp"
-        android:layout_marginBottom="16dp"
         app:layout_constraintBottom_toTopOf="@+id/previous_button"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/deck_name" />
 
-    <Button
+    <ImageButton
         android:id="@+id/previous_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="45dp"
-        android:layout_marginTop="640dp"
-        android:backgroundTint="@color/white"
-        android:fontFamily="@font/quicksand"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:text="@string/previous"
-        android:textColor="@color/black"
+        android:layout_width="85dp"
+        android:layout_height="70dp"
+        android:layout_marginStart="60dp"
+        android:layout_marginTop="576dp"
+        android:background="#00FFFFFF"
+        android:contentDescription="@string/PracticePreviousButtonDesc"
+        android:scaleType="fitCenter"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/baseline_arrow_circle_left_24"
+        app:tint="#FFFFFF" />
 
-    <Button
+    <ImageButton
         android:id="@+id/next_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="45dp"
-        android:backgroundTint="@color/white"
-        android:fontFamily="@font/quicksand"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:text="@string/next"
-        android:textColor="@color/black"
-        app:layout_constraintBottom_toBottomOf="@+id/previous_button"
+        android:layout_width="85dp"
+        android:layout_height="70dp"
+        android:layout_marginEnd="60dp"
+        android:background="#00FFFFFF"
+        android:contentDescription="@string/PracticeNextButtonDesc"
+        android:scaleType="fitCenter"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/previous_button"
-        app:layout_constraintVertical_bias="1.0" />
+        app:srcCompat="@drawable/baseline_arrow_circle_right_24"
+        app:tint="#FFFFFF" />
 
+    <Button
+        android:id="@+id/buttonKnown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/ButtonKnownText"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="#62824B"
+        app:cornerRadius="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/previous_button" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
