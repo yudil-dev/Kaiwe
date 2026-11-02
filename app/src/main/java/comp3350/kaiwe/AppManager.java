@@ -89,6 +89,4 @@ public class AppManager extends Application {
     }
 
     public Deck getDeck() {return deck;}
-    public DeckReader getReader() {return reader;}
-
 }
