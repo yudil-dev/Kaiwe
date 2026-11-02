@@ -13,7 +13,7 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 public class PomodoroTimerRunningController {
 
-    private PomodoroTimerManager pomodoroTimerManager;
+    private final PomodoroTimerManager pomodoroTimerManager;
     private PomodoroTimerRunningFragment pomodoroTimerRunningFragment;
 
     public PomodoroTimerRunningController(PomodoroTimerManager pomodoroTimerManager, PomodoroTimerRunningFragment pomodoroTimerRunningFragment) {

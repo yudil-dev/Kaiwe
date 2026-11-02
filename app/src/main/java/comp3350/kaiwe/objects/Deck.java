@@ -6,7 +6,7 @@ import java.util.List;
 public class Deck {
 
     private String name;
-    private List<FlashCard> cards;
+    private final List<FlashCard> cards;
     private int currCardIndex;
 
     public Deck(String name){

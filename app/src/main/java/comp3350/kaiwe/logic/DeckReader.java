@@ -6,7 +6,7 @@ import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.presentation.DeckDisplayFragment;
 
 public class DeckReader {
-    private Deck deck;
+    private final Deck deck;
     private DeckDisplayFragment deckFragment;
 
     public DeckReader(Deck deck) {
