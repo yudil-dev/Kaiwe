@@ -7,8 +7,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import comp3350.kaiwe.logic.exceptions.NullDeckException;
-
 public class DeckTest {
     private Deck deck;
     private FlashCard card1;
@@ -36,7 +34,7 @@ public class DeckTest {
 
     @Test
     @DisplayName("Deck name and initial card are properly initialized")
-    void testInitialState() throws NullDeckException {
+    void testInitialState(){
         assertEquals("Biology", deck.getName());
         assertNotNull(deck.getCurrCard());
         assertEquals(card1, deck.getCurrCard());

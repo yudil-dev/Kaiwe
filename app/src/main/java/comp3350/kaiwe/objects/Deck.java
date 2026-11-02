@@ -3,9 +3,6 @@ package comp3350.kaiwe.objects;
 import java.util.ArrayList;
 import java.util.List;
 
-import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
-import comp3350.kaiwe.presentation.DeckDisplayFragment;
-
 public class Deck {
 
     private String name;
