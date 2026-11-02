@@ -17,8 +17,9 @@ import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.DeckManager;
+import comp3350.kaiwe.logic.DeckReader;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
+import comp3350.kaiwe.objects.Deck;
 
 /**
  * DeckDisplayFragment
@@ -27,7 +28,8 @@ import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 
 public class DeckDisplayFragment extends Fragment {
 
-    private DeckManager deckManager;
+    private DeckReader reader;
+    private Deck deck;
     private AppManager appManager;
 
     private TextView deckNameTextView;
@@ -57,11 +59,12 @@ public class DeckDisplayFragment extends Fragment {
             return;
         }
 
-        deckManager = appManager.getDeckManager();
+        deck = appManager.getDeck();
+        reader = new DeckReader(deck);
 
         //Bind the activity elements with xml elements
         deckNameTextView = view.findViewById(R.id.deck_name);
-        deckNameTextView.setText(deckManager.getName());
+        deckNameTextView.setText(deck.getName());
 
         cardCounterTextView = view.findViewById(R.id.card_counter);
         updateCardCounter();
@@ -82,7 +85,7 @@ public class DeckDisplayFragment extends Fragment {
      */
     private void showNextCard() {
         try {
-            deckManager.getNextCard();
+            reader.getNextCard();
             notifyFragmentCardChanged();
             updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {
@@ -96,7 +99,7 @@ public class DeckDisplayFragment extends Fragment {
      */
     private void showPreviousCard() {
         try {
-            deckManager.getPreviousCard();
+            reader.getPreviousCard();
             notifyFragmentCardChanged();
             updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {
@@ -145,7 +148,8 @@ public class DeckDisplayFragment extends Fragment {
     }
 
     public void updateCardCounter() {
-        String counterText = deckManager.getCurrentCardNumber() + " / " + deckManager.getTotalCardCount();
+        // +1: Internal object is 0-indexed
+        String counterText = (deck.getCurrCardIndex() + 1) + " / " + deck.getTotalCardCount();
         cardCounterTextView.setText(counterText);
     }
 }

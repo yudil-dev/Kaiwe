@@ -18,8 +18,8 @@ import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.DeckManager;
-import comp3350.kaiwe.logic.FlashCardManager;
+import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
@@ -31,7 +31,7 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 public class CreateCardFragment extends Fragment implements AdapterView.OnItemSelectedListener {
 
     private AppManager appManager;
-    private DeckManager deckManager;
+    private Deck deck;
 
     public CreateCardFragment() {}
 
@@ -49,7 +49,7 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
 
         // set instance vars
         this.appManager = (AppManager) requireContext().getApplicationContext();
-        this.deckManager = appManager.getDeckManager();
+        this.deck = appManager.getDeck();
 
         // take the instance of Spinner and apply OnItemSelectedListener on it
         Spinner spin = view.findViewById(R.id.spinner);
@@ -59,7 +59,7 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
         ArrayAdapter<String> ad = new ArrayAdapter<>(
                 requireContext(),
                 android.R.layout.simple_spinner_item,
-                (new String[]{deckManager.getName()}) // FIXME: Change this
+                (new String[]{deck.getName()}) // FIXME: Change this
         );
 
         // set simple layout resource file for each item of spinner
@@ -80,8 +80,7 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
                 String prompt = editPrompt.getText().toString();
                 String answer = editAnswer.getText().toString();
                 try {
-                    FlashCardManager flashCardManager = new FlashCardManager(prompt, answer);
-                    deckManager.addCard(flashCardManager.getCard());
+                    deck.addCard(new FlashCard(prompt, answer));
                 } catch (EmptyPromptException e) {
                     showWarning("Prompt cannot be empty!");
                 } catch (EmptyAnswerException e) {
