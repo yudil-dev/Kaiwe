@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -32,6 +33,7 @@ public class DeckDisplayFragment extends Fragment {
     private TextView deckNameTextView;
     private ImageButton nextButton;
     private ImageButton previousButton;
+    private Button markKnownButton;
     private TextView cardCounterTextView;
 
 
@@ -69,6 +71,9 @@ public class DeckDisplayFragment extends Fragment {
 
         previousButton = view.findViewById(R.id.previous_button);
         previousButton.setOnClickListener(v -> showPreviousCard());
+
+        markKnownButton = view.findViewById(R.id.buttonKnown);
+        //previousButton.setOnClickListener();
     }
 
     /**
