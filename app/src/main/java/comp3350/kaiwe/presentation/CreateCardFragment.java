@@ -18,8 +18,8 @@ import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.FlashCardManager;
 import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
@@ -80,8 +80,7 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
                 String prompt = editPrompt.getText().toString();
                 String answer = editAnswer.getText().toString();
                 try {
-                    FlashCardManager flashCardManager = new FlashCardManager(prompt, answer);
-                    deck.addCard(flashCardManager.getCard());
+                    deck.addCard(new FlashCard(prompt, answer));
                 } catch (EmptyPromptException e) {
                     showWarning("Prompt cannot be empty!");
                 } catch (EmptyAnswerException e) {

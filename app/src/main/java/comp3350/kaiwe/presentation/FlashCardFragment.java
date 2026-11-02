@@ -37,7 +37,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         answerTextView = view.findViewById(R.id.answer_text);
 
         AppManager appManager = (AppManager) requireActivity().getApplicationContext();
-        controller = new FlashCardDisplayController(this, appManager.getCurrentCardManager());
+        controller = new FlashCardDisplayController(this, appManager.getCurrentCard());
 
         Button revealAnswerButton = view.findViewById(R.id.reveal_answer_button);
         revealAnswerButton.setOnClickListener(v -> controller.onRevealAnswerClicked());
@@ -71,7 +71,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      */
     private void setupController() {
         AppManager appManager = (AppManager) requireActivity().getApplicationContext();
-        controller = new FlashCardDisplayController(this, appManager.getCurrentCardManager());
+        controller = new FlashCardDisplayController(this, appManager.getCurrentCard());
         controller.init();
     }
 

@@ -4,10 +4,10 @@ import android.app.Application;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
 import comp3350.kaiwe.logic.DeckReader;
-import comp3350.kaiwe.logic.FlashCardManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.presentation.DeckDisplayFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
@@ -58,8 +58,8 @@ public class AppManager extends Application {
         return initException != null;
     }
 
-    public FlashCardManager getCurrentCardManager() {
-        return new FlashCardManager((deck.getCurrCard()));
+    public FlashCard getCurrentCard() {
+        return deck.getCurrCard();
     }
 
     public void mainActivityLoaded(DeckDisplayFragment deckDisplayFragment) {
