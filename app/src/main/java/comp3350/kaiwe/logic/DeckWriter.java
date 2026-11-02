@@ -8,11 +8,11 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 /**
  * Logic for manipulating flash cards inside of decks.
  */
-public class ModifyDeck {
+public class DeckWriter {
 
     private final Deck deck;
 
-    public ModifyDeck(final Deck deck) {
+    public DeckWriter(final Deck deck) {
         this.deck = deck;
     }
 

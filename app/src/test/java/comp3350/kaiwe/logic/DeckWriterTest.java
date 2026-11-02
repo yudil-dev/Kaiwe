@@ -10,15 +10,15 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public class AccessFlashCardTest {
+public class DeckWriterTest {
 
     private Deck deck;
-    private ModifyDeck test;
+    private DeckWriter test;
 
     @BeforeEach
     public void setup() {
         this.deck = new Deck("Testing Deck");
-        this.test = new ModifyDeck(this.deck);
+        this.test = new DeckWriter(this.deck);
     }
 
     @Test

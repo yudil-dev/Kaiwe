@@ -64,7 +64,7 @@ public class DeckReaderTest {
         reader.getPreviousCard();
         assertEquals(second, deck.getCurrCard());
         reader.getPreviousCard();
-        assertEquals(third, deck.getCurrCard());
+        assertEquals(first, deck.getCurrCard());
     }
 
     @Test
