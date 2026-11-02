@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Kaiwe</string>
     <string name="reveal_answer">Reveal Answer</string>
+    <string name="show_prompt">Show Prompt</string>
     <string name="study">Study</string>
     <string name="create_card">Create Card</string>
     <string name="add_card">Add Card</string>

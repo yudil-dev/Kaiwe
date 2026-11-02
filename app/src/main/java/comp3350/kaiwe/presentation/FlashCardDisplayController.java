@@ -26,7 +26,7 @@ public class FlashCardDisplayController {
      * Initializes the view state by presenting the prompt for the current card.
      */
     public void init() {
-        view.showPrompt(flashCardManager.getPrompt());
+        view.setPrompt(flashCardManager.getPrompt());
     }
 
     /**
@@ -34,6 +34,6 @@ public class FlashCardDisplayController {
      * fetching the answer from the logic layer and displaying it in the view.
      */
     public void onRevealAnswerClicked() {
-        view.revealAnswer(flashCardManager.getAnswer());
+        view.toggleAnswer(flashCardManager.getAnswer(), flashCardManager.getPrompt());
     }
 }
