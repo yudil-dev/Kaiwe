@@ -28,9 +28,9 @@ public class PomodoroTimerManager {
      */
     public void setPomodoroTimerController(PomodoroTimerRunningController pomodoroTimerRunningController) {
         this.pomodoroTimerRunningController = pomodoroTimerRunningController;
-        if (this.currSession != null && !this.currSession.isOnWorkPeriod()) {
-            this.pomodoroTimerRunningController.updatePeriod(false);
-        }
+//        if (this.currSession != null && !this.currSession.isOnWorkPeriod()) {
+//            this.pomodoroTimerRunningController.updatePeriod(false);
+//        }
     }
 
     public void setPomodoroTimerCreationController(PomodoroTimerCreationController pomodoroTimerCreationController) {
