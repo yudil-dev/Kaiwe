@@ -70,6 +70,15 @@ public class PomodoroTimerRunningController {
 
     public void updatePeriod(boolean workPeriod) {
         this.pomodoroTimerRunningFragment.updatePeriod(workPeriod);
+        if (this.pomodoroTimerRunningFragment != null
+                && this.pomodoroTimerRunningFragment.getParentFragment() != null) {
+            PomodoroNotificationDisplay notificationDisplay = new PomodoroNotificationDisplay();
+            if (workPeriod) {
+
+            } else {
+                notificationDisplay.showWorkSessionCompleteNotification(this.pomodoroTimerRunningFragment.getParentFragment().requireActivity());
+            }
+        }
     }
 
     public void beginSession() {
