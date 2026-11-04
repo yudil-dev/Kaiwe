@@ -23,7 +23,6 @@ import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckReader;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
-import comp3350.kaiwe.objects.Deck;
 
 /**
  * DeckDisplayFragment

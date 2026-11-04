@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
-import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 
@@ -127,5 +126,22 @@ public class DeckReaderTest {
 
         assertEquals(0, deck.getCards().size());
         assertEquals(-1, deck.getCurrCardIndex());
+    }
+
+    @Test
+    @DisplayName("testDeckAttributes ensures that the deck reader correctly passes along Deck attributes")
+    void testDeckAttributes() {
+
+        assertEquals("Biology", reader.getDeckName());
+        assertEquals(first, reader.getCurrentCard());
+        assertEquals(0, reader.getCurrCardIndex());
+
+        deck.incrementCurrCardIndex();
+        deck.incrementCurrCardIndex();
+
+        assertEquals(third, reader.getCurrentCard());
+        assertEquals(2, reader.getCurrCardIndex());
+
+        assertEquals(3, reader.getTotalCardCount());
     }
 }
