@@ -8,7 +8,6 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
-import comp3350.kaiwe.presentation.DeckDisplayFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
@@ -26,11 +25,11 @@ public class AppManager extends Application {
 
     private IDeckPersistence deckPersistence;
 
+    private DeckReader deckReader;
+
     private Deck deck;
-    private DeckReader reader;
     private InvalidAppManagerException initException;
     private PomodoroTimerManager pomodoroTimerManager;
-    public PomodoroTimerManager getPomodoroTimerManager() {return pomodoroTimerManager;}
 
     /**
      * Initializes the persistence layer and loads default application data
@@ -42,7 +41,7 @@ public class AppManager extends Application {
         try {
             deckPersistence = new DeckPersistenceStub();
             deck = deckPersistence.load();
-            reader = new DeckReader(deck);
+            deckReader = new DeckReader(deck.clone());
             pomodoroTimerManager = new PomodoroTimerManager();
         } catch (InvalidDeckException e) {
             this.initException = new InvalidAppManagerException();
@@ -60,10 +59,6 @@ public class AppManager extends Application {
 
     public FlashCard getCurrentCard() {
         return deck.getCurrCard();
-    }
-
-    public void mainActivityLoaded(DeckDisplayFragment deckDisplayFragment) {
-        this.reader.setDeckFragment(deckDisplayFragment);
     }
 
     /**
@@ -88,7 +83,16 @@ public class AppManager extends Application {
         return pomodoroTimerCreationController;
     }
 
-    public Deck getDeck() {return deck;}
-    public DeckReader getReader() {return reader;}
+    public Deck getDeck() {
+        return deck;
+    }
 
+    public DeckReader getDeckReader() {
+        return this.deckReader;
+    }
+
+    public DeckReader refreshDeckReader() {
+        this.deckReader = new DeckReader(this.deck.clone());
+        return this.deckReader;
+    }
 }

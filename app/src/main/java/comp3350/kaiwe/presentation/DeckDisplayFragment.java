@@ -1,6 +1,7 @@
 package comp3350.kaiwe.presentation;
 
 import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
 
 import android.os.Bundle;
 
@@ -32,13 +33,13 @@ import comp3350.kaiwe.objects.Deck;
 public class DeckDisplayFragment extends Fragment {
 
     private DeckReader reader;
-    private Deck deck;
     private AppManager appManager;
 
     private TextView deckNameTextView;
     private ImageButton nextButton;
     private ImageButton previousButton;
     private Button markKnownButton;
+    private Button resetDeckButton;
     private TextView cardCounterTextView;
 
 
@@ -62,12 +63,11 @@ public class DeckDisplayFragment extends Fragment {
             return;
         }
 
-        deck = appManager.getDeck();
-        reader = new DeckReader(deck);
+        reader = appManager.getDeckReader();
 
         //Bind the activity elements with xml elements
         deckNameTextView = view.findViewById(R.id.deck_name);
-        deckNameTextView.setText(deck.getName());
+        deckNameTextView.setText(reader.getDeckName());
 
         cardCounterTextView = view.findViewById(R.id.card_counter);
         updateCardCounter();
@@ -80,6 +80,16 @@ public class DeckDisplayFragment extends Fragment {
 
         markKnownButton = view.findViewById(R.id.buttonKnown);
         markKnownButton.setOnClickListener(v -> markCardAsKnown());
+
+        resetDeckButton = view.findViewById(R.id.buttonReset);
+        resetDeckButton.setOnClickListener(v -> updateDeck(appManager.refreshDeckReader()));
+    }
+
+    private void updateDeck(DeckReader updatedReader) {
+        this.reader = updatedReader;
+        notifyFragmentCardChanged();
+        updateCardCounter();
+        showButtons();
     }
 
     /**
@@ -115,6 +125,12 @@ public class DeckDisplayFragment extends Fragment {
         markKnownButton.setVisibility(INVISIBLE);
         nextButton.setVisibility(INVISIBLE);
         previousButton.setVisibility(INVISIBLE);
+    }
+
+    private void showButtons() {
+        markKnownButton.setVisibility(VISIBLE);
+        nextButton.setVisibility(VISIBLE);
+        previousButton.setVisibility(VISIBLE);
     }
 
     /**
@@ -188,7 +204,7 @@ public class DeckDisplayFragment extends Fragment {
 
     public void updateCardCounter() {
         // +1: Internal object is 0-indexed
-        String counterText = (deck.getCurrCardIndex() + 1) + " / " + deck.getTotalCardCount();
+        String counterText = (reader.getCurrCardIndex() + 1) + " / " + reader.getTotalCardCount();
         cardCounterTextView.setText(counterText);
     }
 }

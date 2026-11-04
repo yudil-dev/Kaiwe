@@ -11,12 +11,13 @@
         android:id="@+id/deck_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="100dp"
+        android:layout_marginTop="76dp"
         android:fontFamily="@font/quicksand"
         android:textColor="@color/black"
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="@string/deck_title_placeHolder" />
@@ -38,12 +39,11 @@
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/flashcard_container"
         android:name="comp3350.kaiwe.presentation.FlashCardFragment"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="384dp"
+        android:layout_height="420dp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="20dp"
-        app:layout_constraintBottom_toTopOf="@+id/previous_button"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/deck_name" />
@@ -52,13 +52,12 @@
         android:id="@+id/previous_button"
         android:layout_width="85dp"
         android:layout_height="70dp"
-        android:layout_marginStart="50dp"
-        android:layout_marginTop="552dp"
+        android:layout_marginStart="44dp"
         android:background="#00FFFFFF"
         android:contentDescription="@string/PracticePreviousButtonDesc"
         android:scaleType="fitCenter"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/flashcard_container"
         app:srcCompat="@drawable/baseline_arrow_circle_left_24"
         app:tint="#FFFFFF" />
 
@@ -79,7 +78,7 @@
         android:id="@+id/buttonKnown"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="36dp"
+        android:layout_marginTop="12dp"
         android:text="@string/ButtonKnownText"
         android:textColor="#FFFFFF"
         app:backgroundTint="#62824B"
@@ -88,5 +87,17 @@
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/previous_button" />
+
+    <Button
+        android:id="@+id/buttonReset"
+        android:layout_width="96dp"
+        android:layout_height="67dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:text="@string/DeckRestartButton"
+        app:backgroundTint="#17566F"
+        app:cornerRadius="40dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

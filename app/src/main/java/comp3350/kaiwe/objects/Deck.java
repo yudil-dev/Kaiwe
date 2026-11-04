@@ -50,4 +50,13 @@ public class Deck {
     public void decrementCurrCardIndex() {
         currCardIndex--;
     }
+
+    public Deck clone() {
+        Deck newDeck =  new Deck(this.name);
+        for (int i = 0; i < this.cards.size(); i++) {
+            newDeck.addCard(this.cards.get(i));
+        }
+
+        return newDeck;
+    }
 }

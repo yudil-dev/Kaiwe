@@ -19,4 +19,5 @@
     <string name="PracticePreviousButtonDesc">Button switches to the previous practice card</string>
     <string name="PracticeNextButtonDesc">Button switches to the next card to learn</string>
     <string name="NoCardsRemaining">You have learned all the cards in this deck!</string>
+    <string name="DeckRestartButton">Restart\nDeck</string>
 </resources>

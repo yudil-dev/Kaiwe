@@ -8,14 +8,9 @@ import comp3350.kaiwe.presentation.DeckDisplayFragment;
 
 public class DeckReader {
     private Deck deck;
-    private DeckDisplayFragment deckFragment;
 
     public DeckReader(Deck deck) {
         this.deck = deck;
-    }
-
-    public void setDeckFragment(DeckDisplayFragment deckDisplayFragment) {
-        this.deckFragment = deckDisplayFragment;
     }
 
     /**
@@ -67,5 +62,21 @@ public class DeckReader {
 
         deck.decrementCurrCardIndex();
         return deck.getCurrCard();
+    }
+
+    public int getCurrCardIndex() {
+        return this.deck.getCurrCardIndex();
+    }
+
+    public int getTotalCardCount() {
+        return this.deck.getTotalCardCount();
+    }
+
+    public String getDeckName() {
+        return this.deck.getName();
+    }
+
+    public FlashCard getCurrentCard() {
+        return this.deck.getCurrCard();
     }
 }

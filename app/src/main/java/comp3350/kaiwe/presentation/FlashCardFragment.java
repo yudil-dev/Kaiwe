@@ -1,6 +1,7 @@
 package comp3350.kaiwe.presentation;
 
 import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
 
 import android.os.Bundle;
 import android.view.View;
@@ -77,8 +78,9 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      */
     private void setupController() {
         AppManager appManager = (AppManager) requireActivity().getApplicationContext();
-        controller = new FlashCardDisplayController(this, appManager.getCurrentCard());
+        controller = new FlashCardDisplayController(this, appManager.getDeckReader().getCurrentCard());
         controller.init();
+        toggleAnswerButton.setVisibility(VISIBLE);
     }
 
     /**
