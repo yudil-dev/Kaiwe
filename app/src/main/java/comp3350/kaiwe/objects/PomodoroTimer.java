@@ -13,9 +13,9 @@ import comp3350.kaiwe.objects.exceptions.InvalidTimerOperationException;
 
 public class PomodoroTimer {
 
-    private static int maxPeriodMinutes = 20;
-    private static int minPeriodMinutes = 2;
-    private static int maxNumSessions = 5;
+    private static final int maxPeriodMinutes = 20;
+    private static final int minPeriodMinutes = 2;
+    private static final int maxNumSessions = 5;
 
     private int breakLengthMinutes;
     private int workLengthMinutes;
