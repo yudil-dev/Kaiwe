@@ -80,7 +80,17 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
                 String prompt = editPrompt.getText().toString();
                 String answer = editAnswer.getText().toString();
                 try {
-                    deck.addCard(new FlashCard(prompt, answer));
+                    FlashCard newFlashCard = new FlashCard(prompt, answer);
+                    deck.addCard(newFlashCard);
+
+                    // TODO: This should not be the long term way to update the practice tab (or add cards to a deck)
+                    // Eventually when the deck has the cards added/saved through the database
+                    // it'll be in its own logic class
+                    // Potential Idea: That logic class has some Notification interface object
+                    // that alerts the practice tab when a new card is added ONLY IF it matches
+                    // the deck that the card is being added to. In that case the card is added
+                    // to the deck copy that is currently being practiced with
+                    this.appManager.updateDeckReader(newFlashCard);
                 } catch (EmptyPromptException e) {
                     showWarning("Prompt cannot be empty!");
                 } catch (EmptyAnswerException e) {

@@ -23,7 +23,7 @@ public class DeckReaderTest {
     @BeforeEach
     void setUp() throws Exception {
         deck = new Deck("Biology");
-        reader = new DeckReader(deck);
+        reader = new DeckReader(deck, null);
 
         first = new FlashCard("Prompt 1", "Answer 1");
         second = new FlashCard("Prompt 2", "Answer 2");

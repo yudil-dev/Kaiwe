@@ -57,6 +57,7 @@ public class DeckDisplayFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         appManager = (AppManager) requireContext().getApplicationContext();
+        appManager.setDeckReader(this);
 
         if (handleInitError()) {
             return;
@@ -81,11 +82,10 @@ public class DeckDisplayFragment extends Fragment {
         markKnownButton.setOnClickListener(v -> markCardAsKnown());
 
         resetDeckButton = view.findViewById(R.id.buttonReset);
-        resetDeckButton.setOnClickListener(v -> updateDeck(appManager.refreshDeckReader()));
+        resetDeckButton.setOnClickListener(v -> appManager.refreshDeckReader());
     }
 
-    private void updateDeck(DeckReader updatedReader) {
-        this.reader = updatedReader;
+    public void updateDeck() {
         notifyFragmentCardChanged();
         updateCardCounter();
         showButtons();

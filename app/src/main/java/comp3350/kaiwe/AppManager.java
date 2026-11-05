@@ -8,6 +8,7 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.presentation.DeckDisplayFragment;
 import comp3350.kaiwe.presentation.ITimerNotificationDisplay;
 import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
@@ -43,7 +44,6 @@ public class AppManager extends Application {
         try {
             deckPersistence = new DeckPersistenceStub();
             deck = deckPersistence.load();
-            deckReader = new DeckReader(deck.clone());
             pomodoroTimerManager = new PomodoroTimerManager();
         } catch (InvalidDeckException e) {
             this.initException = new InvalidAppManagerException();
@@ -57,6 +57,10 @@ public class AppManager extends Application {
      */
     public boolean hasInitError() {
         return initException != null;
+    }
+
+    public void setDeckReader(DeckDisplayFragment deckDisplayFragment) {
+        this.deckReader = new DeckReader(this.deck.copy(), deckDisplayFragment);
     }
 
     public FlashCard getCurrentCard() {
@@ -94,8 +98,12 @@ public class AppManager extends Application {
         return this.deckReader;
     }
 
-    public DeckReader refreshDeckReader() {
-        this.deckReader = new DeckReader(this.deck.clone());
-        return this.deckReader;
+    public void refreshDeckReader() {
+        this.deckReader.resetDeck(this.deck.copy());
+    }
+
+    public void updateDeckReader(FlashCard flashCard) {
+        this.deckReader.getDeck().addCard(flashCard);
+        this.deckReader.updateDeckDisplay();
     }
 }

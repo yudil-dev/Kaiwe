@@ -51,7 +51,7 @@ public class Deck {
         currCardIndex--;
     }
 
-    public Deck clone() {
+    public Deck copy() {
         Deck newDeck =  new Deck(this.name);
         for (int i = 0; i < this.cards.size(); i++) {
             newDeck.addCard(this.cards.get(i));

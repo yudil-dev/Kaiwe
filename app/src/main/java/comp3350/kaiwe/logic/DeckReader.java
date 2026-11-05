@@ -4,12 +4,15 @@ import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.presentation.DeckDisplayFragment;
 
 public class DeckReader {
     private Deck deck;
+    private DeckDisplayFragment deckDisplayFragment;
 
-    public DeckReader(Deck deck) {
+    public DeckReader(Deck deck, DeckDisplayFragment deckDisplayFragment) {
         this.deck = deck;
+        this.deckDisplayFragment = deckDisplayFragment;
     }
 
     /**
@@ -41,7 +44,10 @@ public class DeckReader {
         if (deck.getCurrCardIndex() == deck.getCards().size() && !deck.getCards().isEmpty()) {
             deck.decrementCurrCardIndex();
         }
-        deck.decrementCurrCardIndex();
+        // Set the index an extra back if more cards remain - the next displayed card will increment
+        if (!deck.getCards().isEmpty()) {
+            deck.decrementCurrCardIndex();
+        }
     }
 
     /**
@@ -77,5 +83,18 @@ public class DeckReader {
 
     public FlashCard getCurrentCard() {
         return this.deck.getCurrCard();
+    }
+
+    public Deck getDeck() {
+        return this.deck;
+    }
+
+    public void resetDeck(Deck deck) {
+        this.deck = deck;
+        this.deckDisplayFragment.updateDeck();
+    }
+
+    public void updateDeckDisplay() {
+        this.deckDisplayFragment.updateDeck();
     }
 }
