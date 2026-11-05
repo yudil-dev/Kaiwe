@@ -2,6 +2,7 @@ package comp3350.kaiwe.logic;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -11,6 +12,7 @@ import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.presentation.DeckDisplayFragment;
 
 public class DeckReaderTest {
     private Deck deck;
@@ -23,7 +25,7 @@ public class DeckReaderTest {
     @BeforeEach
     void setUp() throws Exception {
         deck = new Deck("Biology");
-        reader = new DeckReader(deck, null);
+        reader = new DeckReader(deck, mock(DeckDisplayFragment.class));
 
         first = new FlashCard("Prompt 1", "Answer 1");
         second = new FlashCard("Prompt 2", "Answer 2");
@@ -125,7 +127,8 @@ public class DeckReaderTest {
         assertThrows(EmptyDeckException.class, () -> reader.getPreviousCard());
 
         assertEquals(0, deck.getCards().size());
-        assertEquals(-1, deck.getCurrCardIndex());
+        // Card index shouldn't stay below 0
+        assertEquals(0, deck.getCurrCardIndex());
     }
 
     @Test
@@ -143,5 +146,16 @@ public class DeckReaderTest {
         assertEquals(2, reader.getCurrCardIndex());
 
         assertEquals(3, reader.getTotalCardCount());
+    }
+
+    @Test
+    @DisplayName("testDeckResetting ensures that when resetDeck is called, the reader's deck is the deck passed in")
+    void testDeckResetting() {
+
+        assertEquals(this.deck, this.reader.getDeck());
+        Deck newDeck = new Deck("NewName");
+        this.reader.resetDeck(newDeck);
+
+        assertEquals(newDeck, this.reader.getDeck());
     }
 }

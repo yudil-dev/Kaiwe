@@ -15,6 +15,7 @@ import java.util.concurrent.TimeUnit;
 import comp3350.kaiwe.objects.PomodoroTimer;
 import comp3350.kaiwe.objects.Timeable;
 import comp3350.kaiwe.logic.exceptions.InvalidTimerFormatException;
+import comp3350.kaiwe.presentation.ITimerNotificationDisplay;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 
@@ -44,7 +45,12 @@ public class PomodoroTimerManagerTest {
         };
 
         this.pomodoroTimerManager.pomodoroTimerControllerInactive();
-        PomodoroTimerRunningController dummyController = new PomodoroTimerRunningController(null, null, null) {
+        ITimerNotificationDisplay timerNotificationDisplayDummy = new ITimerNotificationDisplay() {
+            @Override
+            public void periodComplete(boolean onWorkPeriod) {}
+            @Override
+            public void sessionComplete() {}};
+        PomodoroTimerRunningController dummyController = new PomodoroTimerRunningController(null, null, timerNotificationDisplayDummy) {
             @Override
             public void setUpListeners() {
             }
@@ -212,36 +218,41 @@ public class PomodoroTimerManagerTest {
         assertFalse(this.pomodoroTimerManager.isCurrentlyActive());
     }
 
-//    @Test
-//    @DisplayName("Amount of milliseconds left in the logic matches the minutes and seconds displayed to the user")
-//    public void clockUpdatingCalculations() {
-//
-//        final long[] timeLeft = {0, 0};
-//        long millisInput = 90000;
-//
-//        this.pomodoroTimerManager.pomodoroTimerControllerInactive();
-//
-//        this.pomodoroTimerManager.setPomodoroTimerController(
-//                    new PomodoroTimerRunningController(null, null) {
-//                        @Override
-//                        public void setUpListeners() {
-//                        }
-//                        @Override
-//                        public void updateTimer(long minutesLeft, long secondsLeft) {
-//                            timeLeft[0] = minutesLeft;
-//                            timeLeft[1] = secondsLeft;
-//                        }
-//                        @Override
-//                        public void switchToTimerCreation() {
-//                        }
-//                    });
-//
-//        this.pomodoroTimerManager.createNewSession(new PomodoroTimer(1,1,1));
-//        this.pomodoroTimerManager.timerUpdated(millisInput);
-//
-//        assertEquals(millisInput, TimeUnit.MINUTES.toMillis(timeLeft[0])
-//                        + TimeUnit.SECONDS.toMillis(timeLeft[1]));
-//    }
+    @Test
+    @DisplayName("Amount of milliseconds left in the logic matches the minutes and seconds displayed to the user")
+    public void clockUpdatingCalculations() {
+
+        final long[] timeLeft = {0, 0};
+        long millisInput = 90000;
+
+        this.pomodoroTimerManager.pomodoroTimerControllerInactive();
+        ITimerNotificationDisplay timerNotificationDisplayDummy = new ITimerNotificationDisplay() {
+            @Override
+            public void periodComplete(boolean onWorkPeriod) {}
+            @Override
+            public void sessionComplete() {}};
+
+        this.pomodoroTimerManager.setPomodoroTimerController(
+                    new PomodoroTimerRunningController(null, null, timerNotificationDisplayDummy) {
+                        @Override
+                        public void setUpListeners() {
+                        }
+                        @Override
+                        public void updateTimer(long minutesLeft, long secondsLeft) {
+                            timeLeft[0] = minutesLeft;
+                            timeLeft[1] = secondsLeft;
+                        }
+                        @Override
+                        public void switchToTimerCreation() {
+                        }
+                    });
+
+        this.pomodoroTimerManager.createNewSession(new PomodoroTimer(1,1,1));
+        this.pomodoroTimerManager.timerUpdated(millisInput);
+
+        assertEquals(millisInput, TimeUnit.MINUTES.toMillis(timeLeft[0])
+                        + TimeUnit.SECONDS.toMillis(timeLeft[1]));
+    }
 
     @Test
     @DisplayName("Initializing a Timer triggers it as active")
@@ -251,5 +262,15 @@ public class PomodoroTimerManagerTest {
 
         this.pomodoroTimerManager.createNewSession(new PomodoroTimer(1,1,1));
         assertTrue(this.pomodoroTimerManager.isCurrentlyActive());
+    }
+
+    @Test
+    @DisplayName("testBeginSession ensures that the correct method initiates the timer for the first time")
+    public void testBeginSession() {
+
+        this.pomodoroTimerManager.initiateSession(2,2,2);
+        assertFalse(this.timerRunning);
+        this.pomodoroTimerManager.beginSession();
+        assertTrue(this.timerRunning);
     }
 }

@@ -91,7 +91,7 @@ public class DeckReader {
 
     public void resetDeck(Deck deck) {
         this.deck = deck;
-        this.deckDisplayFragment.updateDeck();
+       updateDeckDisplay();
     }
 
     public void updateDeckDisplay() {
