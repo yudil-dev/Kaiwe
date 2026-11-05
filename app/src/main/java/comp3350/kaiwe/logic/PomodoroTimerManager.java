@@ -97,21 +97,7 @@ public class PomodoroTimerManager {
         this.pomodoroTimerRunningController.updateTimer(minutes,
                 TimeUnit.MILLISECONDS.toSeconds(millisRemaining)
                         - TimeUnit.MINUTES.toSeconds(minutes));
-        //this.currSession.updateTimeLeftInSession(millisRemaining);
     }
-
-    // Begin a new period if the Pomodoro cycle has not yet begun
-//    public void renewSession() {
-//        if (!this.currSession.isInProgress()) {
-//            initiateNewPeriod();
-//        }
-//        else if (this.currSession.isPaused()){
-//            long minutes = TimeUnit.MILLISECONDS.toMinutes(this.currSession.getMillisRemaining());
-//            this.pomodoroTimerRunningController.setPausedState(minutes,
-//                    TimeUnit.MILLISECONDS.toSeconds(this.currSession.getMillisRemaining())
-//                    - TimeUnit.MINUTES.toSeconds(minutes));
-//        }
-//    }
 
     public void beginSession() {
         this.currSession.beginWork(initTimer(

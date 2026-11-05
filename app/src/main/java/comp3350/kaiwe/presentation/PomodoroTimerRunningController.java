@@ -85,16 +85,10 @@ public class PomodoroTimerRunningController {
     }
 
     public void beginSession() {
-        //this.pomodoroTimerManager.renewSession();
         this.pomodoroTimerManager.beginSession();
     }
 
     public void switchToTimerCreation() {
         this.pomodoroTimerRunningFragment.switchToPomodoroCreation();
     }
-
-//    public void setPausedState(long minutesLeft, long secondsLeft) {
-//        this.pomodoroTimerRunningFragment.displayPausedTimer();
-//        this.pomodoroTimerRunningFragment.updateTimer(minutesLeft, secondsLeft);
-//    }
 }

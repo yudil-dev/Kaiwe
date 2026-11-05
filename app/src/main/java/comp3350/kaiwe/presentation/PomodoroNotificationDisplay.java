@@ -5,6 +5,12 @@ import android.content.Context;
 
 import comp3350.kaiwe.R;
 
+/**
+ * PomodoroNotificationDisplay
+ * Implements ITimerNotificationDisplay and is responsible for displaying
+ * to the user when Pomodoro periods/sessions are changed
+ */
+
 public class PomodoroNotificationDisplay implements ITimerNotificationDisplay {
 
     private Context mainContext;
@@ -13,6 +19,7 @@ public class PomodoroNotificationDisplay implements ITimerNotificationDisplay {
         this.mainContext = mainContext;
     }
 
+    // Shows a period completion message varying based on the new period
     @Override
     public void periodComplete(boolean onWorkPeriod) {
         int headerId = R.string.BreakNotificationHeader;
@@ -30,6 +37,7 @@ public class PomodoroNotificationDisplay implements ITimerNotificationDisplay {
                 .show();
     }
 
+    // Shows the user a session completion message
     @Override
     public void sessionComplete() {
         new AlertDialog.Builder(mainContext)
