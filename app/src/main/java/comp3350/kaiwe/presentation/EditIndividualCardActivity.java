@@ -1,0 +1,87 @@
+package comp3350.kaiwe.presentation;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+
+import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.R;
+import comp3350.kaiwe.logic.DeckManager;
+import comp3350.kaiwe.logic.FlashCardManager;
+import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+
+public class EditIndividualCardActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
+
+    public static final String EXTRA_CARD_INDEX = "card_index";
+    private AppManager appManager;
+    private DeckManager deckManager;
+    private int editingIndex = -1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_card_creation);
+
+        this.appManager = (AppManager) getApplicationContext();
+        this.deckManager = appManager.getDeckManager();
+        this.editingIndex = getIntent().getIntExtra(EXTRA_CARD_INDEX, -1);
+
+        Button button = findViewById(R.id.addCardButton);
+        EditText editPrompt = findViewById(R.id.editPrompt);
+        EditText editAnswer = findViewById(R.id.editAnswer);
+
+        if (editingIndex != -1) {
+            FlashCard existing = deckManager.getCurrCard(); // index
+            editPrompt.setText(existing.getPrompt());
+            editAnswer.setText(existing.getAnswer());
+            button.setText("Save changes");
+        }
+
+        button.setOnClickListener(it -> {
+            String prompt = editPrompt.getText().toString();
+            String answer = editAnswer.getText().toString();
+            try {
+                FlashCardManager flashCardManager = new FlashCardManager(prompt, answer);
+                if (editingIndex != -1) {
+                    deckManager.updateCard(editingIndex, flashCardManager.getCard());
+                    finish();   // go back to the list
+                }
+            } catch (EmptyPromptException e) {
+                showWarning("Prompt cannot be empty!");
+            } catch (EmptyAnswerException e) {
+                showWarning("Answer cannot be empty!");
+            }
+        });
+    }
+    /**
+     * Called when an item in the Spinner is selected.
+     * TODO: Implement persistence to load decks from database,
+     *
+     * @param parent The AdapterView where the selection happened
+     * @param view The view within the AdapterView that was clicked
+     * @param position The position of the view in the adapter
+     * @param id The row id of the item that is selected
+     */
+    @Override
+    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+        // access the deck's name with parent.getItemAtPosition(position).toString()
+    }
+
+    @Override
+    public void onNothingSelected(AdapterView<?> parent) {
+        // no action needed when no selection is made
+    }
+
+    private void showWarning(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+}

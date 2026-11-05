@@ -3,7 +3,9 @@
     <string name="reveal_answer">Reveal Answer</string>
     <string name="study">Study</string>
     <string name="create_card">Create Card</string>
+    <string name="edit_card">Edit Card</string>
     <string name="add_card">Add Card</string>
+    <string name="save_changes">Save Changes</string>
     <string name="hint_prompt">Prompt…</string>
     <string name="hint_notes">Notes…</string>
     <string name="hint_answer">Answer…</string>

@@ -89,4 +89,8 @@ public class DeckManager {
      * @param fc the FlashCard to add to the deck
      */
     public void addCard(FlashCard fc) { deck.addCard(fc);}
+
+    public void updateCard(int index, FlashCard fc) {
+        deck.updateCard(index, fc);
+    }
 }

@@ -26,4 +26,8 @@ public class Deck {
     public List<FlashCard> getCards() {return cards;}
 
     public void setName(String name) {this.name = name;}
+
+    public void updateCard(int index, FlashCard fc) {
+        cards.set(index, fc);
+    }
 }
