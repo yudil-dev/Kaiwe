@@ -14,6 +14,10 @@
     <string name="NumberSessionsLabel">Number of\nSessions</string>
     <string name="PomodoroCreateIcon">An image button that starts a specified timer session</string>
     <string name="BreakNotificationHeader">Break Time!</string>
+    <string name="WorkNotificationHeader">Time to Work!</string>
+    <string name="SessionCompleteNotificationHeader">Session Complete!</string>
     <string name="BreakNotificationMessage">The work session is finished. Time to take a break!</string>
+    <string name="WorkNotificationMessage">The break session is finished. Time to get back to work!</string>
+    <string name="SessionCompleteNotificationMessage">Great work, you should feel proud of yourself!\nYou have successfully complete a study session.</string>
     <string name="PomodoroNotificationBtnMsg">OK</string>
 </resources>

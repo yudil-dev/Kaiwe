@@ -15,10 +15,14 @@ public class PomodoroTimerRunningController {
 
     private PomodoroTimerManager pomodoroTimerManager;
     private PomodoroTimerRunningFragment pomodoroTimerRunningFragment;
+    private ITimerNotificationDisplay timerNotificationDisplay;
 
-    public PomodoroTimerRunningController(PomodoroTimerManager pomodoroTimerManager, PomodoroTimerRunningFragment pomodoroTimerRunningFragment) {
+    public PomodoroTimerRunningController(PomodoroTimerManager pomodoroTimerManager,
+                                          PomodoroTimerRunningFragment pomodoroTimerRunningFragment,
+                                          ITimerNotificationDisplay timerNotificationDisplay) {
         this.pomodoroTimerManager = pomodoroTimerManager;
         this.pomodoroTimerRunningFragment = pomodoroTimerRunningFragment;
+        this.timerNotificationDisplay = timerNotificationDisplay;
         setUpListeners();
     }
 
@@ -72,25 +76,25 @@ public class PomodoroTimerRunningController {
         this.pomodoroTimerRunningFragment.updatePeriod(workPeriod);
         if (this.pomodoroTimerRunningFragment != null
                 && this.pomodoroTimerRunningFragment.getParentFragment() != null) {
-            PomodoroNotificationDisplay notificationDisplay = new PomodoroNotificationDisplay();
-            if (workPeriod) {
-
-            } else {
-                notificationDisplay.showWorkSessionCompleteNotification(this.pomodoroTimerRunningFragment.getParentFragment().requireActivity());
-            }
+            this.timerNotificationDisplay.periodComplete(workPeriod);
         }
     }
 
+    public void sessionComplete() {
+        this.timerNotificationDisplay.sessionComplete();
+    }
+
     public void beginSession() {
-        this.pomodoroTimerManager.renewSession();
+        //this.pomodoroTimerManager.renewSession();
+        this.pomodoroTimerManager.beginSession();
     }
 
     public void switchToTimerCreation() {
         this.pomodoroTimerRunningFragment.switchToPomodoroCreation();
     }
 
-    public void setPausedState(long minutesLeft, long secondsLeft) {
-        this.pomodoroTimerRunningFragment.displayPausedTimer();
-        this.pomodoroTimerRunningFragment.updateTimer(minutesLeft, secondsLeft);
-    }
+//    public void setPausedState(long minutesLeft, long secondsLeft) {
+//        this.pomodoroTimerRunningFragment.displayPausedTimer();
+//        this.pomodoroTimerRunningFragment.updateTimer(minutesLeft, secondsLeft);
+//    }
 }

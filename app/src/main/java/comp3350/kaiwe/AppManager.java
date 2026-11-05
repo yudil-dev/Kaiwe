@@ -8,6 +8,8 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.presentation.ITimerNotificationDisplay;
+import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
@@ -66,8 +68,9 @@ public class AppManager extends Application {
      * @return the controller connected to the given model
      */
     public PomodoroTimerRunningController setPomodoroTimerActivity(PomodoroTimerRunningFragment pomodoroTimerRunningFragment) {
+        ITimerNotificationDisplay timerNotificationDisplay = new PomodoroNotificationDisplay(pomodoroTimerRunningFragment.requireActivity());
         PomodoroTimerRunningController pomodoroTimerRunningController
-                = new PomodoroTimerRunningController(pomodoroTimerManager, pomodoroTimerRunningFragment);
+                = new PomodoroTimerRunningController(pomodoroTimerManager, pomodoroTimerRunningFragment, timerNotificationDisplay);
         pomodoroTimerManager.setPomodoroTimerController(pomodoroTimerRunningController);
         return pomodoroTimerRunningController;
     }
