@@ -29,7 +29,7 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
  * ModifyCardFragment
  * Responsible for the current state of the view of card creation, editing, and deletion.
  */
-public class ModifyCardFragment extends Fragment implements AdapterView.OnItemSelectedListener {
+public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnItemSelectedListener {
 
     public static final String EXTRA_CARD_INDEX = "card_index";
     public static final int NO_CARD = -1;
@@ -38,7 +38,7 @@ public class ModifyCardFragment extends Fragment implements AdapterView.OnItemSe
     private Deck deck;
     private int editingIndex = NO_CARD;
 
-    public ModifyCardFragment() {}
+    public ModifyFlashCardFragment() {}
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -128,6 +128,9 @@ public class ModifyCardFragment extends Fragment implements AdapterView.OnItemSe
                     this.appManager.updateDeckReader(newFlashCard);
                     if (editPrompt != null) editPrompt.setText("");
                     if (editAnswer != null) editAnswer.setText("");
+                    if (getParentFragmentManager().getBackStackEntryCount() > 0) {
+                        getParentFragmentManager().popBackStack();
+                    }
                 } catch (EmptyPromptException e) {
                     showWarning("Prompt cannot be empty!");
                 } catch (EmptyAnswerException e) {
@@ -143,6 +146,10 @@ public class ModifyCardFragment extends Fragment implements AdapterView.OnItemSe
                     this.appManager.refreshDeckReader();
                     if (editPrompt != null) editPrompt.setText("");
                     if (editAnswer != null) editAnswer.setText("");
+
+                    if (getParentFragmentManager().getBackStackEntryCount() > 0) {
+                        getParentFragmentManager().popBackStack();
+                    }
                 }
             });
         }
