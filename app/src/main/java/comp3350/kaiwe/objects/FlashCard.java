@@ -7,11 +7,8 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
  * Class representing a fundamental Flash Card, which consists of a prompt and an answer
  */
 public class FlashCard {
-    int id;
-
     private String prompt;
     private String answer;
-
 
     /**
      * Creating a Flash Card Instance
@@ -30,43 +27,23 @@ public class FlashCard {
         this.answer = answer;
     }
 
+    public String getPrompt() {
+        return prompt;
+    }
     public String getAnswer() {
         return answer;
     }
 
-    /**
-     * Setter method to alter an answer
-     * @param answer
-     * @throws EmptyAnswerException if the new answer is empty
-     */
-    public void setAnswer(String answer) throws EmptyAnswerException{
-        if(answer.isEmpty()){
-            throw new EmptyAnswerException();
-        }
-        this.answer = answer;
-    }
-
-    public String getPrompt() {
-        return prompt;
-    }
-
-    /**
-     * Setter method used to alter a prompt
-     * @param prompt
-     * @throws EmptyPromptException if the new prompt is empty
-     */
     public void setPrompt(String prompt) throws EmptyPromptException {
         if (prompt.isEmpty()){
             throw new EmptyPromptException();
         }
         this.prompt = prompt;
     }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+    public void setAnswer(String answer) throws EmptyAnswerException{
+        if(answer.isEmpty()){
+            throw new EmptyAnswerException();
+        }
+        this.answer = answer;
     }
 }

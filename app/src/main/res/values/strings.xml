@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Kaiwe</string>
     <string name="reveal_answer">Reveal Answer</string>
+    <string name="show_prompt">Show Prompt</string>
     <string name="study">Study</string>
     <string name="create_card">Create Card</string>
     <string name="edit_card">Edit Card</string>
@@ -17,4 +18,9 @@
     <string name="NavBarManageCards">Add Cards</string>
     <string name="NavBarPomodoro">Pomodoro</string>
     <string name="trash_bin">Trash bin</string>
+    <string name="ButtonKnownText">Mark as Known</string>
+    <string name="PracticePreviousButtonDesc">Button switches to the previous practice card</string>
+    <string name="PracticeNextButtonDesc">Button switches to the next card to learn</string>
+    <string name="NoCardsRemaining">You have learned all the cards in this deck!</string>
+    <string name="DeckRestartButton">Restart\nDeck</string>
 </resources>

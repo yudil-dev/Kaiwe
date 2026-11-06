@@ -1,0 +1,209 @@
+package comp3350.kaiwe.presentation;
+
+import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
+
+import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.fragment.app.Fragment;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.R;
+import comp3350.kaiwe.logic.DeckReader;
+import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
+import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
+
+/**
+ * DeckDisplayFragment
+ * Responsible for the current state of the view of a practice deck
+ */
+
+public class DeckDisplayFragment extends Fragment {
+
+    private DeckReader reader;
+    private AppManager appManager;
+
+    private TextView deckNameTextView;
+    private ImageButton nextButton;
+    private ImageButton previousButton;
+    private Button markKnownButton;
+    private Button resetDeckButton;
+    private TextView cardCounterTextView;
+
+
+    public DeckDisplayFragment() {}
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        return inflater.inflate(R.layout.fragment_deck_display, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        super.onViewCreated(view, savedInstanceState);
+
+        appManager = (AppManager) requireContext().getApplicationContext();
+        appManager.setDeckReader(this);
+
+        if (handleInitError()) {
+            return;
+        }
+
+        reader = appManager.getDeckReader();
+
+        //Bind the activity elements with xml elements
+        deckNameTextView = view.findViewById(R.id.deck_name);
+        deckNameTextView.setText(reader.getDeckName());
+
+        cardCounterTextView = view.findViewById(R.id.card_counter);
+        updateCardCounter();
+
+        nextButton = view.findViewById(R.id.next_button);
+        nextButton.setOnClickListener(v -> showNextCard());
+
+        previousButton = view.findViewById(R.id.previous_button);
+        previousButton.setOnClickListener(v -> showPreviousCard());
+
+        markKnownButton = view.findViewById(R.id.buttonKnown);
+        markKnownButton.setOnClickListener(v -> markCardAsKnown());
+
+        resetDeckButton = view.findViewById(R.id.buttonReset);
+        resetDeckButton.setOnClickListener(v -> appManager.refreshDeckReader());
+    }
+
+    public void updateDeck() {
+        notifyFragmentCardChanged();
+        updateCardCounter();
+        showButtons();
+    }
+
+    /**
+     * Marks the current card as known, so it does not need to be practiced anymore
+     */
+    private void markCardAsKnown() {
+       reader.removeCurrentCard();
+       showNextCard();
+    }
+
+    /**
+     * Advances to the subsequent card in the deck and refreshes the UI.
+     * Displays a boundary notification if the user is already on the final card.
+     */
+    private void showNextCard() {
+        try {
+            reader.getNextCard();
+            notifyFragmentCardChanged();
+            updateCardCounter();
+        } catch (DeckIndexOutOfBoundsException e) {
+            showWarning("You have reached the end of the deck");
+        } catch (EmptyDeckException e) {
+            hideButtons();
+            notifyFragmentNoCardsRemaining();
+            cardCounterTextView.setText("0/0");
+        }
+    }
+
+    /*
+    Removes practice buttons from user view
+     */
+    private void hideButtons() {
+        markKnownButton.setVisibility(INVISIBLE);
+        nextButton.setVisibility(INVISIBLE);
+        previousButton.setVisibility(INVISIBLE);
+    }
+
+    private void showButtons() {
+        markKnownButton.setVisibility(VISIBLE);
+        nextButton.setVisibility(VISIBLE);
+        previousButton.setVisibility(VISIBLE);
+    }
+
+    /**
+     * Alerts the flash card fragment that no cards remain to be studied
+     */
+    private void notifyFragmentNoCardsRemaining() {
+        FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
+                .findFragmentById(R.id.flashcard_container);
+
+        if (fragment != null && fragment.isAdded()) {
+            fragment.displayNoCards();
+        }
+    }
+
+    /**
+     * Navigates back to the preceding card in the deck and refreshes the UI.
+     * Displays a boundary notification if the user is already on the first card.
+     */
+    private void showPreviousCard() {
+        try {
+            reader.getPreviousCard();
+            notifyFragmentCardChanged();
+            updateCardCounter();
+        } catch (DeckIndexOutOfBoundsException e) {
+            showWarning("You are already at the first card");
+        } catch (EmptyDeckException e) {
+            hideButtons();
+            notifyFragmentNoCardsRemaining();
+        }
+    }
+
+    /**
+     * Locates the active child {@link FlashCardFragment} within its layout container
+     * and instructs it to reload its view model and state for the newly selected card.
+     */
+    private void notifyFragmentCardChanged() {
+
+        FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
+                .findFragmentById(R.id.flashcard_container);
+
+        if (fragment != null && fragment.isAdded()) {
+            fragment.refreshCurrentCard();
+        }
+    }
+
+    private void showWarning(String message) {
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+    }
+
+    /**
+     * Checks if the application encountered an initialization failure.
+     * Displays a blocking alert dialog and exits the activity if an error exists.
+     *
+     * @return true if an initialization error occurred, false otherwise
+     */
+    private boolean handleInitError() {
+
+        boolean hasError = appManager.hasInitError();
+
+        if (hasError) {
+            new AlertDialog.Builder(requireContext())
+                    .setTitle("Initialization Error")
+                    .setMessage("Failed to Initialize App")
+                    .setPositiveButton("Exit", (dialog, which) -> requireActivity().finish())
+                    .setCancelable(false)
+                    .show();
+        }
+
+        return hasError;
+    }
+
+    public void updateCardCounter() {
+        // +1: Internal object is 0-indexed
+        String counterText = (reader.getCurrCardIndex() + 1) + " / " + reader.getTotalCardCount();
+        cardCounterTextView.setText(counterText);
+    }
+}
