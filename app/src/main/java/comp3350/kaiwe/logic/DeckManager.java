@@ -1,5 +1,7 @@
 package comp3350.kaiwe.logic;
 
+import java.util.List;
+
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
@@ -93,4 +95,6 @@ public class DeckManager {
     public void updateCard(int index, FlashCard fc) {
         deck.updateCard(index, fc);
     }
+
+    public List<FlashCard> getCards() { return deck.getCards(); }
 }

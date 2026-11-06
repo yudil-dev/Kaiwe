@@ -10,6 +10,8 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckManager;
@@ -31,6 +33,11 @@ public class EditIndividualCardActivity extends AppCompatActivity implements Ada
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_card_creation);
 
+        BottomNavigationView navigationBar = findViewById(R.id.navigationBarCardCreation);
+        navigationBar.setSelectedItemId(R.id.nav_manage_cards);
+        NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
+                R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_manage_cards);
+
         this.appManager = (AppManager) getApplicationContext();
         this.deckManager = appManager.getDeckManager();
         this.editingIndex = getIntent().getIntExtra(EXTRA_CARD_INDEX, -1);
@@ -43,7 +50,7 @@ public class EditIndividualCardActivity extends AppCompatActivity implements Ada
             FlashCard existing = deckManager.getCurrCard(); // index
             editPrompt.setText(existing.getPrompt());
             editAnswer.setText(existing.getAnswer());
-            button.setText("Save changes");
+            button.setText(R.string.save_changes);
         }
 
         button.setOnClickListener(it -> {
@@ -61,6 +68,8 @@ public class EditIndividualCardActivity extends AppCompatActivity implements Ada
                 showWarning("Answer cannot be empty!");
             }
         });
+
+
     }
     /**
      * Called when an item in the Spinner is selected.
