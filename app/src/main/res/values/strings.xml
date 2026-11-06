@@ -14,4 +14,9 @@
     <string name="NavBarPractice">Practice</string>
     <string name="NavBarManageCards">Add Cards</string>
     <string name="NavBarPomodoro">Pomodoro</string>
+    <string name="login">Login</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="create_account">Create Account</string>
+    <string name="back_to_login">Back to Login</string>
 </resources>
