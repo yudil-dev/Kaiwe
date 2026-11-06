@@ -1,6 +1,6 @@
 package comp3350.kaiwe.presentation;
 
 public interface IFlashCardDisplay {
-    public void revealAnswer(String answer);
-    public void showPrompt(String prompt);
+    public void toggleAnswer(String answer, String prompt);
+    public void setPrompt(String prompt);
 }

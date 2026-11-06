@@ -13,8 +13,8 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 public class PomodoroTimerCreationController {
 
-    private PomodoroTimerManager pomodoroTimerManager;
-    private PomodoroTimerCreationFragment pomodoroTimerCreationFragment;
+    private final PomodoroTimerManager pomodoroTimerManager;
+    private final PomodoroTimerCreationFragment pomodoroTimerCreationFragment;
 
     public PomodoroTimerCreationController(PomodoroTimerManager pomodoroTimerManager, PomodoroTimerCreationFragment pomodoroTimerCreationFragment) {
         this.pomodoroTimerManager = pomodoroTimerManager;

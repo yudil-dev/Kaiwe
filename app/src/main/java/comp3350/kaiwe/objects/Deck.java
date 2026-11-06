@@ -6,7 +6,8 @@ import java.util.List;
 public class Deck {
 
     private String name;
-    private List<FlashCard> cards;
+    private final List<FlashCard> cards;
+    private int currCardIndex;
 
     /**
      * Creating a deck instance. Category Implementation could change to be modifiable after the Deck is created
@@ -16,14 +17,46 @@ public class Deck {
     public Deck(String name){
         this.name = name;
         cards = new ArrayList<FlashCard>();
+        this.currCardIndex = 0;
     }
 
     public void addCard(FlashCard fc) {
         cards.add(fc) ;
     }
 
+    public void removeCard(FlashCard fc) {
+        cards.remove(fc);
+    }
+
+    public FlashCard getCurrCard() {
+        return cards.get(currCardIndex);
+    }
+    public int getCurrCardIndex() {
+        return currCardIndex;
+    }
+    public int getTotalCardCount() {
+        return cards.size();
+    }
+
+
     public String getName() {return name;}
     public List<FlashCard> getCards() {return cards;}
 
     public void setName(String name) {this.name = name;}
+
+    public void incrementCurrCardIndex() {
+        currCardIndex++;
+    }
+    public void decrementCurrCardIndex() {
+        currCardIndex--;
+    }
+
+    public Deck copy() {
+        Deck newDeck =  new Deck(this.name);
+        for (int i = 0; i < this.cards.size(); i++) {
+            newDeck.addCard(this.cards.get(i));
+        }
+
+        return newDeck;
+    }
 }

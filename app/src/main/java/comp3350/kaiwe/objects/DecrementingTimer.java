@@ -9,7 +9,7 @@ import android.os.CountDownTimer;
 
 public class DecrementingTimer implements Timeable {
 
-    private CountDownTimer timer;
+    private final CountDownTimer timer;
 
     public DecrementingTimer(CountDownTimer timer) {
         this.timer = timer;
