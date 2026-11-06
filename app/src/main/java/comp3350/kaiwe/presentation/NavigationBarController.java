@@ -46,7 +46,7 @@ public class NavigationBarController {
                 return true;
             }
             else if (id == creationTabId) {
-                owner.startActivity(new Intent(owner, CreateCardActivity.class));
+                owner.startActivity(new Intent(owner, ModifyCardActivity.class));
                 return true;
             }
             else if (id == pomodoroTabId) {

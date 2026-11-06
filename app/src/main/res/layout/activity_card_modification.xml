@@ -9,7 +9,7 @@
     android:backgroundTint="#7DA5B3">
 
     <TextView
-        android:id="@+id/textView"
+        android:id="@+id/taskName"
         android:layout_width="145dp"
         android:layout_height="50dp"
         android:layout_marginStart="133dp"
@@ -68,7 +68,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView" />
+        app:layout_constraintTop_toBottomOf="@+id/taskName" />
 
     <EditText
         android:id="@+id/editAnswer"

@@ -16,7 +16,7 @@ import comp3350.kaiwe.logic.DeckManager;
 import comp3350.kaiwe.logic.FlashCardAdapter;
 
 
-public class EditFlashCardsActivity extends AppCompatActivity {
+public class ManageFlashCardsActivity extends AppCompatActivity {
     private AppManager appManager;
     private DeckManager deckManager;
     @Override
@@ -35,8 +35,8 @@ public class EditFlashCardsActivity extends AppCompatActivity {
         RecyclerView recyclerView = findViewById(R.id.cardRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(new FlashCardAdapter(deckManager.getCards(), position -> {
-            Intent intent = new Intent(this, EditIndividualCardActivity.class);
-            intent.putExtra(EditIndividualCardActivity.EXTRA_CARD_INDEX, position);
+            Intent intent = new Intent(this, ModifyCardActivity.class);
+            intent.putExtra(ModifyCardActivity.EXTRA_CARD_INDEX, position);
             startActivity(intent);
         }));
     }

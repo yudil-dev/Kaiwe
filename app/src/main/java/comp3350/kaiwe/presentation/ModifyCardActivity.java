@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -20,9 +21,10 @@ import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
-public class EditIndividualCardActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
+public class ModifyCardActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
 
     public static final String EXTRA_CARD_INDEX = "card_index";
+    public static final int NO_CARD = -1;
     private AppManager appManager;
     private DeckManager deckManager;
     private int editingIndex = -1;
@@ -31,7 +33,7 @@ public class EditIndividualCardActivity extends AppCompatActivity implements Ada
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_card_creation);
+        setContentView(R.layout.activity_card_modification);
 
         BottomNavigationView navigationBar = findViewById(R.id.navigationBarCardCreation);
         navigationBar.setSelectedItemId(R.id.nav_manage_cards);
@@ -40,37 +42,44 @@ public class EditIndividualCardActivity extends AppCompatActivity implements Ada
 
         this.appManager = (AppManager) getApplicationContext();
         this.deckManager = appManager.getDeckManager();
-        this.editingIndex = getIntent().getIntExtra(EXTRA_CARD_INDEX, -1);
+        this.editingIndex = getIntent().getIntExtra(EXTRA_CARD_INDEX, NO_CARD);
 
         Button button = findViewById(R.id.addCardButton);
         EditText editPrompt = findViewById(R.id.editPrompt);
         EditText editAnswer = findViewById(R.id.editAnswer);
+        TextView taskName = findViewById(R.id.taskName);
 
-        if (editingIndex != -1) {
+        if (editingIndex != NO_CARD) {
             FlashCard existing = deckManager.getCurrCard(); // index
             editPrompt.setText(existing.getPrompt());
             editAnswer.setText(existing.getAnswer());
+            taskName.setText(R.string.edit_card);
             button.setText(R.string.save_changes);
+        } else {
+            taskName.setText(R.string.create_card);
+            button.setText(R.string.add_card);
         }
+
 
         button.setOnClickListener(it -> {
             String prompt = editPrompt.getText().toString();
             String answer = editAnswer.getText().toString();
             try {
                 FlashCardManager flashCardManager = new FlashCardManager(prompt, answer);
-                if (editingIndex != -1) {
+                if (editingIndex != NO_CARD) {
                     deckManager.updateCard(editingIndex, flashCardManager.getCard());
-                    finish();   // go back to the list
+                } else {
+                    deckManager.addCard(flashCardManager.getCard());
                 }
+                finish(); // back to the list!
             } catch (EmptyPromptException e) {
                 showWarning("Prompt cannot be empty!");
             } catch (EmptyAnswerException e) {
                 showWarning("Answer cannot be empty!");
             }
         });
-
-
     }
+
     /**
      * Called when an item in the Spinner is selected.
      * TODO: Implement persistence to load decks from database,
