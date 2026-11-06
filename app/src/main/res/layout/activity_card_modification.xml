@@ -31,7 +31,6 @@
         android:layout_width="133dp"
         android:layout_height="64dp"
         android:layout_marginStart="137dp"
-        android:layout_marginTop="60dp"
         android:layout_marginEnd="137dp"
         android:layout_marginBottom="128dp"
         android:fontFamily="@font/quicksand"
@@ -95,8 +94,9 @@
         android:layout_width="163dp"
         android:layout_height="50dp"
         android:layout_marginStart="32dp"
-        android:layout_marginTop="50dp"
+        android:layout_marginTop="12dp"
         android:layout_marginEnd="32dp"
+        android:layout_marginBottom="20dp"
         android:background="#94B8C5"
         android:entries="@array/decks"
         android:fontFamily="@font/quicksand"
@@ -117,5 +117,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:menu="@menu/bottom_nav_menu"
         app:labelVisibilityMode="unlabeled"/>
+
+    <ImageButton
+        android:id="@+id/deleteButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="177dp"
+        android:layout_marginTop="23dp"
+        android:layout_marginEnd="178dp"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="@string/trash_bin"
+        app:layout_constraintBottom_toTopOf="@+id/navigationBarCardCreation"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/addCardButton"
+        app:srcCompat="@android:drawable/ic_menu_delete" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

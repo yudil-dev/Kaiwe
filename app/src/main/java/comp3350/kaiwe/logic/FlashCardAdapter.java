@@ -8,6 +8,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import comp3350.kaiwe.R;
@@ -23,7 +24,7 @@ public class FlashCardAdapter extends RecyclerView.Adapter<FlashCardAdapter.Card
     private final OnCardClickListener listener;
 
     public FlashCardAdapter(List<FlashCard> cards, OnCardClickListener listener) {
-        this.cards = cards;
+        this.cards = new ArrayList<>(cards); // mutable copy
         this.listener = listener;
     }
 
@@ -36,10 +37,6 @@ public class FlashCardAdapter extends RecyclerView.Adapter<FlashCardAdapter.Card
             prompt = itemView.findViewById(R.id.textPrompt);
             answer = itemView.findViewById(R.id.textAnswer);
         }
-
-        public int getBindingAdapterPosition() {
-            return 0;
-        }
     }
 
     @NonNull
@@ -51,15 +48,22 @@ public class FlashCardAdapter extends RecyclerView.Adapter<FlashCardAdapter.Card
     }
 
     @Override
-    public void onBindViewHolder(CardViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull CardViewHolder holder, int position) {
         FlashCard card = cards.get(position);
         holder.prompt.setText(card.getPrompt());
         holder.answer.setText(card.getAnswer());
-        holder.itemView.setOnClickListener(v -> listener.onCardClick(holder.getBindingAdapterPosition()));
+        holder.itemView.setOnClickListener(v ->
+                listener.onCardClick(holder.getAdapterPosition()));
     }
 
     @Override
     public int getItemCount() {
         return cards.size();
+    }
+
+    public void setCards(List<FlashCard> newCards) {
+        cards.clear();
+        cards.addAll(newCards);
+        notifyDataSetChanged();
     }
 }

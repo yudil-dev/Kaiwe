@@ -72,6 +72,10 @@ public class DeckManager {
         return deck.getCards().get(currCardIndex);
     }
 
+    public FlashCard getCard(int index) {
+        return deck.getCards().get(index);
+    }
+
     /**
      * Retrieves the 1-based (NOT 0-based !!) display position of the current card within the deck.
      *
@@ -95,6 +99,8 @@ public class DeckManager {
     public void updateCard(int index, FlashCard fc) {
         deck.updateCard(index, fc);
     }
+
+    public void deleteCard(int index) { deck.removeCard(index); }
 
     public List<FlashCard> getCards() { return deck.getCards(); }
 }

@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -45,22 +46,25 @@ public class ModifyCardActivity extends AppCompatActivity implements AdapterView
         this.editingIndex = getIntent().getIntExtra(EXTRA_CARD_INDEX, NO_CARD);
 
         Button button = findViewById(R.id.addCardButton);
+        ImageButton delete = findViewById(R.id.deleteButton);
         EditText editPrompt = findViewById(R.id.editPrompt);
         EditText editAnswer = findViewById(R.id.editAnswer);
         TextView taskName = findViewById(R.id.taskName);
 
-        if (editingIndex != NO_CARD) {
-            FlashCard existing = deckManager.getCurrCard(); // index
+        if (editingIndex != NO_CARD) { // existing card
+            FlashCard existing = deckManager.getCard(editingIndex);
             editPrompt.setText(existing.getPrompt());
             editAnswer.setText(existing.getAnswer());
             taskName.setText(R.string.edit_card);
             button.setText(R.string.save_changes);
-        } else {
+            delete.setVisibility(View.VISIBLE);
+        } else { // new card
             taskName.setText(R.string.create_card);
             button.setText(R.string.add_card);
+            delete.setVisibility(View.INVISIBLE);
         }
 
-
+        // add listener
         button.setOnClickListener(it -> {
             String prompt = editPrompt.getText().toString();
             String answer = editAnswer.getText().toString();
@@ -77,6 +81,12 @@ public class ModifyCardActivity extends AppCompatActivity implements AdapterView
             } catch (EmptyAnswerException e) {
                 showWarning("Answer cannot be empty!");
             }
+        });
+
+        // delete listener
+        delete.setOnClickListener(it -> {
+            deckManager.deleteCard(editingIndex);
+            finish(); // back to the list!
         });
     }
 

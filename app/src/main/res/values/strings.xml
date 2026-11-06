@@ -16,4 +16,5 @@
     <string name="NavBarPractice">Practice</string>
     <string name="NavBarManageCards">Add Cards</string>
     <string name="NavBarPomodoro">Pomodoro</string>
+    <string name="trash_bin">Trash bin</string>
 </resources>

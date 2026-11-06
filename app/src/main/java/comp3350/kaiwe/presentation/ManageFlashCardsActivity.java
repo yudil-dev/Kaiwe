@@ -19,6 +19,8 @@ import comp3350.kaiwe.logic.FlashCardAdapter;
 public class ManageFlashCardsActivity extends AppCompatActivity {
     private AppManager appManager;
     private DeckManager deckManager;
+    private FlashCardAdapter adapter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,13 +36,17 @@ public class ManageFlashCardsActivity extends AppCompatActivity {
 
         RecyclerView recyclerView = findViewById(R.id.cardRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(new FlashCardAdapter(deckManager.getCards(), position -> {
+        adapter = new FlashCardAdapter(deckManager.getCards(), position -> {
             Intent intent = new Intent(this, ModifyCardActivity.class);
             intent.putExtra(ModifyCardActivity.EXTRA_CARD_INDEX, position);
             startActivity(intent);
-        }));
+        });
+        recyclerView.setAdapter(adapter);
     }
-    private void showWarning(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        adapter.setCards(deckManager.getCards());
     }
 }
