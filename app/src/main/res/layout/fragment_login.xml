@@ -67,7 +67,7 @@
         android:id="@+id/buttonLogin"
         android:layout_width="174dp"
         android:layout_height="43dp"
-        android:backgroundTint="@color/orange"
+        android:backgroundTint="@color/create_account_background"
         tools:layout_editor_absoluteX="194dp"
         tools:layout_editor_absoluteY="385dp"
         tools:text="@string/login" />
@@ -77,7 +77,7 @@
         android:layout_width="150dp"
         android:layout_height="43dp"
         android:backgroundTint="@color/white"
-        android:textColor="@color/orange"
+        android:textColor="@color/create_account_background"
         tools:layout_editor_absoluteX="31dp"
         tools:layout_editor_absoluteY="384dp"
         tools:text="@string/create_account" />
