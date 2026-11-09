@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Deck {
-
     private String name;
     private final List<FlashCard> cards;
     private int currCardIndex;
