@@ -26,11 +26,6 @@ public class UserPersistenceFake implements IUserPersistence{
     }
 
     @Override
-    public Collection<User> getAll() {
-        return stubUsers.values();
-    }
-
-    @Override
     public User getByUsername(String username) {
 
         User user = null;

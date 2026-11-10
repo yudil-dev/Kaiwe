@@ -23,6 +23,8 @@ public class AccountManager {
             throw new EmptyFieldsException();
         }
 
+        username = username.toLowerCase();
+
         if (persistence.getByUsername(username) != null) {
             throw new UsernameInUseException();
         }
