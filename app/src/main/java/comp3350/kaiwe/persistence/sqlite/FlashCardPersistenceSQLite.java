@@ -51,7 +51,7 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite {
         final List<FlashCard> cards = new ArrayList<>();
 
         final Connection connection = connection(); {
-            final PreparedStatement statement = connection.prepareStatement("select * from cards where courseID=?");
+            final PreparedStatement statement = connection.prepareStatement("select * from cards where deck=?");
             statement.setString(1, deckName);
 
             final ResultSet result = statement.executeQuery();

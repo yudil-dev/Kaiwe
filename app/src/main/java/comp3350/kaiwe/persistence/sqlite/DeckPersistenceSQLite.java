@@ -45,7 +45,7 @@ public class DeckPersistenceSQLite extends PersistenceSQLite {
     }
 
     /**
-     * Retrieves all cards that belong to one deck in the database.
+     * Retrieves all decks that belong to one user in the database.
      *
      * @param username name of the user to retrieve cards from
      * @return list of all decks that belong to the specified user
@@ -55,7 +55,7 @@ public class DeckPersistenceSQLite extends PersistenceSQLite {
      * @throws EmptyPromptException if a returned deck has any cards with an empty prompt.
      * @throws EmptyAnswerException if a returned deck has any cards with an empty answer.
      */
-    public List<Deck> getDecks(String username) throws SQLException, EmptyPromptException, EmptyAnswerException {
+    public List<Deck> getDecksForUser(String username) throws SQLException, EmptyPromptException, EmptyAnswerException {
         final List<Deck> decks = new ArrayList<>();
 
         final Connection connection = connection(); {
