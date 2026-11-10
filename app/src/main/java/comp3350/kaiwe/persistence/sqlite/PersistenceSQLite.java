@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
@@ -37,5 +38,5 @@ public abstract class PersistenceSQLite<T> {
      * @throws EmptyPromptException If a card inside the database has an empty prompt.
      * @throws EmptyAnswerException If a card inside the database has an empty answer.
      */
-    protected abstract T constructFromResult(final ResultSet result) throws SQLException, EmptyPromptException, EmptyAnswerException;
+    protected abstract T constructFromResult(final ResultSet result) throws SQLException, EmptyPromptException, EmptyAnswerException, NullDeckException;
 }
