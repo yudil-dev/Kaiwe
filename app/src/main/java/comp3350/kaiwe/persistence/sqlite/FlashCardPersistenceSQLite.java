@@ -1,7 +1,6 @@
 package comp3350.kaiwe.persistence.sqlite;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -14,18 +13,13 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.exceptions.PersistenceException;
 
 
-public class FlashCardPersistenceSQLite {
-    private final String dbPath;
+public class FlashCardPersistenceSQLite extends PersistenceSQLite {
 
-    public FlashCardPersistenceSQLite(final String dbPath) {
-        this.dbPath = dbPath;
+    public FlashCardPersistenceSQLite(String dbPath) {
+        super(dbPath);
     }
 
-    private Connection connection() throws SQLException {
-        return DriverManager.getConnection("jdbc:sqlite:c:" + dbPath);
-    }
-
-    private FlashCard fromResultSet(final ResultSet rs) throws SQLException, EmptyPromptException, EmptyAnswerException {
+    private FlashCard constructFromResult(final ResultSet rs) throws SQLException, EmptyPromptException, EmptyAnswerException {
         final String prompt = rs.getString("prompt");
         final String answer = rs.getString("answer");
 
@@ -33,12 +27,12 @@ public class FlashCardPersistenceSQLite {
     }
 
     public List<FlashCard> getAllCards() throws EmptyPromptException, EmptyAnswerException {
-        final List<FlashCard> cards = new ArrayList<FlashCard>();
+        final List<FlashCard> cards = new ArrayList<>();
         try (final Connection c = connection()) {
             final Statement st = c.createStatement();
             final ResultSet rs = st.executeQuery("select * from decks");
             while (rs.next()) {
-                final FlashCard curr = fromResultSet(rs);
+                final FlashCard curr = constructFromResult(rs);
                 cards.add(curr);
             }
             rs.close();
