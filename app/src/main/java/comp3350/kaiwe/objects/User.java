@@ -1,6 +1,7 @@
 package comp3350.kaiwe.objects;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 public class User {
@@ -32,5 +33,36 @@ public class User {
 
     public Set<Deck> getDecks() {
         return decks;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        boolean isEqual = false;
+
+        if (other instanceof User) {
+            User thatUser = (User) other;
+
+            if (this.username == null || thatUser.getUsername() == null) {
+                isEqual = Objects.equals(this.username, thatUser.getUsername());
+            } else {
+                isEqual = thatUser.getUsername().equalsIgnoreCase(this.username);
+            }
+
+        }
+
+        return isEqual;
+    }
+
+    @Override
+    public int hashCode() {
+        String lowerCaseUsername;
+
+        if (this.username != null) {
+            lowerCaseUsername = this.username.toLowerCase();
+        } else {
+            lowerCaseUsername = null;
+        }
+
+        return Objects.hash(lowerCaseUsername);
     }
 }

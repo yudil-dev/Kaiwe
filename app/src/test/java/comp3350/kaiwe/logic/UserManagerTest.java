@@ -10,7 +10,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -27,6 +26,9 @@ public class UserManagerTest {
         mockUser = mock(User.class);
 
         manager = new UserManager(mockUser);
+
+        Set<Deck> decks = new HashSet<>();
+        when(mockUser.getDecks()).thenReturn(decks);
     }
 
     @Test
@@ -34,8 +36,6 @@ public class UserManagerTest {
     public void validDeckAdditionTest() throws NullDeckException{
 
         //Arrange
-        Set<Deck> decks = new HashSet<>();
-        when(mockUser.getDecks()).thenReturn(decks);
         Deck d = new Deck("Default Deck");
 
         //Act
@@ -48,8 +48,6 @@ public class UserManagerTest {
     @Test
     @DisplayName("Adding empty deck to user throws Exception")
     public void nullDeckAdditionTest(){
-        Set<Deck> decks = new HashSet<>();
-        when(mockUser.getDecks()).thenReturn(decks);
         assertThrows(NullDeckException.class, () -> manager.addDeck(null));
     }
 
@@ -57,8 +55,6 @@ public class UserManagerTest {
     @DisplayName("Remove Deck From user")
     public void removeDeckTest() throws NullDeckException{
         //Arrange
-        Set<Deck> decks = new HashSet<>();
-        when(mockUser.getDecks()).thenReturn(decks);
         Deck d = new Deck("Default Deck");
         manager.addDeck(d);
 
@@ -68,12 +64,5 @@ public class UserManagerTest {
         //Assert
         assertFalse(manager.hasDeck(d));
     }
-
-    @Test
-    @DisplayName("valid username change")
-    public void validChangeUsernameTest() throws NullDeckException{
-        //finish this later
-    }
-
 
 }
