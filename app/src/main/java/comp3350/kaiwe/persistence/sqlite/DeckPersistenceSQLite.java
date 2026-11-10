@@ -18,8 +18,11 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
  */
 public class DeckPersistenceSQLite extends PersistenceSQLite<Deck> {
 
+    final private String dbPath;
+
     public DeckPersistenceSQLite(String dbPath) {
         super(dbPath);
+        this.dbPath = dbPath;
     }
 
     /**

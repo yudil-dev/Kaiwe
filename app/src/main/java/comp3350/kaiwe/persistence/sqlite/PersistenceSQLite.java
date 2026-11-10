@@ -14,7 +14,7 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
  * Individual implementations are responsible for how to read/write data to the database.
  */
 public abstract class PersistenceSQLite<T> {
-    protected final String dbPath;
+    private final String dbPath;
 
     public PersistenceSQLite(final String dbPath) {
         this.dbPath = dbPath;
