@@ -15,7 +15,7 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 /**
  * Responsible for interactions with the flashcard table in the database.
  */
-public class FlashCardPersistenceSQLite extends PersistenceSQLite {
+public class FlashCardPersistenceSQLite extends PersistenceSQLite<FlashCard> {
 
     public FlashCardPersistenceSQLite(String dbPath) {
         super(dbPath);
@@ -29,7 +29,7 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite {
      * @throws EmptyPromptException If the card inside the database has an empty prompt.
      * @throws EmptyAnswerException If the card inside the database has an empty answer.
      */
-    private FlashCard constructFromResult(final ResultSet result) throws SQLException, EmptyPromptException, EmptyAnswerException {
+    protected FlashCard constructFromResult(final ResultSet result) throws SQLException, EmptyPromptException, EmptyAnswerException {
         final String prompt = result.getString("prompt");
         final String answer = result.getString("answer");
 

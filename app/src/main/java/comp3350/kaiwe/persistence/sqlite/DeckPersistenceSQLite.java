@@ -16,7 +16,7 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 /**
  * Responsible for interactions with the decks stored in the database.
  */
-public class DeckPersistenceSQLite extends PersistenceSQLite {
+public class DeckPersistenceSQLite extends PersistenceSQLite<Deck> {
 
     public DeckPersistenceSQLite(String dbPath) {
         super(dbPath);
@@ -30,7 +30,7 @@ public class DeckPersistenceSQLite extends PersistenceSQLite {
      * @throws EmptyPromptException If any cards inside the deck inside the database have an empty prompt.
      * @throws EmptyAnswerException If any cards inside the deck inside the database have an empty answer.
      */
-    private Deck constructFromResult(final ResultSet result) throws SQLException, EmptyPromptException, EmptyAnswerException {
+    protected Deck constructFromResult(final ResultSet result) throws SQLException, EmptyPromptException, EmptyAnswerException {
         final String name = result.getString("name");
 
         Deck curr = new Deck(name);
