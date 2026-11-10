@@ -4,16 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.Objects;
-
-import comp3350.kaiwe.logic.exceptions.UserNotFoundException;
+import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.IUserPersistence;
 
@@ -33,15 +30,14 @@ public class LoginManagerTest {
     public void validUserLoginTest() {
 
         //Arrange
-//        User expectedUser = new User("default", "default");
-//        when(mockPersistence.getByUsername("default")).thenReturn(expectedUser);
-        User expectedUser =
+        User expectedUser = new User("default", "default");
+        when(mockPersistence.getByUsername("default")).thenReturn(expectedUser);
 
         //Act
         try {
             manager.loginUser("default", "default");
-        } catch (UserNotFoundException unfe) {
         }
+        catch (InvalidCredentialsException e) {}
 
         //Assert
         assertEquals(expectedUser, manager.getUser());
@@ -58,8 +54,36 @@ public class LoginManagerTest {
 
         //Assert
         assertThrows(
-                UserNotFoundException.class,
+                InvalidCredentialsException.class,
                 ()-> manager.loginUser(nonExistentUsername, nonExistentUserPassword)
         );
     }
+
+    @Test
+    @DisplayName("Invalid Credentials Login Test")
+    public void invalidCredentialsLoginTest() {
+        //Arrange
+        User expectedUser = new User("default", "default");
+        when(mockPersistence.getByUsername("default")).thenReturn(expectedUser);
+
+        //Assert
+        assertThrows(
+                InvalidCredentialsException.class,
+                ()-> manager.loginUser("default", "wrongPassword")
+        );
+
+        //null username and password
+        assertThrows(
+                InvalidCredentialsException.class,
+                ()-> manager.loginUser(null, null)
+        );
+
+        //empty username and password
+        assertThrows(
+                InvalidCredentialsException.class,
+                ()-> manager.loginUser("   ", "    ")
+        );
+
+    }
+
 }
