@@ -10,7 +10,7 @@ import java.sql.SQLException;
  * Individual implementations are responsible for how to read/write data to the database.
  */
 public abstract class PersistenceSQLite {
-    private final String dbPath;
+    protected final String dbPath;
 
     public PersistenceSQLite(final String dbPath) {
         this.dbPath = dbPath;
