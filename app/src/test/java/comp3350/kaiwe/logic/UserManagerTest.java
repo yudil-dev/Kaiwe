@@ -18,22 +18,18 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 
 public class UserManagerTest {
-    User mockUser;
+    User user;
     UserManager manager;
 
     @BeforeEach
     public void setup() {
-        mockUser = mock(User.class);
-
-        manager = new UserManager(mockUser);
-
-        Set<Deck> decks = new HashSet<>();
-        when(mockUser.getDecks()).thenReturn(decks);
+        user = new User("default", "default");
+        manager = new UserManager(user);
     }
 
     @Test
     @DisplayName("Add Valid Deck to User")
-    public void validDeckAdditionTest() throws NullDeckException{
+    public void testValidDeckAddition() throws NullDeckException{
 
         //Arrange
         Deck d = new Deck("Default Deck");
@@ -47,13 +43,13 @@ public class UserManagerTest {
 
     @Test
     @DisplayName("Adding empty deck to user throws Exception")
-    public void nullDeckAdditionTest(){
+    public void testAddingNullDeckThrowsException(){
         assertThrows(NullDeckException.class, () -> manager.addDeck(null));
     }
 
     @Test
     @DisplayName("Remove Deck From user")
-    public void removeDeckTest() throws NullDeckException{
+    public void testRemovingDeckFromUser() throws NullDeckException{
         //Arrange
         Deck d = new Deck("Default Deck");
         manager.addDeck(d);
