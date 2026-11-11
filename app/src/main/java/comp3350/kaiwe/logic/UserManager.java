@@ -17,14 +17,14 @@ public class UserManager {
         if (deck == null) {
             throw new NullDeckException();
         }
-        user.getDecks().add(deck);
+        user.addDeck(deck);
     }
 
     public boolean hasDeck(Deck deck) {
-        return user.getDecks().contains(deck);
+        return user.containsDeck(deck);
     }
 
     public void removeDeck(Deck deck) {
-        user.getDecks().remove(deck);
+        user.removeDeck(deck);
     }
 }

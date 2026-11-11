@@ -31,10 +31,6 @@ public class User {
         this.username = to;
     }
 
-    public Set<Deck> getDecks() {
-        return decks;
-    }
-
     @Override
     public boolean equals(Object other) {
         boolean isEqual = false;
@@ -64,5 +60,17 @@ public class User {
         }
 
         return Objects.hash(lowerCaseUsername);
+    }
+
+    public void addDeck(Deck d) {
+        decks.add(d);
+    }
+
+    public void removeDeck(Deck d) {
+        decks.remove(d);
+    }
+
+    public boolean containsDeck(Deck d) {
+        return decks.contains(d);
     }
 }
