@@ -36,6 +36,9 @@
             android:name=".presentation.DeckDisplayActivity"
             android:exported="false" />
         <activity
+            android:name=".presentation.DeckSelectionActivity"
+            android:exported="false" />
+        <activity
             android:name=".presentation.CreateCardActivity"
             android:exported="false" />
 
