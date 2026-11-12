@@ -14,4 +14,10 @@
     <string name="NavBarPractice">Practice</string>
     <string name="NavBarManageCards">Add Cards</string>
     <string name="NavBarPomodoro">Pomodoro</string>
+    <string name="select_deck">Select a deck</string>
+    <string name="create_deck">Create deck</string>
+    <string name="deck_name_hint">Deck name</string>
+    <string name="create">Create</string>
+    <string name="deck_name_invalid_or_exists">Enter a unique deck name.</string>
+    <string name="deck_select_error">Unable to select this deck.</string>
 </resources>
