@@ -7,7 +7,6 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 
 public class MainActivity extends AppCompatActivity {
@@ -48,7 +47,6 @@ public class MainActivity extends AppCompatActivity {
         BottomNavigationView nav =
                 findViewById(R.id.main_navigation_bar);
         nav.setSelectedItemId(R.id.nav_practice);
-        ((AppManager) getApplicationContext()).mainActivityLoaded(deckDisplayFragment);
     }
 
     /**

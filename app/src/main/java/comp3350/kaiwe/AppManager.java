@@ -9,6 +9,8 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.presentation.DeckDisplayFragment;
+import comp3350.kaiwe.presentation.ITimerNotificationDisplay;
+import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
@@ -26,11 +28,11 @@ public class AppManager extends Application {
 
     private IDeckPersistence deckPersistence;
 
+    private DeckReader deckReader;
+
     private Deck deck;
-    private DeckReader reader;
     private InvalidAppManagerException initException;
     private PomodoroTimerManager pomodoroTimerManager;
-    public PomodoroTimerManager getPomodoroTimerManager() {return pomodoroTimerManager;}
 
     /**
      * Initializes the persistence layer and loads default application data
@@ -42,7 +44,6 @@ public class AppManager extends Application {
         try {
             deckPersistence = new DeckPersistenceStub();
             deck = deckPersistence.load();
-            reader = new DeckReader(deck);
             pomodoroTimerManager = new PomodoroTimerManager();
         } catch (InvalidDeckException e) {
             this.initException = new InvalidAppManagerException();
@@ -58,12 +59,12 @@ public class AppManager extends Application {
         return initException != null;
     }
 
-    public FlashCard getCurrentCard() {
-        return deck.getCurrCard();
+    public void setDeckReader(DeckDisplayFragment deckDisplayFragment) {
+        this.deckReader = new DeckReader(this.deck.copy(), deckDisplayFragment);
     }
 
-    public void mainActivityLoaded(DeckDisplayFragment deckDisplayFragment) {
-        this.reader.setDeckFragment(deckDisplayFragment);
+    public FlashCard getCurrentCard() {
+        return deck.getCurrCard();
     }
 
     /**
@@ -71,8 +72,9 @@ public class AppManager extends Application {
      * @return the controller connected to the given model
      */
     public PomodoroTimerRunningController setPomodoroTimerActivity(PomodoroTimerRunningFragment pomodoroTimerRunningFragment) {
+        ITimerNotificationDisplay timerNotificationDisplay = new PomodoroNotificationDisplay(pomodoroTimerRunningFragment.requireActivity());
         PomodoroTimerRunningController pomodoroTimerRunningController
-                = new PomodoroTimerRunningController(pomodoroTimerManager, pomodoroTimerRunningFragment);
+                = new PomodoroTimerRunningController(pomodoroTimerManager, pomodoroTimerRunningFragment, timerNotificationDisplay);
         pomodoroTimerManager.setPomodoroTimerController(pomodoroTimerRunningController);
         return pomodoroTimerRunningController;
     }
@@ -88,5 +90,20 @@ public class AppManager extends Application {
         return pomodoroTimerCreationController;
     }
 
-    public Deck getDeck() {return deck;}
+    public Deck getDeck() {
+        return deck;
+    }
+
+    public DeckReader getDeckReader() {
+        return this.deckReader;
+    }
+
+    public void refreshDeckReader() {
+        this.deckReader.resetDeck(this.deck.copy());
+    }
+
+    public void updateDeckReader(FlashCard flashCard) {
+        this.deckReader.getDeck().addCard(flashCard);
+        this.deckReader.updateDeckDisplay();
+    }
 }

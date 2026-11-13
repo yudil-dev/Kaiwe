@@ -1,5 +1,8 @@
 package comp3350.kaiwe.presentation;
 
+import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
+
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -11,6 +14,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -18,7 +22,7 @@ import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckReader;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
-import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
 
 /**
  * DeckDisplayFragment
@@ -28,12 +32,13 @@ import comp3350.kaiwe.objects.Deck;
 public class DeckDisplayFragment extends Fragment {
 
     private DeckReader reader;
-    private Deck deck;
     private AppManager appManager;
 
     private TextView deckNameTextView;
-    private Button nextButton;
-    private Button previousButton;
+    private ImageButton nextButton;
+    private ImageButton previousButton;
+    private Button markKnownButton;
+    private Button resetDeckButton;
     private TextView cardCounterTextView;
 
 
@@ -52,17 +57,17 @@ public class DeckDisplayFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         appManager = (AppManager) requireContext().getApplicationContext();
+        appManager.setDeckReader(this);
 
         if (handleInitError()) {
             return;
         }
 
-        deck = appManager.getDeck();
-        reader = new DeckReader(deck);
+        reader = appManager.getDeckReader();
 
         //Bind the activity elements with xml elements
         deckNameTextView = view.findViewById(R.id.deck_name);
-        deckNameTextView.setText(deck.getName());
+        deckNameTextView.setText(reader.getDeckName());
 
         cardCounterTextView = view.findViewById(R.id.card_counter);
         updateCardCounter();
@@ -72,6 +77,26 @@ public class DeckDisplayFragment extends Fragment {
 
         previousButton = view.findViewById(R.id.previous_button);
         previousButton.setOnClickListener(v -> showPreviousCard());
+
+        markKnownButton = view.findViewById(R.id.buttonKnown);
+        markKnownButton.setOnClickListener(v -> markCardAsKnown());
+
+        resetDeckButton = view.findViewById(R.id.buttonReset);
+        resetDeckButton.setOnClickListener(v -> appManager.refreshDeckReader());
+    }
+
+    public void updateDeck() {
+        notifyFragmentCardChanged();
+        updateCardCounter();
+        showButtons();
+    }
+
+    /**
+     * Marks the current card as known, so it does not need to be practiced anymore
+     */
+    private void markCardAsKnown() {
+       reader.removeCurrentCard();
+       showNextCard();
     }
 
     /**
@@ -85,6 +110,37 @@ public class DeckDisplayFragment extends Fragment {
             updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {
             showWarning("You have reached the end of the deck");
+        } catch (EmptyDeckException e) {
+            hideButtons();
+            notifyFragmentNoCardsRemaining();
+            cardCounterTextView.setText("0/0");
+        }
+    }
+
+    /*
+    Removes practice buttons from user view
+     */
+    private void hideButtons() {
+        markKnownButton.setVisibility(INVISIBLE);
+        nextButton.setVisibility(INVISIBLE);
+        previousButton.setVisibility(INVISIBLE);
+    }
+
+    private void showButtons() {
+        markKnownButton.setVisibility(VISIBLE);
+        nextButton.setVisibility(VISIBLE);
+        previousButton.setVisibility(VISIBLE);
+    }
+
+    /**
+     * Alerts the flash card fragment that no cards remain to be studied
+     */
+    private void notifyFragmentNoCardsRemaining() {
+        FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
+                .findFragmentById(R.id.flashcard_container);
+
+        if (fragment != null && fragment.isAdded()) {
+            fragment.displayNoCards();
         }
     }
 
@@ -99,6 +155,9 @@ public class DeckDisplayFragment extends Fragment {
             updateCardCounter();
         } catch (DeckIndexOutOfBoundsException e) {
             showWarning("You are already at the first card");
+        } catch (EmptyDeckException e) {
+            hideButtons();
+            notifyFragmentNoCardsRemaining();
         }
     }
 
@@ -144,7 +203,7 @@ public class DeckDisplayFragment extends Fragment {
 
     public void updateCardCounter() {
         // +1: Internal object is 0-indexed
-        String counterText = (deck.getCurrCardIndex() + 1) + " / " + deck.getTotalCardCount();
+        String counterText = (reader.getCurrCardIndex() + 1) + " / " + reader.getTotalCardCount();
         cardCounterTextView.setText(counterText);
     }
 }

@@ -1,5 +1,8 @@
 package comp3350.kaiwe.presentation;
 
+import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -21,8 +24,7 @@ import comp3350.kaiwe.R;
 public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
     private FlashCardDisplayController controller;
     private TextView promptTextView;
-    private TextView answerTextView;
-
+    private Button toggleAnswerButton;
 
     public FlashCardFragment() {
         super(R.layout.fragment_flashcard_display);
@@ -33,14 +35,13 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
 
         super.onViewCreated(view, savedInstanceState);
 
-        promptTextView = view.findViewById(R.id.prompt_text);
-        answerTextView = view.findViewById(R.id.answer_text);
+        this.promptTextView = view.findViewById(R.id.prompt_text);
+        this.toggleAnswerButton = view.findViewById(R.id.reveal_answer_button);
 
         AppManager appManager = (AppManager) requireActivity().getApplicationContext();
         controller = new FlashCardDisplayController(this, appManager.getCurrentCard());
 
-        Button revealAnswerButton = view.findViewById(R.id.reveal_answer_button);
-        revealAnswerButton.setOnClickListener(v -> controller.onRevealAnswerClicked());
+        toggleAnswerButton.setOnClickListener(v -> controller.onRevealAnswerClicked());
 
         setupController();
     }
@@ -50,9 +51,15 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      *
      * @param answer the answer text to reveal
      */
-    public void revealAnswer(String answer) {
-        answerTextView.setText(answer);
-        answerTextView.setVisibility(View.VISIBLE);
+    public void toggleAnswer(String answer, String prompt) {
+
+        if (this.toggleAnswerButton.getText().equals(getString(R.string.reveal_answer))) {
+            this.promptTextView.setText(answer);
+            this.toggleAnswerButton.setText(R.string.show_prompt);
+        }
+        else {
+            this.setPrompt(prompt);
+        }
     }
 
     /**
@@ -60,9 +67,9 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      *
      * @param prompt the prompt text to display
      */
-    public void showPrompt(String prompt) {
+    public void setPrompt(String prompt) {
         promptTextView.setText(prompt);
-        answerTextView.setVisibility(View.INVISIBLE);
+        toggleAnswerButton.setText(R.string.reveal_answer);
     }
 
     /**
@@ -71,8 +78,9 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      */
     private void setupController() {
         AppManager appManager = (AppManager) requireActivity().getApplicationContext();
-        controller = new FlashCardDisplayController(this, appManager.getCurrentCard());
+        controller = new FlashCardDisplayController(this, appManager.getDeckReader().getCurrentCard());
         controller.init();
+        toggleAnswerButton.setVisibility(VISIBLE);
     }
 
     /**
@@ -81,5 +89,10 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      */
     public void refreshCurrentCard() {
         setupController();
+    }
+
+    public void displayNoCards() {
+        toggleAnswerButton.setVisibility(INVISIBLE);
+        promptTextView.setText(R.string.NoCardsRemaining);
     }
 }
