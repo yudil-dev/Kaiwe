@@ -7,9 +7,9 @@ package comp3350.kaiwe.presentation;
  */
 
 public interface IPomodoroTimerNotifier {
-    void switchToRunningTimer();
-    void switchToCreateTimer();
-    void updatePeriod(boolean onWorkPeriod);
-    void sessionComplete();
-    void updateTimer(long minutes, long seconds);
+    void runningTimerStarted();
+    void createTimerStarted();
+    void periodUpdated(boolean onWorkPeriod);
+    void sessionCompleted();
+    void timerUpdated(long minutes, long seconds);
 }

@@ -51,8 +51,8 @@ public class PomodoroTimerRunningController {
         pauseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String timeRemaining = pomodoroTimerRunningFragment.displayPausedTimer();
-                pomodoroTimerManager.pauseTimer(timeRemaining);
+                pomodoroTimerRunningFragment.displayPausedTimer();
+                pomodoroTimerManager.pauseTimer();
             }
         });
     }
@@ -71,6 +71,7 @@ public class PomodoroTimerRunningController {
         this.pomodoroTimerRunningFragment = null;
     }
 
+    // Update view to new period
     public void updatePeriod(boolean workPeriod) {
         this.pomodoroTimerRunningFragment.updatePeriod(workPeriod);
         if (this.pomodoroTimerRunningFragment != null

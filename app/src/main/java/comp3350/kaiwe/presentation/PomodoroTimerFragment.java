@@ -54,7 +54,7 @@ public class PomodoroTimerFragment extends Fragment implements IPomodoroTimerNot
     }
 
     // Toggle Pomodoro screen to timer creation
-    public void switchToRunningTimer() {
+    public void runningTimerStarted() {
         FragmentManager childManager = getChildFragmentManager();
         this.activeSettingsFragment = new PomodoroTimerRunningFragment();
 
@@ -64,7 +64,7 @@ public class PomodoroTimerFragment extends Fragment implements IPomodoroTimerNot
     }
 
     // Toggle Pomodoro screen to running timer
-    public void switchToCreateTimer() {
+    public void createTimerStarted() {
         FragmentManager childManager = getChildFragmentManager();
         this.activeSettingsFragment = new PomodoroTimerCreationFragment();
 
@@ -73,19 +73,19 @@ public class PomodoroTimerFragment extends Fragment implements IPomodoroTimerNot
                 .commit();
     }
 
-    public void updatePeriod(boolean onWorkPeriod) {
+    public void periodUpdated(boolean onWorkPeriod) {
        if (this.runningController != null) {
            this.runningController.updatePeriod(onWorkPeriod);
        }
     }
 
-    public void sessionComplete() {
+    public void sessionCompleted() {
         if (this.runningController != null) {
             this.runningController.sessionComplete();
         }
     }
 
-    public void updateTimer(long minutes, long seconds) {
+    public void timerUpdated(long minutes, long seconds) {
         if (this.runningController != null) {
             this.runningController.updateTimer(minutes, seconds);
         }

@@ -41,6 +41,8 @@ public class PomodoroTimer {
         this.currTimer = null;
         this.sessionsToComplete = numSessions;
         this.onWorkPeriod = false;
+        this.currMinutesLeft = 0;
+        this.currSecondsLeft = 0;
     }
 
     public static int getMaxPeriodMinutes() {
@@ -65,6 +67,14 @@ public class PomodoroTimer {
 
     public int getWorkLengthMinutes() {
         return this.workLengthMinutes;
+    }
+
+    public long getCurrMinutesLeft() {
+        return this.currMinutesLeft;
+    }
+
+    public long getCurrSecondsLeft() {
+        return this.currSecondsLeft;
     }
 
     /**
@@ -115,5 +125,10 @@ public class PomodoroTimer {
             throw new InvalidTimerOperationException("Timer cannot be resumed if it has not been started.");
         }
         this.currTimer.start();
+    }
+
+    public void updateCurrTimeRemaining(long minutes, long seconds) {
+        this.currMinutesLeft = minutes;
+        this.currSecondsLeft = seconds;
     }
 }

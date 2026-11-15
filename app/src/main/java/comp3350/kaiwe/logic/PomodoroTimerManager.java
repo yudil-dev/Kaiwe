@@ -3,7 +3,6 @@ package comp3350.kaiwe.logic;
 import java.util.concurrent.TimeUnit;
 
 import comp3350.kaiwe.objects.PomodoroTimer;
-import comp3350.kaiwe.logic.exceptions.InvalidTimerFormatException;
 import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
 
 /**
@@ -45,7 +44,7 @@ public class PomodoroTimerManager {
      * @param newTimer a timer for a brand new session
      */
     public void createNewSession(PomodoroTimer newTimer) {
-        this.pomodoroTimerNotifier.switchToRunningTimer();
+        this.pomodoroTimerNotifier.runningTimerStarted();
         this.currSession = newTimer;
     }
 
@@ -55,10 +54,11 @@ public class PomodoroTimerManager {
      */
     public void timerUpdated(long millisRemaining) {
         long minutes = TimeUnit.MILLISECONDS.toMinutes(millisRemaining);
+        long seconds = TimeUnit.MILLISECONDS.toSeconds(millisRemaining)
+                - TimeUnit.MINUTES.toSeconds(minutes);
 
-        this.pomodoroTimerNotifier.updateTimer(minutes,
-                TimeUnit.MILLISECONDS.toSeconds(millisRemaining)
-                - TimeUnit.MINUTES.toSeconds(minutes));
+        this.currSession.updateCurrTimeRemaining(minutes, seconds);
+        this.pomodoroTimerNotifier.timerUpdated(minutes, seconds);
     }
 
     public void beginSession() {
@@ -76,38 +76,26 @@ public class PomodoroTimerManager {
                 this.currSession.beginBreak(timerBuilder.createTimer(TimeUnit.MINUTES.toMillis(
                         this.currSession.getBreakLengthMinutes()), this));
 
-                this.pomodoroTimerNotifier.updatePeriod(false);
+                this.pomodoroTimerNotifier.periodUpdated(false);
             }
             // If a break period has just ended and another session is left, start a new timer
             else if (!this.currSession.completedAllSessions()) {
                 this.currSession.beginWork(timerBuilder.createTimer(TimeUnit.MINUTES.toMillis(
                         this.currSession.getWorkLengthMinutes()), this));
 
-                this.pomodoroTimerNotifier.updatePeriod(true);
+                this.pomodoroTimerNotifier.periodUpdated(true);
             }
             else {
-                this.pomodoroTimerNotifier.sessionComplete();
+                this.pomodoroTimerNotifier.sessionCompleted();
                 stopTimer();
             }
         }
     }
 
-    /**
-     * Parses the time remaining and creates a fresh timer with the remaining time
-     * @param timeRemaining a String of format mm:ss or m:ss with the remaining period time
-     */
-    public void pauseTimer(String timeRemaining) {
-
-        if (!timeRemaining.matches("\\d{1,2}:\\d{2}")) {
-            throw new InvalidTimerFormatException("Pomodoro timer must be in the format mm:ss or m:ss");
-        }
-
-        String[] timeUnits = timeRemaining.split(":");
-        int minutes = Integer.parseInt(timeUnits[0]);
-        int seconds = Integer.parseInt(timeUnits[1]);
-
-        this.currSession.resetTimer(timerBuilder.createTimer(TimeUnit.MINUTES.toMillis(minutes)
-                                            + TimeUnit.SECONDS.toMillis(seconds), this));
+    // Creates a new session timer
+    public void pauseTimer() {
+        this.currSession.resetTimer(this.timerBuilder.createTimer(TimeUnit.MINUTES.toMillis(this.currSession.getCurrMinutesLeft())
+                                            + TimeUnit.SECONDS.toMillis(this.currSession.getCurrSecondsLeft()), this));
     }
 
     public void resumeTimer() {
@@ -116,7 +104,7 @@ public class PomodoroTimerManager {
 
     // Transition out of the currently running timer
     public void stopTimer() {
-        this.pomodoroTimerNotifier.switchToCreateTimer();
+        this.pomodoroTimerNotifier.createTimerStarted();
         this.currSession.stopTimer();
         this.currSession = null;
     }

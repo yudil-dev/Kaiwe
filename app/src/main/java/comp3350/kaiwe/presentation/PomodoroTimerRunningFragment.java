@@ -83,14 +83,6 @@ public class PomodoroTimerRunningFragment extends Fragment {
         return this.imageButtonPomodoroPause;
     }
 
-    // Transfer to the Pomodoro creation screen
-    public void switchToPomodoroCreation() {
-        PomodoroTimerFragment parent = (PomodoroTimerFragment) getParentFragment();
-        if (parent != null) {
-            parent.switchToCreateTimer();
-        }
-    }
-
     /**
      * Updates the state of the time with appropriate formatting
      * @param minutesLeft a long of the minutes left
@@ -136,14 +128,11 @@ public class PomodoroTimerRunningFragment extends Fragment {
     }
 
     // Updates the button states to show a halted timer
-    public String displayPausedTimer() {
+    public void displayPausedTimer() {
         ImageButton startButton = this.imageButtonPomodoroStart;
         ImageButton pauseButton = this.imageButtonPomodoroPause;
 
         pauseButton.setVisibility(INVISIBLE);
         startButton.setVisibility(VISIBLE);
-
-        TextView countDownView = this.textViewPomodoroCountDown;
-        return countDownView.getText().toString();
     }
 }

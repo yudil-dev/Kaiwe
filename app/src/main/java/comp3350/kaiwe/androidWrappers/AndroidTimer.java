@@ -1,6 +1,8 @@
-package comp3350.kaiwe.objects;
+package comp3350.kaiwe.androidWrappers;
 
 import android.os.CountDownTimer;
+
+import comp3350.kaiwe.objects.Timeable;
 
 /**
  * An implementation of the CountDownTimer object
