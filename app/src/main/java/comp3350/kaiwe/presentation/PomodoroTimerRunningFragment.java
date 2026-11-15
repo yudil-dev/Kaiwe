@@ -48,7 +48,15 @@ public class PomodoroTimerRunningFragment extends Fragment {
         this.textViewPomodoroHeader = view.findViewById(R.id.textViewPomodoroHeader);
         this.running_timer_main_background = view.findViewById(R.id.running_timer_main);
 
-        this.pomodoroTimerRunningController = ((AppManager) requireContext().getApplicationContext()).setPomodoroTimerActivity(this);
+        ITimerAlertDisplay timerAlertDisplay = new PomodoroAlertDisplay(requireActivity());
+        this.pomodoroTimerRunningController = new PomodoroTimerRunningController(
+                ((AppManager) requireActivity().getApplicationContext()).getPomodoroTimerManager(),
+                this, timerAlertDisplay);
+
+        PomodoroTimerFragment parent = (PomodoroTimerFragment) getParentFragment();
+        if (parent != null) {
+            parent.setRunningController(this.pomodoroTimerRunningController);
+        }
     }
 
     @Override

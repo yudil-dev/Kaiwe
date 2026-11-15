@@ -10,6 +10,7 @@ import androidx.fragment.app.FragmentManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
 import comp3350.kaiwe.R;
 
 /**
@@ -20,6 +21,7 @@ import comp3350.kaiwe.R;
 public class PomodoroTimerFragment extends Fragment implements IPomodoroTimerNotifier {
 
     private Fragment activeSettingsFragment;
+    private PomodoroTimerRunningController runningController;
 
     public PomodoroTimerFragment() {
 
@@ -47,6 +49,10 @@ public class PomodoroTimerFragment extends Fragment implements IPomodoroTimerNot
                 .commit();
     }
 
+    public void setRunningController(PomodoroTimerRunningController runningController) {
+        this.runningController = runningController;
+    }
+
     // Toggle Pomodoro screen to timer creation
     public void switchToRunningTimer() {
         FragmentManager childManager = getChildFragmentManager();
@@ -68,15 +74,20 @@ public class PomodoroTimerFragment extends Fragment implements IPomodoroTimerNot
     }
 
     public void updatePeriod(boolean onWorkPeriod) {
-
+       if (this.runningController != null) {
+           this.runningController.updatePeriod(onWorkPeriod);
+       }
     }
 
     public void sessionComplete() {
-
+        if (this.runningController != null) {
+            this.runningController.sessionComplete();
+        }
     }
 
     public void updateTimer(long minutes, long seconds) {
-
+        if (this.runningController != null) {
+            this.runningController.updateTimer(minutes, seconds);
+        }
     }
-
 }
