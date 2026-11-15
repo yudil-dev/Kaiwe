@@ -32,7 +32,7 @@ public class PomodoroTimer {
             throw new InvalidPeriodLengthException("Length of break or work periods must fall within " + minPeriodMinutes + " and " + maxPeriodMinutes + ".");
         }
 
-        if (numSessions < 1 || numSessions > maxPeriodMinutes) {
+        if (numSessions < 1 || numSessions > maxNumSessions) {
             throw new InvalidSessionNumberException("Amount of sessions must fall within 0 and " + maxNumSessions + ".");
         }
 
