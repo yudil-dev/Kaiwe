@@ -69,7 +69,6 @@ public class PomodoroTimerRunningController {
 
     public void modelInactive() {
         this.pomodoroTimerRunningFragment = null;
-        //this.pomodoroTimerManager.pomodoroTimerControllerInactive();
     }
 
     public void updatePeriod(boolean workPeriod) {

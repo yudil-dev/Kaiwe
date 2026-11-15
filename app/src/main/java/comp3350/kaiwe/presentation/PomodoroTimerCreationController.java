@@ -30,7 +30,7 @@ public class PomodoroTimerCreationController {
         createSessionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                pomodoroTimerManager.initiateSession(
+                pomodoroTimerManager.initSession(
                             pomodoroTimerCreationFragment.getWorkSessionMinutes(),
                             pomodoroTimerCreationFragment.getBreakSessionMinutes(),
                             pomodoroTimerCreationFragment.getNumSessions());

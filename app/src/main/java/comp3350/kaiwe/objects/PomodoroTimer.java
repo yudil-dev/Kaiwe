@@ -20,6 +20,8 @@ public class PomodoroTimer {
     private int breakLengthMinutes;
     private int workLengthMinutes;
     private Timeable currTimer;
+    private long currMinutesLeft;
+    private long currSecondsLeft;
     private int sessionsToComplete;
     private boolean onWorkPeriod;
 

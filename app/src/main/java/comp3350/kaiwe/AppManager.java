@@ -3,7 +3,9 @@ package comp3350.kaiwe;
 import android.app.Application;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
+import comp3350.kaiwe.logic.AndroidTimerBuilder;
 import comp3350.kaiwe.logic.DeckReader;
+import comp3350.kaiwe.logic.ITimerBuilder;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.objects.Deck;
@@ -58,7 +60,8 @@ public class AppManager extends Application {
     }
 
     public void setPomodoroTimerManager(IPomodoroTimerNotifier timerNotifier) {
-        this.pomodoroTimerManager = new PomodoroTimerManager(timerNotifier);
+        ITimerBuilder timerBuilder = new AndroidTimerBuilder();
+        this.pomodoroTimerManager = new PomodoroTimerManager(timerNotifier, timerBuilder);
     }
 
     public FlashCard getCurrentCard() {

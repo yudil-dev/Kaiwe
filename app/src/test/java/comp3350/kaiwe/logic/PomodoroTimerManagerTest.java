@@ -112,7 +112,7 @@ public class PomodoroTimerManagerTest {
         PomodoroTimer timer = new PomodoroTimer(workMinutes, breakMinutes, numSessions);
 
         this.pomodoroTimerManager.createNewSession(timer);
-        this.pomodoroTimerManager.initiateNewPeriod();
+        this.pomodoroTimerManager.periodComplete();
 
         assertTrue(this.timerRunning);
         assertTrue(timer.isOnWorkPeriod());
@@ -129,7 +129,7 @@ public class PomodoroTimerManagerTest {
         PomodoroTimer timer = new PomodoroTimer(workMinutes, breakMinutes, numSessions);
 
         this.pomodoroTimerManager.createNewSession(timer);
-        this.pomodoroTimerManager.initiateNewPeriod();
+        this.pomodoroTimerManager.periodComplete();
 
         try {
             this.pomodoroTimerManager.pauseTimer("5:23");
@@ -150,7 +150,7 @@ public class PomodoroTimerManagerTest {
         PomodoroTimer timer = new PomodoroTimer(workMinutes, breakMinutes, numSessions);
 
         this.pomodoroTimerManager.createNewSession(timer);
-        this.pomodoroTimerManager.initiateNewPeriod();
+        this.pomodoroTimerManager.periodComplete();
 
         assertThrows(InvalidTimerFormatException.class, ()
                                 -> this.pomodoroTimerManager.pauseTimer("5:2s"));
@@ -167,7 +167,7 @@ public class PomodoroTimerManagerTest {
         PomodoroTimer timer = new PomodoroTimer(workMinutes, breakMinutes, numSessions);
 
         this.pomodoroTimerManager.createNewSession(timer);
-        this.pomodoroTimerManager.initiateNewPeriod();
+        this.pomodoroTimerManager.periodComplete();
 
         try {
             this.pomodoroTimerManager.pauseTimer("5:23");
@@ -190,11 +190,11 @@ public class PomodoroTimerManagerTest {
         PomodoroTimer timer = new PomodoroTimer(workMinutes, breakMinutes, numSessions);
 
         this.pomodoroTimerManager.createNewSession(timer);
-        this.pomodoroTimerManager.initiateNewPeriod();
-        this.pomodoroTimerManager.initiateNewPeriod();
+        this.pomodoroTimerManager.periodComplete();
+        this.pomodoroTimerManager.periodComplete();
 
         assertFalse(timer.isOnWorkPeriod());
-        this.pomodoroTimerManager.initiateNewPeriod();
+        this.pomodoroTimerManager.periodComplete();
         assertTrue(timer.isOnWorkPeriod());
     }
 
@@ -209,11 +209,11 @@ public class PomodoroTimerManagerTest {
 
         this.pomodoroTimerManager.createNewSession(timer);
 
-        this.pomodoroTimerManager.initiateNewPeriod();
+        this.pomodoroTimerManager.periodComplete();
         assertTrue(this.pomodoroTimerManager.isCurrentlyActive());
 
-        this.pomodoroTimerManager.initiateNewPeriod();
-        this.pomodoroTimerManager.initiateNewPeriod();
+        this.pomodoroTimerManager.periodComplete();
+        this.pomodoroTimerManager.periodComplete();
 
         assertFalse(this.pomodoroTimerManager.isCurrentlyActive());
     }
@@ -268,7 +268,7 @@ public class PomodoroTimerManagerTest {
     @DisplayName("testBeginSession ensures that the correct method initiates the timer for the first time")
     public void testBeginSession() {
 
-        this.pomodoroTimerManager.initiateSession(2,2,2);
+        this.pomodoroTimerManager.initSession(2,2,2);
         assertFalse(this.timerRunning);
         this.pomodoroTimerManager.beginSession();
         assertTrue(this.timerRunning);

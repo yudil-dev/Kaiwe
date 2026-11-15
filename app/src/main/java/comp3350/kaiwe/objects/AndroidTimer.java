@@ -7,20 +7,18 @@ import android.os.CountDownTimer;
  * containing timeable characteristics
  */
 
-public class DecrementingTimer implements Timeable {
+public class AndroidTimer implements Timeable {
 
     private final CountDownTimer timer;
 
-    public DecrementingTimer(CountDownTimer timer) {
+    public AndroidTimer(CountDownTimer timer) {
         this.timer = timer;
     }
 
-    @Override
     public void start() {
         this.timer.start();
     }
 
-    @Override
     public void cancel() {
         this.timer.cancel();
     }
