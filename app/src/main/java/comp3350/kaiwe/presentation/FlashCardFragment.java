@@ -25,6 +25,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
     private FlashCardDisplayController controller;
     private TextView promptTextView;
     private Button toggleAnswerButton;
+    private Button markKnownButton;
 
     public FlashCardFragment() {
         super(R.layout.fragment_flashcard_display);
@@ -38,10 +39,10 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         this.promptTextView = view.findViewById(R.id.prompt_text);
         this.toggleAnswerButton = view.findViewById(R.id.reveal_answer_button);
 
-        AppManager appManager = (AppManager) requireActivity().getApplicationContext();
-        controller = new FlashCardDisplayController(this, appManager.getCurrentCard());
-
         toggleAnswerButton.setOnClickListener(v -> controller.onRevealAnswerClicked());
+
+        markKnownButton = view.findViewById(R.id.buttonKnown);
+        markKnownButton.setOnClickListener(v -> controller.onMarkKnownClicked());
 
         setupController();
     }
@@ -81,6 +82,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         controller = new FlashCardDisplayController(this, appManager.getDeckReader().getCurrentCard());
         controller.init();
         toggleAnswerButton.setVisibility(VISIBLE);
+        markKnownButton.setVisibility(VISIBLE);
     }
 
     /**
@@ -94,5 +96,26 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
     public void displayNoCards() {
         toggleAnswerButton.setVisibility(INVISIBLE);
         promptTextView.setText(R.string.NoCardsRemaining);
+        markKnownButton.setVisibility(INVISIBLE);
+    }
+
+    public void setCardKnown(boolean isKnown) {
+
+        View fragmentView = getView(); // Or view.findViewById(R.id.your_card_container_id)
+
+        if (fragmentView != null) {
+            fragmentView.setBackgroundResource(android.R.color.transparent);
+        }
+
+        if (getParentFragment() != null && getParentFragment().getView() != null) {
+
+            View outerBackground = getParentFragment().getView();
+
+            if (isKnown) {
+                outerBackground.setBackgroundResource(R.color.card_known_green);
+            } else {
+                outerBackground.setBackgroundResource(R.color.mainBackground);
+            }
+        }
     }
 }

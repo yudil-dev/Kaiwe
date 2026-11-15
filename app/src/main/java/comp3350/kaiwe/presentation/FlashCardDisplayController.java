@@ -27,6 +27,7 @@ public class FlashCardDisplayController {
      */
     public void init() {
         view.setPrompt(flashCard.getPrompt());
+        view.setCardKnown(flashCard.isKnown());
     }
 
     /**
@@ -35,5 +36,10 @@ public class FlashCardDisplayController {
      */
     public void onRevealAnswerClicked() {
         view.toggleAnswer(flashCard.getAnswer(), flashCard.getPrompt());
+    }
+
+    public void onMarkKnownClicked() {
+        flashCard.setKnown(!flashCard.isKnown()); // Toggles known/unknown (or setKnown(true) if one-way)
+        view.setCardKnown(flashCard.isKnown());
     }
 }
