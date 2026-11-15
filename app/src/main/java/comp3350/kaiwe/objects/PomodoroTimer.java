@@ -25,12 +25,13 @@ public class PomodoroTimer {
 
     public PomodoroTimer(int workLengthMinutes, int breakLengthMinutes, int numSessions) {
 
-        if (breakLengthMinutes < 1 || workLengthMinutes < 1) {
-            throw new InvalidPeriodLengthException("Length of break or work periods must be greater than 0.");
+        if (breakLengthMinutes < minPeriodMinutes || breakLengthMinutes > maxPeriodMinutes ||
+                workLengthMinutes < minPeriodMinutes || workLengthMinutes > maxPeriodMinutes) {
+            throw new InvalidPeriodLengthException("Length of break or work periods must fall within " + minPeriodMinutes + " and " + maxPeriodMinutes + ".");
         }
 
-        if (numSessions < 1) {
-            throw new InvalidSessionNumberException("Amount of sessions must be greater than 0.");
+        if (numSessions < 1 || numSessions > maxPeriodMinutes) {
+            throw new InvalidSessionNumberException("Amount of sessions must fall within 0 and " + maxNumSessions + ".");
         }
 
         this.breakLengthMinutes = breakLengthMinutes;
