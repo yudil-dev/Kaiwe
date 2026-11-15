@@ -9,8 +9,9 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.presentation.DeckDisplayFragment;
-import comp3350.kaiwe.presentation.ITimerNotificationDisplay;
-import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
+import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
+import comp3350.kaiwe.presentation.ITimerAlertDisplay;
+import comp3350.kaiwe.presentation.PomodoroAlertDisplay;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
@@ -44,7 +45,6 @@ public class AppManager extends Application {
         try {
             deckPersistence = new DeckPersistenceStub();
             deck = deckPersistence.load();
-            pomodoroTimerManager = new PomodoroTimerManager();
         } catch (InvalidDeckException e) {
             this.initException = new InvalidAppManagerException();
         }
@@ -63,6 +63,10 @@ public class AppManager extends Application {
         this.deckReader = new DeckReader(this.deck.copy(), deckDisplayFragment);
     }
 
+    public void setPomodoroTimerManager(IPomodoroTimerNotifier timerNotifier) {
+        this.pomodoroTimerManager = new PomodoroTimerManager(timerNotifier);
+    }
+
     public FlashCard getCurrentCard() {
         return deck.getCurrCard();
     }
@@ -72,7 +76,7 @@ public class AppManager extends Application {
      * @return the controller connected to the given model
      */
     public PomodoroTimerRunningController setPomodoroTimerActivity(PomodoroTimerRunningFragment pomodoroTimerRunningFragment) {
-        ITimerNotificationDisplay timerNotificationDisplay = new PomodoroNotificationDisplay(pomodoroTimerRunningFragment.requireActivity());
+        ITimerAlertDisplay timerNotificationDisplay = new PomodoroAlertDisplay(pomodoroTimerRunningFragment.requireActivity());
         PomodoroTimerRunningController pomodoroTimerRunningController
                 = new PomodoroTimerRunningController(pomodoroTimerManager, pomodoroTimerRunningFragment, timerNotificationDisplay);
         pomodoroTimerManager.setPomodoroTimerController(pomodoroTimerRunningController);

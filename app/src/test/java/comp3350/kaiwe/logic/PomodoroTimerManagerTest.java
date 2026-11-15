@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit;
 import comp3350.kaiwe.objects.PomodoroTimer;
 import comp3350.kaiwe.objects.Timeable;
 import comp3350.kaiwe.logic.exceptions.InvalidTimerFormatException;
-import comp3350.kaiwe.presentation.ITimerNotificationDisplay;
+import comp3350.kaiwe.presentation.ITimerAlertDisplay;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 
@@ -45,7 +45,7 @@ public class PomodoroTimerManagerTest {
         };
 
         this.pomodoroTimerManager.pomodoroTimerControllerInactive();
-        ITimerNotificationDisplay timerNotificationDisplayDummy = new ITimerNotificationDisplay() {
+        ITimerAlertDisplay timerNotificationDisplayDummy = new ITimerAlertDisplay() {
             @Override
             public void periodComplete(boolean onWorkPeriod) {}
             @Override
@@ -226,7 +226,7 @@ public class PomodoroTimerManagerTest {
         long millisInput = 90000;
 
         this.pomodoroTimerManager.pomodoroTimerControllerInactive();
-        ITimerNotificationDisplay timerNotificationDisplayDummy = new ITimerNotificationDisplay() {
+        ITimerAlertDisplay timerNotificationDisplayDummy = new ITimerAlertDisplay() {
             @Override
             public void periodComplete(boolean onWorkPeriod) {}
             @Override

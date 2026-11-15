@@ -15,11 +15,11 @@ public class PomodoroTimerRunningController {
 
     private final PomodoroTimerManager pomodoroTimerManager;
     private PomodoroTimerRunningFragment pomodoroTimerRunningFragment;
-    private ITimerNotificationDisplay timerNotificationDisplay;
+    private ITimerAlertDisplay timerNotificationDisplay;
 
     public PomodoroTimerRunningController(PomodoroTimerManager pomodoroTimerManager,
                                           PomodoroTimerRunningFragment pomodoroTimerRunningFragment,
-                                          ITimerNotificationDisplay timerNotificationDisplay) {
+                                          ITimerAlertDisplay timerNotificationDisplay) {
         this.pomodoroTimerManager = pomodoroTimerManager;
         this.pomodoroTimerRunningFragment = pomodoroTimerRunningFragment;
         this.timerNotificationDisplay = timerNotificationDisplay;

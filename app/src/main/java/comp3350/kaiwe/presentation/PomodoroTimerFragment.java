@@ -17,7 +17,7 @@ import comp3350.kaiwe.R;
  * Responsible for the current state of the view of the pomodoro timer tab
  */
 
-public class PomodoroTimerFragment extends Fragment {
+public class PomodoroTimerFragment extends Fragment implements IPomodoroTimerNotifier {
 
     private Fragment activeSettingsFragment;
 
@@ -65,6 +65,18 @@ public class PomodoroTimerFragment extends Fragment {
         childManager.beginTransaction()
                 .replace(R.id.pomodoro_timer_container, this.activeSettingsFragment)
                 .commit();
+    }
+
+    public void updatePeriod(boolean onWorkPeriod) {
+
+    }
+
+    public void sessionComplete() {
+
+    }
+
+    public void updateTimer(long minutes, long seconds) {
+
     }
 
 }
