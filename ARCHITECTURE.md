@@ -10,16 +10,16 @@ The application source code is located under `app/src/main/java/comp3350/kaiwe/`
 
 *   **`presentation/`**  
     *   *What it is*: Contains Android Activities, UI controllers, and view-related classes.  
-    *   *Key components*: `MainActivity`, `CreateCardActivity`, `FlashCardDisplayActivity`, `PomodoroTimerController`, `PomodoroTimerCreationController`,`PomodoroTimerCreationActivity`,`PomodoroTimerActivity`,`NavigationBarController`, `FlashCardDisplayActivity`, `FlashCardDisplayController`.
+    *   *Key components*: `MainActivity`, `CreateCardFragment`, `FlashCardDisplayFragment`, `DeckDisplayFragment`, `FlashCardFragment`, `PomodoroTimerCreationFragment`, `PomodoroTimerFragment`, `PomodoroTimerRunningFragment`, `PomodoroNotificationDisplay`.
 *   **`logic/`**  
     *   *What it is*: Contains the core business logic, managers, and service coordinators  
-    *   *Key components*: `FlashCardManager`, `PomodoroTimerManager`, `AccessFlashCards`.
+    *   *Key components*: `DeckReader`, `DeckWriter`, `PomodoroTimerManager`, `UserManager`.
 *   **`objects/`**  
-    *   *What it is*: Houses the domain entities, data structures, and category classifications.  
-    *   *Key components*: `FlashCard`, `Deck`, `PomodoroTimer`, `Timeable`.
+    *   *What it is*: Houses the domain entities.  
+    *   *Key components*: `FlashCard`, `Deck`, `PomodoroTimer`, `User`, `DecrementingTimer`.
 *   **`persistence/`**  
     *   *What it is*: Handles data access and storage abstraction through interfaces
-    *   *Key components*: `IDeckPersistence`, `DeckPersistenceStub`.
+    *   *Key components*: `DeckPersistenceStub`.
 *   **Application Entry Point**  
     *   *What it is*: Manages global application initialization and state. 
     *   *Key component*: `AppManager.java`.
@@ -30,12 +30,12 @@ The application source code is located under `app/src/main/java/comp3350/kaiwe/`
 
 Responsibilities are divided across a multi-tier architecture to maintain a clear separation of concerns:
 
-| Layer | Packages                      | Responsibilities |
-| :--- |:------------------------------| :--- |
-| **Presentation Layer** | `presentation/`               | Managing user interfaces, handling user touch events and input, rendering activity views, and binding user actions to controllers. |
-| **Logic Layer** | `logic/`, `logic/exceptions/` | Enforcing business rules, processing user workflows (e.g., managing flashcard study sessions and pomodoro intervals), and handling logic-specific exceptions. |
-| **Domain Model Layer** | `objects/`                    | Representing core business concepts, data structures, and intrinsic properties (e.g., card prompts and answers, timer settings). |
-| **Persistence Layer** | `persistence/`                | Abstracting and managing data storage operations through persistence interfaces and supplying the underlying data sources. |
+| Layer                  | Packages        | Responsibilities                                                                                                                                              |
+|:-----------------------|:----------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Presentation Layer** | `presentation/` | Managing user interfaces, handling user touch events and input, rendering activity views, and binding user actions to controllers.                            |
+| **Logic Layer**        | `logic/`        | Enforcing business rules, processing user workflows (e.g., managing flashcard study sessions and pomodoro intervals), and handling logic-specific exceptions. |
+| **Domain Model Layer** | `objects/`      | Representing core business concepts, data structures, and intrinsic properties (e.g., card prompts and answers, timer settings).                              |
+| **Persistence Layer**  | `persistence/`  | Abstracting and managing data storage operations through persistence interfaces and supplying the underlying data sources.                                    |
 
 ---
 
@@ -72,58 +72,71 @@ Domain model for the **Kà ìwé** app.
 
 ```mermaid
 classDiagram
+
+    class User {
+        -username: String
+        -password: String
+        -decks: Set~Deck~
+
+        + addDeck(Deck d)
+        + removeDeck(Deck d)
+    }
+    note for User """
+        <li>username != null && username.length > 0</li>
+        <li>password != null && password.length > 0</li>
+        <li>loop: no null deck in decks</li>
+    """
+    User "1" --* "*" Deck
+
     class Deck {
-        - id: number
+        - id: int
         - name: String
         - cards: List~Card~
+        - currCardIndex: int
 
-        + addCard(String prompt, String answer): void
-        + editCard(Card card, String newPrompt, String newAnswer): void
-        + removeCard(Card card): void
+        + addCard(FlashCard fc): void
+        + removeCard(FlashCard fc): void
+        + getCurrFlashCard(): FlashCard
     }
     note for Deck """
         Class Invariants for Deck
         <ul>
+            <li> id >= 0 </li>
             <li> name != null && name.Length() > 0 </li>
             <li> cards != null </li>
             <li> loop: no null card in cards </li>
+            <li> currCardIndex >= 0 </li>
         </ul>
     """
-    Deck "1" --* "*" Card
+    Deck "1" --* "*" FlashCard
     
-    class Card {
-        - id: number
-        - deckId: number
+    class FlashCard {
+        - id: int
         - prompt: String
         - answer: String
-        
-        + equals(card compareTo): boolean
     }
-    note for Card """
-        Class Invariants for Card
+    note for FlashCard """
+        Class Invariants for FlashCard
         <ul>
+            <li> id >= 0 <li>
             <li> prompt != null && prompt.Length() > 0
-            <li> prompt != null && answer.Length() > 0
+            <li> answer != null && answer.Length() > 0
         </ul>
     """
     
     class Pomodoro {
-        %% Measured in seconds
-        - breakLength: int
-        - workLength: int
+        - breakLengthMinutes: int
+        - workLengthMinutes: int
         - currTimer: Timeable
         - sessionsToComplete: int
         - onWorkPeriod: boolean
-        - inProgress: boolean
-        - isPaused: boolean
-        - millisRemainingInSession: long
 
         + beginBreak(timeable breakTimer): void
         + beginWork(timeable WorkTimer): void
         + resetTimer(timeable freshTimer): void
         + stopTimer(): void
         + resumeTimer(): void
-        + completedAllSessions(): Boolean
+        + completedAllSessions(): boolean
     }
     note for Pomodoro """
         Class Invariants for Pomodoro
