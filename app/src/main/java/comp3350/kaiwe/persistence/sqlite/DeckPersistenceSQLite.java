@@ -5,7 +5,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import comp3350.kaiwe.objects.Deck;
@@ -13,7 +12,7 @@ import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.persistence.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 
 
 /**
@@ -87,12 +86,12 @@ public class DeckPersistenceSQLite extends PersistenceSQLite<Deck> implements ID
      * Adds one deck into the database.
      *
      * @param currUser The user that the deck belongs to.
-     * @param d the deck to add into the table.
+     * @param deck the deck to add into the table.
      * @throws SQLException if running the statement doesn't function properly.
      */
-    public void addDeck(User currUser, Deck d) throws SQLException{
+    public void addDeck(User currUser, Deck deck) throws SQLException {
         final ArrayList<String> parameters = new ArrayList<>();
-        parameters.add(d.getName());
+        parameters.add(deck.getName());
         parameters.add(currUser.getUsername());
 
         final String query = "insert into decks(name, account) values (?, ?)";

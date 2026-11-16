@@ -16,7 +16,7 @@ import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 
 import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
-import comp3350.kaiwe.persistence.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningFragment;
 
 /**
