@@ -10,6 +10,7 @@ import java.util.List;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.IDeckPersistence;
@@ -64,13 +65,14 @@ public class DeckPersistenceSQLite extends PersistenceSQLite<Deck> implements ID
     public List<Deck> getDecksForUser(String username) throws SQLException, EmptyPromptException, EmptyAnswerException {
         final List<Deck> decks = new ArrayList<>();
 
-        final Connection connection = connection(); {
+        final Connection connection = connection();
+        {
             final PreparedStatement statement = connection.prepareStatement("select * from decks where account=?");
             statement.setString(1, username);
 
             final ResultSet result = statement.executeQuery();
 
-            while(result.next()) {
+            while (result.next()) {
                 final Deck curr = constructFromResult(result);
                 decks.add(curr);
             }
@@ -80,4 +82,21 @@ public class DeckPersistenceSQLite extends PersistenceSQLite<Deck> implements ID
             return decks;
         }
     }
+
+    /**
+     * Adds one deck into the database.
+     *
+     * @param currUser The user that the deck belongs to.
+     * @param d the deck to add into the table.
+     * @throws SQLException if running the statement doesn't function properly.
+     */
+    public void addDeck(User currUser, Deck d) throws SQLException{
+        final ArrayList<String> parameters = new ArrayList<>();
+        parameters.add(d.getName());
+        parameters.add(currUser.getUsername());
+
+        final String query = "insert into decks(name, account) values (?, ?)";
+        modifyTable(query, parameters);
+    }
+
 }
