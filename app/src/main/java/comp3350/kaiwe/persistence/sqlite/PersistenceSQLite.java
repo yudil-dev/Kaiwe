@@ -2,8 +2,10 @@ package comp3350.kaiwe.persistence.sqlite;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
@@ -39,4 +41,22 @@ public abstract class PersistenceSQLite<T> {
      * @throws EmptyAnswerException If a card inside the database has an empty answer.
      */
     protected abstract T constructFromResult(final ResultSet result) throws SQLException, EmptyPromptException, EmptyAnswerException, NullDeckException;
+
+    /** A generic method for running an SQL statement with parameterization
+     * @param query the query to run on the Flashcard table.
+     * @param parameters the parameterized values for the query
+     * @throws SQLException if running the statement doesn't function properly.
+     */
+    protected void modifyTable(String query, List<String> parameters) throws SQLException {
+        final Connection connection = connection(); {
+            final PreparedStatement statement = connection.prepareStatement(query);
+            for(int i = 0; i < parameters.size(); i++) {
+                statement.setString(i+1, parameters.get(i));
+            }
+
+            statement.executeQuery();
+            statement.close();
+        }
+
+    }
 }

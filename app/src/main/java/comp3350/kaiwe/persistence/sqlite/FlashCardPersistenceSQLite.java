@@ -69,24 +69,6 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite<FlashCard> {
         }
     }
 
-    /** A generic method for running an SQL statement with parameterization
-     * @param query the query to run on the Flashcard table.
-     * @param parameters the parameterized values for the query
-     * @throws SQLException if running the statement doesn't function properly.
-     */
-    private void modifyTable(String query, List<String> parameters) throws SQLException {
-        final Connection connection = connection(); {
-            final PreparedStatement statement = connection.prepareStatement(query);
-            for(int i = 0; i < parameters.size(); i++) {
-                statement.setString(i+1, parameters.get(i));
-            }
-
-            statement.executeQuery();
-            statement.close();
-        }
-
-    }
-
     /** Deletes one flash card from the database.
      *
      * @param fc the flash card to delete from the table.
