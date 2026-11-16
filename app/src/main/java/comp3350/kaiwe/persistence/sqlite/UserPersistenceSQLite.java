@@ -12,12 +12,13 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 
 /**
  * Responsible for interactions with the users stored in the database.
  */
-public class UserPersistenceSQLite extends PersistenceSQLite<User> {
+public class UserPersistenceSQLite extends PersistenceSQLite<User> implements IUserPersistence {
 
     final private String dbPath;
 

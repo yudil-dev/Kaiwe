@@ -11,12 +11,13 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
 
 /**
  * Responsible for interactions with the flashcard table in the database.
  */
-public class FlashCardPersistenceSQLite extends PersistenceSQLite<FlashCard> {
+public class FlashCardPersistenceSQLite extends PersistenceSQLite<FlashCard> implements IFlashCardPersistence {
 
     public FlashCardPersistenceSQLite(String dbPath) {
         super(dbPath);
