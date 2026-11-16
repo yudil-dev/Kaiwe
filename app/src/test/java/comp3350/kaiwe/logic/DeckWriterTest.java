@@ -25,7 +25,7 @@ public class DeckWriterTest {
     @DisplayName("Adding a card to a deck fails when the card has an empty prompt.")
     public void addCardPromptFail() {
         assertThrows(EmptyPromptException.class, () ->
-                test.addCard("", "Answer")
+                test.addCard("", "Answer", 0)
         );
     }
 
@@ -33,7 +33,7 @@ public class DeckWriterTest {
     @DisplayName("Adding a card to a deck fails when the card has an empty answer.")
     public void addCardAnswerFail() {
         assertThrows(EmptyAnswerException.class, () ->
-                test.addCard("Prompt", "")
+                test.addCard("Prompt", "", 0)
         );
     }
 
@@ -41,7 +41,7 @@ public class DeckWriterTest {
     @Test
     @DisplayName("Adding a card to a deck succeeds with valid inputs.")
     public void addCardSuccess() throws EmptyAnswerException, EmptyPromptException{
-        test.addCard("What is the Answer to Life, the Universe, and Everything?", "Forty-Two");
+        test.addCard("What is the Answer to Life, the Universe, and Everything?", "Forty-Two", 0);
         assert(!deck.getCards().isEmpty());
     }
 }

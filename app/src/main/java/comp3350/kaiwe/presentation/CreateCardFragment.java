@@ -80,7 +80,7 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
                 String prompt = editPrompt.getText().toString();
                 String answer = editAnswer.getText().toString();
                 try {
-                    FlashCard newFlashCard = new FlashCard(prompt, answer);
+                    FlashCard newFlashCard = new FlashCard(prompt, answer, -1);
                     deck.addCard(newFlashCard);
 
                     // TODO: This should not be the long term way to update the practice tab (or add cards to a deck)

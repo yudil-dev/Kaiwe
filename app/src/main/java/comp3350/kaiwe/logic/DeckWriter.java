@@ -22,8 +22,8 @@ public class DeckWriter {
      * @param answer Answer to prompt
      * @throws EmptyPromptException If Prompt is empty
      */
-    public void addCard(String prompt, String answer) throws EmptyPromptException, EmptyAnswerException {
-        FlashCard newCard = new FlashCard(prompt, answer);
+    public void addCard(String prompt, String answer, int id) throws EmptyPromptException, EmptyAnswerException {
+        FlashCard newCard = new FlashCard(prompt, answer, id);
         deck.getCards().add(newCard);
     }
 }
