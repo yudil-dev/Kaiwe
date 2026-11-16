@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
@@ -32,8 +33,9 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite<FlashCard> {
     protected FlashCard constructFromResult(final ResultSet result) throws SQLException, EmptyPromptException, EmptyAnswerException {
         final String prompt = result.getString("prompt");
         final String answer = result.getString("answer");
+        final int id = result.getInt("id");
 
-        return new FlashCard(prompt, answer);
+        return new FlashCard(prompt, answer, id);
     }
 
     /**
@@ -65,5 +67,69 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite<FlashCard> {
 
             return cards;
         }
+    }
+
+    /** A generic method for running an SQL statement with parameterization
+     * @param query the query to run on the Flashcard table.
+     * @param parameters the parameterized values for the query
+     * @throws SQLException if running the statement doesn't function properly.
+     */
+    private void modifyTable(String query, List<String> parameters) throws SQLException {
+        final Connection connection = connection(); {
+            final PreparedStatement statement = connection.prepareStatement(query);
+            for(int i = 0; i < parameters.size(); i++) {
+                statement.setString(i+1, parameters.get(i));
+            }
+
+            statement.executeQuery();
+            statement.close();
+        }
+
+    }
+
+    /** Deletes one flash card from the database.
+     *
+     * @param fc the flash card to delete from the table.
+     * @throws SQLException if running the statement doesn't function properly.
+     */
+    public void deleteFlashCard(FlashCard fc) throws SQLException {
+        final ArrayList<String> parameters = new ArrayList<>();
+
+        parameters.add(Integer.toString(fc.getID()));
+
+        final String query = "delete from cards where id=?";
+        modifyTable(query, parameters);
+    }
+
+    /** Modifies one flash card inside the database.
+     *
+     * @param fc the flash card to modify inside the table
+     * @throws SQLException if running the statement doesn't function properly.
+     */
+    public void editFlashCard(FlashCard fc) throws SQLException {
+        final ArrayList<String> parameters = new ArrayList<>();
+
+        parameters.add(fc.getPrompt());
+        parameters.add(fc.getAnswer());
+        parameters.add(Integer.toString(fc.getID()));
+
+        final String query = "update cards set (prompt, answer) = (?, ?) where id =?";
+        modifyTable(query, parameters);
+    }
+
+    /** Adds one flash card into the database.
+     *
+     * @param currDeck The deck that the flash card belongs to.
+     * @param fc the flash card to add into the table
+     * @throws SQLException if running the statement doesn't function properly.
+     */
+    public void addFlashCard(Deck currDeck, FlashCard fc) throws SQLException {
+        final ArrayList<String> parameters = new ArrayList<>();
+        parameters.add(fc.getPrompt());
+        parameters.add(fc.getAnswer());
+        parameters.add(currDeck.getName());
+
+        final String query = "insert into cards(prompt, answer, deck) values (?, ?, ?)";
+        modifyTable(query, parameters);
     }
 }
