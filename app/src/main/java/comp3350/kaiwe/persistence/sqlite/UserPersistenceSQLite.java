@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 import comp3350.kaiwe.logic.UserManager;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
@@ -76,5 +77,19 @@ public class UserPersistenceSQLite extends PersistenceSQLite<User> {
 
             return found;
         }
+    }
+
+    /**
+     * Adds one User into the database.
+     * @param user the user to add into the table.
+     * @throws SQLException if the running statement doesn't function properly.
+     */
+    public void addUser(User user) throws SQLException {
+        final ArrayList<String> parameters = new ArrayList<>();
+        parameters.add(user.getUsername());
+        parameters.add(user.getPassword());
+
+        final String query = "insert into users(username, password) values (?, ?)";
+        modifyTable(query, parameters);
     }
 }
