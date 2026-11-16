@@ -17,7 +17,6 @@ import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 
 import comp3350.kaiwe.persistence.DeckPersistenceStub;
 import comp3350.kaiwe.persistence.IDeckPersistence;
-import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningFragment;
 
 /**
@@ -43,9 +42,10 @@ public class AppManager extends Application {
         super.onCreate();
         try {
             deckPersistence = new DeckPersistenceStub();
-            deck = deckPersistence.load();
+            // TODO: Deck needs to pull from username of logged-in account.
+            deck = deckPersistence.getDecksForUser("").get(0);
             pomodoroTimerManager = new PomodoroTimerManager();
-        } catch (InvalidDeckException e) {
+        } catch(Exception e) {
             this.initException = new InvalidAppManagerException();
         }
     }

@@ -5,18 +5,20 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.IDeckPersistence;
 
 
 /**
  * Responsible for interactions with the decks stored in the database.
  */
-public class DeckPersistenceSQLite extends PersistenceSQLite<Deck> {
+public class DeckPersistenceSQLite extends PersistenceSQLite<Deck> implements IDeckPersistence {
 
     final private String dbPath;
 
@@ -58,6 +60,7 @@ public class DeckPersistenceSQLite extends PersistenceSQLite<Deck> {
      * @throws EmptyPromptException if a returned deck has any cards with an empty prompt.
      * @throws EmptyAnswerException if a returned deck has any cards with an empty answer.
      */
+    @Override
     public List<Deck> getDecksForUser(String username) throws SQLException, EmptyPromptException, EmptyAnswerException {
         final List<Deck> decks = new ArrayList<>();
 
