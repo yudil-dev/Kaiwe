@@ -9,7 +9,7 @@ public class LoginManager {
     User user;
     IUserPersistence persistence;
 
-    LoginManager(IUserPersistence persistence) {
+    public LoginManager(IUserPersistence persistence) {
         this.persistence = persistence;
         this.user = null;
     }

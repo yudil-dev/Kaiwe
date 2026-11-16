@@ -8,11 +8,13 @@ public class User {
     private String username;
     private String password;
     private final Set<Deck> decks;
+    private Deck currDeck;
 
     public User(String username, String password) {
         this.username = username;
         this.password = password;
         decks = new HashSet<>();
+        currDeck = null;
     }
 
     public String getUsername() {
@@ -72,5 +74,13 @@ public class User {
 
     public boolean containsDeck(Deck d) {
         return decks.contains(d);
+    }
+
+    public void setCurrDeck(Deck deck) {
+        currDeck = deck;
+    }
+
+    public Deck getCurrDeck() {
+        return currDeck;
     }
 }

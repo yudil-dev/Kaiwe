@@ -18,12 +18,13 @@ import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.DeckReader;
 import comp3350.kaiwe.logic.DeckWriter;
-import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
 /**
  * CreateCardFragment
@@ -52,8 +53,33 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
 
         // set instance vars
         this.appManager = (AppManager) requireContext().getApplicationContext();
-        deckReader = appManager.getDeckReader();
-        deckWriter = appManager.getDeckWriter();
+
+        try {
+            deckReader = appManager.getCurrDeckReader();
+            deckWriter = appManager.getCurrDeckWriter();
+        } catch (UserNotLoggedInException e) {
+            //If user somehow gets pasts the login screen and into the app, without logging in, app shows an error
+
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No User Logged In!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No User Logged In!", e);
+                    })
+                    .show();
+        }
+        //If user reaches practice tab without selecting a deck app shows an error
+        catch (UserDeckNotSelectedException e) {
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No Deck Selected!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No Deck has been selected!", e);
+                    })
+                    .show();
+        }
 
         // take the instance of Spinner and apply OnItemSelectedListener on it
         Spinner spin = view.findViewById(R.id.spinner);

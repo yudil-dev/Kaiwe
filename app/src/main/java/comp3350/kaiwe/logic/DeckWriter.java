@@ -9,6 +9,7 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.IDeckPersistence;
 
 /**
  * Logic for manipulating flash cards inside of decks.

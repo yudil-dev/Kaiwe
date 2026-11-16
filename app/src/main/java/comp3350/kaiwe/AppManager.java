@@ -3,20 +3,24 @@ package comp3350.kaiwe;
 import android.app.Application;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
+import comp3350.kaiwe.logic.AccountManager;
 import comp3350.kaiwe.logic.DeckReader;
 import comp3350.kaiwe.logic.DeckWriter;
+import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
-import comp3350.kaiwe.objects.Deck;
-import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
+import comp3350.kaiwe.persistence.IUserPersistence;
+import comp3350.kaiwe.persistence.UserPersistenceFake;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.ITimerNotificationDisplay;
 import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 
-import comp3350.kaiwe.persistence.DeckPersistenceStub;
-import comp3350.kaiwe.persistence.IDeckPersistence;
 import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningFragment;
 
@@ -26,10 +30,9 @@ import comp3350.kaiwe.presentation.PomodoroTimerRunningFragment;
  */
 public class AppManager extends Application {
 
-    private IDeckPersistence deckPersistence;
-
-    private DeckReader deckReader;
-    private DeckWriter deckWriter;
+    private IUserPersistence userPersistence;
+    private LoginManager loginManager;
+    private AccountManager accountManager;
     private InvalidAppManagerException initException;
     private PomodoroTimerManager pomodoroTimerManager;
 
@@ -41,14 +44,30 @@ public class AppManager extends Application {
     public void onCreate() {
         super.onCreate();
         try {
-            deckPersistence = new DeckPersistenceStub();
-            Deck deck = deckPersistence.load();
+            userPersistence = new UserPersistenceFake();
+            loginManager = new LoginManager(userPersistence);
+            accountManager = new AccountManager(userPersistence);
 
-            deckReader = new DeckReader(deck);
-            deckWriter = new DeckWriter(deck);
+
             pomodoroTimerManager = new PomodoroTimerManager();
 
-        } catch (InvalidDeckException e) {
+            /*
+                REMOVE THIS LATER ONCE USER LOGIN IS IMPLEMENTED
+                             |
+                             |
+                             |
+                             |
+                             \/
+            */
+
+            try {
+                loginManager.loginUser("admin", "admin");
+            } catch (InvalidCredentialsException e){
+                System.out.println("Wrong password dumbass");
+            }
+
+
+        } catch ( InvalidDeckException exception) {
             this.initException = new InvalidAppManagerException();
         }
     }
@@ -60,10 +79,6 @@ public class AppManager extends Application {
      */
     public boolean hasInitError() {
         return initException != null;
-    }
-
-    public FlashCard getCurrentCard() {
-        return deckReader.getCurrentCard();
     }
 
     /**
@@ -89,11 +104,41 @@ public class AppManager extends Application {
         return pomodoroTimerCreationController;
     }
 
-    public DeckReader getDeckReader() {
-        return this.deckReader;
+    public LoginManager getLoginManager() {
+        return loginManager;
     }
 
-    public DeckWriter getDeckWriter() {
-        return this.deckWriter;
+    public AccountManager getAccountManager() {
+        return accountManager;
+    }
+
+    public DeckReader getCurrDeckReader() throws
+            UserNotLoggedInException,
+            UserDeckNotSelectedException{
+
+        if (loginManager.getUser() == null) {
+            throw new UserNotLoggedInException();
+        }
+
+        if (loginManager.getUser().getCurrDeck() == null) {
+            throw new UserDeckNotSelectedException();
+        }
+        UserManager um = new UserManager(loginManager.getUser());
+        return new DeckReader(um.getCurrDeck());
+
+    }
+
+    public DeckWriter getCurrDeckWriter() throws
+            UserNotLoggedInException, UserDeckNotSelectedException{
+        if (loginManager.getUser() == null) {
+            throw new UserNotLoggedInException();
+        }
+
+        if (loginManager.getUser().getCurrDeck() == null) {
+            throw new UserDeckNotSelectedException();
+        }
+
+        UserManager um = new UserManager(loginManager.getUser());
+        return new DeckWriter(um.getCurrDeck());
     }
 }

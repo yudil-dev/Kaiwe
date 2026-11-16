@@ -21,10 +21,12 @@ import android.widget.Toast;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.Observer.Observer;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.DeckReader;
 import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
 /**
  * DeckDisplayFragment
@@ -64,8 +66,31 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             return;
         }
 
-        reader = appManager.getDeckReader();
-        writer = appManager.getDeckWriter();
+        try {
+            reader = appManager.getCurrDeckReader();
+            writer = appManager.getCurrDeckWriter();
+        } catch (UserNotLoggedInException e) {
+            //If user somehow gets pasts the login screen and into the app, without logging in, app crashes
+
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No User Logged In!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No User Logged In!", e);
+                    })
+                    .show();
+        } catch (UserDeckNotSelectedException e) {
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No Deck Selected!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No Deck has been selected!", e);
+                    })
+                    .show();
+        }
+
         writer.registerObserver(this);
 
         //Bind the activity elements with xml elements

@@ -1,7 +1,6 @@
 package comp3350.kaiwe.logic;
 
-import java.util.Set;
-
+import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
@@ -26,5 +25,16 @@ public class UserManager {
 
     public void removeDeck(Deck deck) {
         user.removeDeck(deck);
+    }
+
+    public Deck getCurrDeck() {
+        return user.getCurrDeck();
+    }
+
+    public void setCurrDeck(Deck deck) throws DeckNotInUserException{
+        if (!user.containsDeck(deck)) {
+            throw new DeckNotInUserException();
+        }
+        user.addDeck(deck);
     }
 }

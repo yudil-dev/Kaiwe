@@ -5,17 +5,24 @@ import java.util.HashMap;
 import java.util.Map;
 
 import comp3350.kaiwe.objects.User;
+import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 
 public class UserPersistenceFake implements IUserPersistence{
     Map<String, User> stubUsers;
 
-    public UserPersistenceFake() {
+    public UserPersistenceFake() throws InvalidDeckException{
         this.stubUsers = new HashMap<>();
         createStubUsers();
     }
-    private void createStubUsers() {
+    private void createStubUsers() throws InvalidDeckException{
+        User admin = new User("admin", "admin");
+        IDeckPersistence deckPersistenceStub;
+        deckPersistenceStub = new DeckPersistenceStub();
+        admin.addDeck(deckPersistenceStub.load());
+        admin.setCurrDeck(deckPersistenceStub.load());
         stubUsers.put("default", new User("default", "default"));
-        stubUsers.put("admin", new User("admin", "admin"));
+
+        stubUsers.put(admin.getUsername(), admin);
     }
 
     @Override
