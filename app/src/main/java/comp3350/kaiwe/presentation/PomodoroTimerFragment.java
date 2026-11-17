@@ -10,6 +10,7 @@ import androidx.fragment.app.FragmentManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
 import comp3350.kaiwe.R;
 
 /**
@@ -17,9 +18,10 @@ import comp3350.kaiwe.R;
  * Responsible for the current state of the view of the pomodoro timer tab
  */
 
-public class PomodoroTimerFragment extends Fragment {
+public class PomodoroTimerFragment extends Fragment implements IPomodoroTimerNotifier {
 
     private Fragment activeSettingsFragment;
+    private PomodoroTimerRunningController runningController;
 
     public PomodoroTimerFragment() {
 
@@ -47,8 +49,12 @@ public class PomodoroTimerFragment extends Fragment {
                 .commit();
     }
 
+    public void setRunningController(PomodoroTimerRunningController runningController) {
+        this.runningController = runningController;
+    }
+
     // Toggle Pomodoro screen to timer creation
-    public void switchToRunningTimer() {
+    public void runningTimerStarted() {
         FragmentManager childManager = getChildFragmentManager();
         this.activeSettingsFragment = new PomodoroTimerRunningFragment();
 
@@ -58,7 +64,7 @@ public class PomodoroTimerFragment extends Fragment {
     }
 
     // Toggle Pomodoro screen to running timer
-    public void switchToCreateTimer() {
+    public void createTimerStarted() {
         FragmentManager childManager = getChildFragmentManager();
         this.activeSettingsFragment = new PomodoroTimerCreationFragment();
 
@@ -67,4 +73,21 @@ public class PomodoroTimerFragment extends Fragment {
                 .commit();
     }
 
+    public void periodUpdated(boolean onWorkPeriod) {
+       if (this.runningController != null) {
+           this.runningController.updatePeriod(onWorkPeriod);
+       }
+    }
+
+    public void sessionCompleted() {
+        if (this.runningController != null) {
+            this.runningController.sessionComplete();
+        }
+    }
+
+    public void timerUpdated(long minutes, long seconds) {
+        if (this.runningController != null) {
+            this.runningController.updateTimer(minutes, seconds);
+        }
+    }
 }
