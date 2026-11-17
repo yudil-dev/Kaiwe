@@ -1,6 +1,5 @@
 package comp3350.kaiwe.presentation;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,15 +14,9 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.FlashCardAdapter;
 import comp3350.kaiwe.objects.Deck;
-import comp3350.kaiwe.objects.FlashCard;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
 
 public class ManageAllFlashCardsFragment extends Fragment {
@@ -45,7 +38,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         this.appManager = (AppManager) requireContext().getApplicationContext();
-        this.deck = appManager.getDeck();
+        this.deck = appManager.getDeckReader().getDeck();
 
         TextView deckTitle = view.findViewById(R.id.textView2);
         if (deckTitle != null && deck != null) {

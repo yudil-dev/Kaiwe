@@ -20,6 +20,8 @@ import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.logic.DeckReader;
+import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
@@ -35,7 +37,8 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
     public static final int NO_CARD = -1;
 
     private AppManager appManager;
-    private Deck deck;
+    private DeckReader deckReader;
+    private DeckWriter deckWriter;
     private int editingIndex = NO_CARD;
 
     public ModifyFlashCardFragment() {}
@@ -53,7 +56,8 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
 
         // set instance vars
         this.appManager = (AppManager) requireContext().getApplicationContext();
-        this.deck = appManager.getDeck();
+        deckReader = appManager.getDeckReader();
+        deckWriter = appManager.getDeckWriter();
 
         if (getArguments() != null) {
             this.editingIndex = getArguments().getInt(EXTRA_CARD_INDEX, NO_CARD);
@@ -68,7 +72,7 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
             ArrayAdapter<String> ad = new ArrayAdapter<>(
                     requireContext(),
                     android.R.layout.simple_spinner_item,
-                    (new String[]{deck.getName()}) // FIXME: Change this
+                    (new String[]{deckReader.getDeckName()})
             );
 
             // set simple layout resource file for each item of spinner
@@ -85,8 +89,8 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
         EditText editAnswer = view.findViewById(R.id.editAnswer);
         TextView taskName = view.findViewById(R.id.taskName);
 
-        if (editingIndex != NO_CARD && editingIndex < deck.getCards().size()) { // existing card
-            FlashCard existing = deck.getCards().get(editingIndex);
+        if (editingIndex != NO_CARD && editingIndex < deckReader.getTotalCardCount()) { // existing card
+            FlashCard existing = deckReader.getCard(editingIndex);
             if (editPrompt != null) {
                 editPrompt.setText(existing.getPrompt());
             }
@@ -119,13 +123,11 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
                 String prompt = editPrompt != null ? editPrompt.getText().toString() : "";
                 String answer = editAnswer != null ? editAnswer.getText().toString() : "";
                 try {
-                    FlashCard newFlashCard = new FlashCard(prompt, answer);
-                    if (editingIndex != NO_CARD && editingIndex < deck.getCards().size()) {
-                        deck.updateCard(editingIndex, newFlashCard);
+                    if (editingIndex != NO_CARD && editingIndex < deckReader.getTotalCardCount()) {
+                        deckWriter.updateCard(editingIndex, prompt, answer);
                     } else {
-                        deck.addCard(newFlashCard);
+                        deckWriter.addCard(prompt, answer);
                     }
-                    this.appManager.updateDeckReader(newFlashCard);
                     if (editPrompt != null) editPrompt.setText("");
                     if (editAnswer != null) editAnswer.setText("");
                     if (getParentFragmentManager().getBackStackEntryCount() > 0) {
@@ -141,9 +143,8 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
 
         if (delete != null) {
             delete.setOnClickListener(it -> {
-                if (editingIndex != NO_CARD && editingIndex < deck.getCards().size()) {
-                    deck.removeCard(editingIndex);
-                    this.appManager.refreshDeckReader();
+                if (editingIndex != NO_CARD && editingIndex < deckReader.getTotalCardCount()) {
+                    deckWriter.removeCard(editingIndex);
                     if (editPrompt != null) editPrompt.setText("");
                     if (editAnswer != null) editAnswer.setText("");
 

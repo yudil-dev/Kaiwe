@@ -31,6 +31,9 @@ public class Deck {
     public FlashCard getCurrCard() {
         return cards.get(currCardIndex);
     }
+
+    public FlashCard getCard(int index) { return cards.get(index); }
+
     public int getCurrCardIndex() {
         return currCardIndex;
     }
