@@ -19,8 +19,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.Observer.Observer;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.DeckReader;
+import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
 
@@ -29,15 +31,15 @@ import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
  * Responsible for the current state of the view of a practice deck
  */
 
-public class DeckDisplayFragment extends Fragment {
+public class DeckDisplayFragment extends Fragment implements Observer {
 
     private DeckReader reader;
+    private DeckWriter writer;
     private AppManager appManager;
 
     private TextView deckNameTextView;
     private ImageButton nextButton;
     private ImageButton previousButton;
-    private Button markKnownButton;
     private Button resetDeckButton;
     private TextView cardCounterTextView;
 
@@ -57,13 +59,14 @@ public class DeckDisplayFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         appManager = (AppManager) requireContext().getApplicationContext();
-        appManager.setDeckReader(this);
 
         if (handleInitError()) {
             return;
         }
 
         reader = appManager.getDeckReader();
+        writer = appManager.getDeckWriter();
+        writer.registerObserver(this);
 
         //Bind the activity elements with xml elements
         deckNameTextView = view.findViewById(R.id.deck_name);
@@ -78,25 +81,24 @@ public class DeckDisplayFragment extends Fragment {
         previousButton = view.findViewById(R.id.previous_button);
         previousButton.setOnClickListener(v -> showPreviousCard());
 
-        markKnownButton = view.findViewById(R.id.buttonKnown);
-        markKnownButton.setOnClickListener(v -> markCardAsKnown());
-
         resetDeckButton = view.findViewById(R.id.buttonReset);
-        resetDeckButton.setOnClickListener(v -> appManager.refreshDeckReader());
+
+        //change this to deckWriter.notifyAll();
+        resetDeckButton.setOnClickListener(v -> writer.resetDeck());
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (writer != null) {
+            writer.unregisterObserver(this);
+        }
     }
 
     public void updateDeck() {
         notifyFragmentCardChanged();
         updateCardCounter();
         showButtons();
-    }
-
-    /**
-     * Marks the current card as known, so it does not need to be practiced anymore
-     */
-    private void markCardAsKnown() {
-       reader.removeCurrentCard();
-       showNextCard();
     }
 
     /**
@@ -121,13 +123,11 @@ public class DeckDisplayFragment extends Fragment {
     Removes practice buttons from user view
      */
     private void hideButtons() {
-        markKnownButton.setVisibility(INVISIBLE);
         nextButton.setVisibility(INVISIBLE);
         previousButton.setVisibility(INVISIBLE);
     }
 
     private void showButtons() {
-        markKnownButton.setVisibility(VISIBLE);
         nextButton.setVisibility(VISIBLE);
         previousButton.setVisibility(VISIBLE);
     }
@@ -205,5 +205,15 @@ public class DeckDisplayFragment extends Fragment {
         // +1: Internal object is 0-indexed
         String counterText = (reader.getCurrCardIndex() + 1) + " / " + reader.getTotalCardCount();
         cardCounterTextView.setText(counterText);
+    }
+
+    public void update() {
+        if (reader.getTotalCardCount() == 0) {
+            hideButtons();
+            notifyFragmentNoCardsRemaining();
+            cardCounterTextView.setText("0 / 0");
+        } else {
+            updateDeck();
+        }
     }
 }

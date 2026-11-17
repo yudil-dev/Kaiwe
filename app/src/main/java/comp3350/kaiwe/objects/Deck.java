@@ -63,4 +63,11 @@ public class Deck {
 
         return newDeck;
     }
+
+    public void reset() {
+        for (FlashCard card : cards) {
+            card.setKnown(false);
+        }
+        currCardIndex = 0;
+    }
 }

@@ -38,7 +38,9 @@ public class PomodoroTimerCreationFragment extends Fragment {
         this.numberPickerBreakSessionInput = view.findViewById(R.id.numberPickerBreakSessionInput);
         this.numberPickerNumberSessionsInput = view.findViewById(R.id.numberPickerNumberSessionsInput);
 
-        this.pomodoroTimerCreationController = ((AppManager) requireActivity().getApplicationContext()).setPomodoroTimerCreationActivity(this);
+        this.pomodoroTimerCreationController = new PomodoroTimerCreationController(
+                ((AppManager) requireActivity().getApplicationContext()).getPomodoroTimerManager(),
+                this);
 
         int minPeriodMinutes = this.pomodoroTimerCreationController.getMinPeriodMinutes();
         int maxPeriodMinutes = this.pomodoroTimerCreationController.getMaxPeriodMinutes();
@@ -60,22 +62,8 @@ public class PomodoroTimerCreationFragment extends Fragment {
         numberPickerNumberSessionsInput.setValue((maxNumSessions + 1) / 2);
     }
 
-    @Override
-    public void onDestroy() {
-        super.onDestroy();
-        pomodoroTimerCreationController.modelInactive();
-    }
-
     public ImageButton getCreateTimerButton() {
         return this.imageButtonCreateTimer;
-    }
-
-    // Transfer to the Pomodoro running screen
-    public void switchToRunningTimer() {
-        PomodoroTimerFragment parent = (PomodoroTimerFragment) getParentFragment();
-        if (parent != null) {
-            parent.switchToRunningTimer();
-        }
     }
 
     public int getWorkSessionMinutes() {
@@ -84,7 +72,6 @@ public class PomodoroTimerCreationFragment extends Fragment {
     public int getBreakSessionMinutes() {
         return this.numberPickerBreakSessionInput.getValue();
     }
-
     public int getNumSessions() {
         return this.numberPickerNumberSessionsInput.getValue();
     }
