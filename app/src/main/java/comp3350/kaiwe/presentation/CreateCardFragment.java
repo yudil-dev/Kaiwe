@@ -18,7 +18,8 @@ import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.logic.DeckReader;
+import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
@@ -31,7 +32,8 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 public class CreateCardFragment extends Fragment implements AdapterView.OnItemSelectedListener {
 
     private AppManager appManager;
-    private Deck deck;
+    private DeckReader deckReader;
+    private DeckWriter deckWriter;
 
     public CreateCardFragment() {}
 
@@ -49,7 +51,8 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
 
         // set instance vars
         this.appManager = (AppManager) requireContext().getApplicationContext();
-        this.deck = appManager.getDeck();
+        deckReader = appManager.getDeckReader();
+        deckWriter = appManager.getDeckWriter();
 
         // take the instance of Spinner and apply OnItemSelectedListener on it
         Spinner spin = view.findViewById(R.id.spinner);
@@ -59,7 +62,7 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
         ArrayAdapter<String> ad = new ArrayAdapter<>(
                 requireContext(),
                 android.R.layout.simple_spinner_item,
-                (new String[]{deck.getName()}) // FIXME: Change this
+                (new String[]{deckReader.getDeckName()}) // FIXME: Change this
         );
 
         // set simple layout resource file for each item of spinner
@@ -80,17 +83,9 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
                 String prompt = editPrompt.getText().toString();
                 String answer = editAnswer.getText().toString();
                 try {
-                    FlashCard newFlashCard = new FlashCard(prompt, answer, -1);
-                    deck.addCard(newFlashCard);
-
-                    // TODO: This should not be the long term way to update the practice tab (or add cards to a deck)
-                    // Eventually when the deck has the cards added/saved through the database
-                    // it'll be in its own logic class
-                    // Potential Idea: That logic class has some Notification interface object
-                    // that alerts the practice tab when a new card is added ONLY IF it matches
-                    // the deck that the card is being added to. In that case the card is added
-                    // to the deck copy that is currently being practiced with
-                    this.appManager.updateDeckReader(newFlashCard);
+                    deckWriter.addCard(prompt, answer, -1);
+                    editPrompt.setText("");
+                    editAnswer.setText("");
                 } catch (EmptyPromptException e) {
                     showWarning("Prompt cannot be empty!");
                 } catch (EmptyAnswerException e) {

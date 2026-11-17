@@ -8,11 +8,9 @@ import comp3350.kaiwe.presentation.DeckDisplayFragment;
 
 public class DeckReader {
     private Deck deck;
-    private DeckDisplayFragment deckDisplayFragment;
 
-    public DeckReader(Deck deck, DeckDisplayFragment deckDisplayFragment) {
+    public DeckReader(Deck deck) {
         this.deck = deck;
-        this.deckDisplayFragment = deckDisplayFragment;
     }
 
     /**
@@ -37,20 +35,6 @@ public class DeckReader {
     }
 
     /**
-     * Removed the current card from the deck, keeping the current index properly updated
-     */
-    public void removeCurrentCard() {
-        deck.removeCard(deck.getCurrCard());
-        if (deck.getCurrCardIndex() == deck.getCards().size() && !deck.getCards().isEmpty()) {
-            deck.decrementCurrCardIndex();
-        }
-        // Set the index an extra back if more cards remain - the next displayed card will increment
-        if (!deck.getCards().isEmpty()) {
-            deck.decrementCurrCardIndex();
-        }
-    }
-
-    /**
      * Moves backward to and retrieves the previous card in the deck.
      *
      * @return the preceding {@link FlashCard}
@@ -67,6 +51,10 @@ public class DeckReader {
 
         deck.decrementCurrCardIndex();
         return deck.getCurrCard();
+    }
+
+    public boolean isCurrentCardKnown() {
+        return getCurrentCard().isKnown();
     }
 
     public int getCurrCardIndex() {
@@ -89,12 +77,4 @@ public class DeckReader {
         return this.deck;
     }
 
-    public void resetDeck(Deck deck) {
-        this.deck = deck;
-       updateDeckDisplay();
-    }
-
-    public void updateDeckDisplay() {
-        this.deckDisplayFragment.updateDeck();
-    }
 }

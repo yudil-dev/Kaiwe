@@ -9,6 +9,7 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 public class FlashCard {
     private String prompt;
     private String answer;
+    private boolean isKnown;
     private final int id;
 
     /**
@@ -26,6 +27,7 @@ public class FlashCard {
         }
         this.prompt = prompt;
         this.answer = answer;
+        this.isKnown = false;
         this.id = id;
     }
 
@@ -50,5 +52,13 @@ public class FlashCard {
             throw new EmptyAnswerException();
         }
         this.answer = answer;
+    }
+
+    public boolean isKnown() {
+        return isKnown;
+    }
+
+    public void setKnown(boolean known) {
+        isKnown = known;
     }
 }
