@@ -9,7 +9,7 @@
         android:id="@+id/prompt_text"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="16dp"
         android:layout_marginBottom="16dp"
         android:background="@drawable/rounded_box"
         android:fontFamily="@font/quicksand"
@@ -21,42 +21,37 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHeight_percent="0.45"
         tools:text="What organelle is known as the powerhouse of the cell?" />
 
     <Button
         android:id="@+id/reveal_answer_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:backgroundTint="@color/white"
+        android:layout_width="167dp"
+        android:layout_height="56dp"
+        android:layout_marginBottom="8dp"
+        android:backgroundTint="#17566F"
         android:fontFamily="@font/quicksand"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
         android:text="@string/reveal_answer"
-        android:textColor="@color/black"
-        app:layout_constraintBottom_toTopOf="@+id/answer_text"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/prompt_text" />
-
-    <TextView
-        android:id="@+id/answer_text"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="8dp"
-        android:fontFamily="@font/quicksand"
-        android:gravity="center"
-        android:textColor="@color/black"
-        android:textSize="24sp"
+        android:textColor="@color/white"
+        android:textSize="17sp"
         android:textStyle="bold"
-        android:visibility="invisible"
+        app:cornerRadius="15dp"
+        app:layout_constraintBottom_toTopOf="@+id/buttonKnown"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/buttonKnown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="@string/ButtonKnownText"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="#62824B"
+        app:cornerRadius="15dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/reveal_answer_button"
-        tools:text="Mitochondria"
-        tools:visibility="visible" />
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

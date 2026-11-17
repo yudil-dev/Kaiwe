@@ -1,7 +1,14 @@
 package comp3350.kaiwe.presentation;
 
 import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -9,46 +16,54 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.DeckManager;
-import comp3350.kaiwe.logic.FlashCardManager;
+import comp3350.kaiwe.logic.DeckReader;
+import comp3350.kaiwe.logic.DeckWriter;
+import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
-public class CreateCardActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
+/**
+ * CreateCardFragment
+ * Responsible for the current state of the view of card creation
+ */
+
+public class CreateCardFragment extends Fragment implements AdapterView.OnItemSelectedListener {
 
     private AppManager appManager;
-    private DeckManager deckManager;
+    private DeckReader deckReader;
+    private DeckWriter deckWriter;
+
+    public CreateCardFragment() {}
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        return inflater.inflate(R.layout.fragment_card_creation, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        super.onViewCreated(view, savedInstanceState);
+
         // set instance vars
-        this.appManager = (AppManager) getApplicationContext();
-        this.deckManager = appManager.getDeckManager();
-
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_card_creation);
-
-        BottomNavigationView navigationBar = findViewById(R.id.navigationBarCardCreation);
-        navigationBar.setSelectedItemId(R.id.nav_manage_cards);
-        NavigationBarController.enableNavigationBar(this, navigationBar, R.id.nav_practice,
-                R.id.nav_manage_cards, R.id.nav_pomodoro_timer, R.id.nav_manage_cards);
+        this.appManager = (AppManager) requireContext().getApplicationContext();
+        deckReader = appManager.getDeckReader();
+        deckWriter = appManager.getDeckWriter();
 
         // take the instance of Spinner and apply OnItemSelectedListener on it
-        Spinner spin = findViewById(R.id.spinner);
+        Spinner spin = view.findViewById(R.id.spinner);
         spin.setOnItemSelectedListener(this);
 
         // create the instance of ArrayAdapter having the list of decks
         ArrayAdapter<String> ad = new ArrayAdapter<>(
-                this,
+                requireContext(),
                 android.R.layout.simple_spinner_item,
-                (new String[]{deckManager.getName()}) // FIXME: Change this
+                (new String[]{deckReader.getDeckName()}) // FIXME: Change this
         );
 
         // set simple layout resource file for each item of spinner
@@ -57,12 +72,10 @@ public class CreateCardActivity extends AppCompatActivity implements AdapterView
         // set the ArrayAdapter data on the Spinner which binds data to spinner
         spin.setAdapter(ad);
 
-        EdgeToEdge.enable(this);
-
         // get fields
-        Button button = findViewById(R.id.addCardButton);
-        EditText editPrompt = findViewById(R.id.editPrompt);
-        EditText editAnswer = findViewById(R.id.editAnswer);
+        Button button = view.findViewById(R.id.addCardButton);
+        EditText editPrompt = view.findViewById(R.id.editPrompt);
+        EditText editAnswer = view.findViewById(R.id.editAnswer);
 
         // operations to be performed
         // when user tap on the button
@@ -71,8 +84,10 @@ public class CreateCardActivity extends AppCompatActivity implements AdapterView
                 String prompt = editPrompt.getText().toString();
                 String answer = editAnswer.getText().toString();
                 try {
-                    FlashCardManager flashCardManager = new FlashCardManager(prompt, answer);
-                    deckManager.addCard(flashCardManager.getCard());
+                    deckWriter.addCard(prompt, answer);
+                    FlashCard newFlashCard = new FlashCard(prompt, answer);
+                    editPrompt.setText("");
+                    editAnswer.setText("");
                 } catch (EmptyPromptException e) {
                     showWarning("Prompt cannot be empty!");
                 } catch (EmptyAnswerException e) {
@@ -102,6 +117,6 @@ public class CreateCardActivity extends AppCompatActivity implements AdapterView
     }
 
     private void showWarning(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
     }
 }

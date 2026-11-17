@@ -3,24 +3,22 @@ package comp3350.kaiwe;
 import android.app.Application;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
-import comp3350.kaiwe.logic.DeckManager;
-import comp3350.kaiwe.logic.FlashCardManager;
+import comp3350.kaiwe.logic.DeckReader;
+import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
+
 import comp3350.kaiwe.objects.Deck;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-import comp3350.kaiwe.presentation.PomodoroTimerController;
+import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.presentation.ITimerNotificationDisplay;
+import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
+import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
+import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
-import comp3350.kaiwe.presentation.PomodoroTimerCreationActivity;
-import comp3350.kaiwe.presentation.PomodoroTimerActivity;
 
-import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.persistence.DeckPersistenceStub;
 import comp3350.kaiwe.persistence.IDeckPersistence;
 import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
+import comp3350.kaiwe.presentation.PomodoroTimerRunningFragment;
 
 /**
  * Global application class serving as the single point of initialization
@@ -29,11 +27,11 @@ import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 public class AppManager extends Application {
 
     private IDeckPersistence deckPersistence;
-    private DeckManager deckManager;
-    private final List<Deck> decks = new ArrayList<>();
+
+    private DeckReader deckReader;
+    private DeckWriter deckWriter;
     private InvalidAppManagerException initException;
     private PomodoroTimerManager pomodoroTimerManager;
-    public PomodoroTimerManager getPomodoroTimerManager() {return pomodoroTimerManager;}
 
     /**
      * Initializes the persistence layer and loads default application data
@@ -44,12 +42,14 @@ public class AppManager extends Application {
         super.onCreate();
         try {
             deckPersistence = new DeckPersistenceStub();
-            Deck initialDeck = deckPersistence.load();
-            decks.add(initialDeck);
-            deckManager = new DeckManager(initialDeck);
+            Deck deck = deckPersistence.load();
+
+            deckReader = new DeckReader(deck);
+            deckWriter = new DeckWriter(deck);
             pomodoroTimerManager = new PomodoroTimerManager();
-        } catch (InvalidDeckException  | NullDeckException e) {
-            this.initException = new InvalidAppManagerException();
+
+        } catch (InvalidDeckException e) {
+            throw new RuntimeException("AppManager initialization failed", e);
         }
     }
 
@@ -62,70 +62,38 @@ public class AppManager extends Application {
         return initException != null;
     }
 
-    public FlashCardManager getCurrentCardManager() {
-        return new FlashCardManager((deckManager.getCurrCard()));
+    public FlashCard getCurrentCard() {
+        return deckReader.getCurrentCard();
     }
 
     /**
-     * @param pomodoroTimerActivity the model responsible for Pomodoro timer display
+     * @param pomodoroTimerRunningFragment the fragment responsible for Pomodoro timer display
      * @return the controller connected to the given model
      */
-    public PomodoroTimerController setPomodoroTimerActivity(PomodoroTimerActivity pomodoroTimerActivity) {
-        PomodoroTimerController pomodoroTimerController
-                = new PomodoroTimerController(pomodoroTimerManager, pomodoroTimerActivity);
-        pomodoroTimerManager.setPomodoroTimerController(pomodoroTimerController);
-        return pomodoroTimerController;
+    public PomodoroTimerRunningController setPomodoroTimerActivity(PomodoroTimerRunningFragment pomodoroTimerRunningFragment) {
+        ITimerNotificationDisplay timerNotificationDisplay = new PomodoroNotificationDisplay(pomodoroTimerRunningFragment.requireActivity());
+        PomodoroTimerRunningController pomodoroTimerRunningController
+                = new PomodoroTimerRunningController(pomodoroTimerManager, pomodoroTimerRunningFragment, timerNotificationDisplay);
+        pomodoroTimerManager.setPomodoroTimerController(pomodoroTimerRunningController);
+        return pomodoroTimerRunningController;
     }
 
     /**
-     * @param pomodoroTimerCreationModel the model responsible for Pomodoro timer creation display
+     * @param pomodoroTimerCreationFragment the fragment responsible for Pomodoro timer creation display
      * @return the controller connected to the given model
      */
-    public PomodoroTimerCreationController setPomodoroTimerCreationActivity(PomodoroTimerCreationActivity pomodoroTimerCreationModel) {
+    public PomodoroTimerCreationController setPomodoroTimerCreationActivity(PomodoroTimerCreationFragment pomodoroTimerCreationFragment) {
         PomodoroTimerCreationController pomodoroTimerCreationController =
-                new PomodoroTimerCreationController(pomodoroTimerManager, pomodoroTimerCreationModel);
+                new PomodoroTimerCreationController(pomodoroTimerManager, pomodoroTimerCreationFragment);
         pomodoroTimerManager.setPomodoroTimerCreationController(pomodoroTimerCreationController);
         return pomodoroTimerCreationController;
     }
 
-    public DeckManager getDeckManager() {return deckManager;}
-
-    /** Returns a read-only view of the decks available in this app session. */
-    public List<Deck> getDecks() {
-        return Collections.unmodifiableList(decks);
+    public DeckReader getDeckReader() {
+        return this.deckReader;
     }
 
-    /** Creates a deck if its name is non-empty and unique. */
-    public boolean createDeck(String name) {
-        // Normalize input before checking it so whitespace-only or duplicate names are rejected.
-        String cleanName = name == null ? "" : name.trim();
-        if (cleanName.isEmpty() || findDeck(cleanName) != null) return false;
-        decks.add(new Deck(cleanName));
-        return true;
+    public DeckWriter getDeckWriter() {
+        return this.deckWriter;
     }
-
-    /**
-     * Makes the named deck active for activities that use the shared DeckManager.
-     * Creating a new manager also resets the selected deck's card position to its first card.
-     */
-    public boolean selectDeck(String name) {
-        Deck selected = findDeck(name);
-        if (selected == null) return false;
-        try {
-            deckManager = new DeckManager(selected);
-            return true;
-        } catch (NullDeckException e) {
-            return false;
-        }
-    }
-
-    /** Finds a deck by its name; null means that no matching deck exists. */
-    private Deck findDeck(String name) {
-        if (name == null) return null;
-        for (Deck deck : decks) {
-            if (deck.getName().equals(name)) return deck;
-        }
-        return null;
-    }
-
 }
