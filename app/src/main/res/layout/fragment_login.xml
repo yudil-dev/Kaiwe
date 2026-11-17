@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/loginBackground">
@@ -21,66 +20,73 @@
         app:layout_constraintHeight_percent="0.45"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:text="@string/login"
+        android:text="@string/login"
         android:textStyle="bold"/>
 
     <EditText
         android:id="@+id/editTextUsername"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
         android:ems="10"
         android:inputType="text"
-        tools:layout_editor_absoluteX="127dp"
-        tools:layout_editor_absoluteY="270dp" />
+        app:layout_constraintStart_toEndOf="@id/textViewUsername"
+        app:layout_constraintTop_toTopOf="@id/textViewUsername" />
 
     <EditText
         android:id="@+id/editTextPassword"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
         android:ems="10"
         android:inputType="textPassword"
-        tools:layout_editor_absoluteX="127dp"
-        tools:layout_editor_absoluteY="325dp" />
+        app:layout_constraintBottom_toBottomOf="@+id/textViewPassword"
+        app:layout_constraintStart_toEndOf="@+id/textViewPassword"
+        app:layout_constraintTop_toTopOf="@id/textViewPassword" />
 
     <TextView
         android:id="@+id/textViewUsername"
         android:layout_width="89dp"
         android:layout_height="38dp"
-        android:text="TextView"
-        android:textSize="15sp"
+        android:layout_marginBottom="10dp"
         android:gravity="center"
-        tools:layout_editor_absoluteX="31dp"
-        tools:layout_editor_absoluteY="270dp"
-        tools:text="@string/username" />
+        android:textSize="15sp"
+        app:layout_constraintBottom_toTopOf="@+id/textViewPassword"
+        app:layout_constraintStart_toStartOf="@+id/textViewPassword"
+        android:text="@string/username" />
 
     <TextView
         android:id="@+id/textViewPassword"
         android:layout_width="89dp"
         android:layout_height="38dp"
+        android:layout_marginBottom="90dp"
         android:gravity="center"
         android:textSize="15sp"
-        tools:layout_editor_absoluteX="31dp"
-        tools:layout_editor_absoluteY="325dp"
-        tools:text="@string/password" />
+        app:layout_constraintBottom_toBottomOf="@+id/textViewLoginBoxContainer"
+        app:layout_constraintStart_toStartOf="@+id/buttonCreateAccount"
+        android:text="@string/password" />
 
     <Button
         android:id="@+id/buttonLogin"
         android:layout_width="174dp"
         android:layout_height="43dp"
         android:backgroundTint="@color/create_account_background"
-        tools:layout_editor_absoluteX="194dp"
-        tools:layout_editor_absoluteY="385dp"
-        tools:text="@string/login" />
+        app:layout_constraintStart_toEndOf="@id/buttonCreateAccount"
+        app:layout_constraintEnd_toEndOf="@id/textViewLoginBoxContainer"
+        app:layout_constraintTop_toTopOf="@id/buttonCreateAccount"
+        android:text="@string/login" />
 
     <Button
         android:id="@+id/buttonCreateAccount"
         android:layout_width="150dp"
         android:layout_height="43dp"
+        android:layout_marginTop="20dp"
         android:backgroundTint="@color/white"
         android:textColor="@color/create_account_background"
-        tools:layout_editor_absoluteX="31dp"
-        tools:layout_editor_absoluteY="384dp"
-        tools:text="@string/create_account" />
+        app:layout_constraintStart_toStartOf="@id/textViewLoginBoxContainer"
+        app:layout_constraintTop_toBottomOf="@id/textViewPassword"
+        app:layout_constraintEnd_toStartOf="@id/buttonLogin"
+        android:text="@string/create_account" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

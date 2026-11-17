@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.IUserPersistence;
@@ -38,6 +39,7 @@ public class LoginManagerTest {
             manager.loginUser("default", "default");
         }
         catch (InvalidCredentialsException e) {}
+        catch (EmptyFieldsException e) {}
 
         //Assert
         assertEquals(expectedUser, manager.getUser());
