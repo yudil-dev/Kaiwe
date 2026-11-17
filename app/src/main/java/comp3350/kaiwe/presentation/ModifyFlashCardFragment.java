@@ -63,6 +63,28 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
             this.editingIndex = getArguments().getInt(EXTRA_CARD_INDEX, NO_CARD);
         }
 
+        setupSpinner(view);
+
+        // get fields
+        Button button = view.findViewById(R.id.addCardButton);
+        ImageButton delete = view.findViewById(R.id.deleteButton);
+        EditText editPrompt = view.findViewById(R.id.editPrompt);
+        EditText editAnswer = view.findViewById(R.id.editAnswer);
+        TextView taskName = view.findViewById(R.id.taskName);
+
+        // set fields depending on current view
+        setExistingOrNew(taskName, editPrompt, editAnswer, button, delete);
+
+        // set button actions
+        setUpSaveAction(button, editPrompt, editAnswer);
+        setUpDeleteAction(delete, editPrompt, editAnswer);
+    }
+
+    /**
+     * Sets up the spinner for the fragment.
+     * @param view The view to set up the spinner on
+     */
+    public void setupSpinner(@NonNull View view) {
         // take the instance of Spinner and apply OnItemSelectedListener on it
         Spinner spin = view.findViewById(R.id.spinner);
         if (spin != null) {
@@ -81,14 +103,9 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
             // set the ArrayAdapter data on the Spinner which binds data to spinner
             spin.setAdapter(ad);
         }
+    }
 
-        // get fields
-        Button button = view.findViewById(R.id.addCardButton);
-        ImageButton delete = view.findViewById(R.id.deleteButton);
-        EditText editPrompt = view.findViewById(R.id.editPrompt);
-        EditText editAnswer = view.findViewById(R.id.editAnswer);
-        TextView taskName = view.findViewById(R.id.taskName);
-
+    public void setExistingOrNew(TextView taskName, EditText editPrompt, EditText editAnswer, Button button, ImageButton delete) {
         if (editingIndex != NO_CARD && editingIndex < deckReader.getTotalCardCount()) { // existing card
             FlashCard existing = deckReader.getCard(editingIndex);
             if (editPrompt != null) {
@@ -117,20 +134,30 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
                 delete.setVisibility(View.INVISIBLE);
             }
         }
+    }
 
+    /**
+     * Sets up the save action for the fragment.
+     * @param button The button to set up the action on
+     * @param editPrompt The edit text for the prompt
+     * @param editAnswer The edit text for the answer
+     */
+    private void setUpSaveAction(Button button, EditText editPrompt, EditText editAnswer) {
         if (button != null) {
             button.setOnClickListener(it -> {
                 String prompt = editPrompt != null ? editPrompt.getText().toString() : "";
                 String answer = editAnswer != null ? editAnswer.getText().toString() : "";
                 try {
-                    if (editingIndex != NO_CARD && editingIndex < deckReader.getTotalCardCount()) {
+                    boolean isEditing = editingIndex != NO_CARD && editingIndex < deckReader.getTotalCardCount();
+                    if (isEditing) {
                         deckWriter.updateCard(editingIndex, prompt, answer);
                     } else {
                         deckWriter.addCard(prompt, answer);
                     }
                     if (editPrompt != null) editPrompt.setText("");
                     if (editAnswer != null) editAnswer.setText("");
-                    if (getParentFragmentManager().getBackStackEntryCount() > 0) {
+
+                    if (isEditing && getParentFragmentManager().getBackStackEntryCount() > 0) {
                         getParentFragmentManager().popBackStack();
                     }
                 } catch (EmptyPromptException e) {
@@ -140,7 +167,9 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
                 }
             });
         }
+    }
 
+    public void setUpDeleteAction(ImageButton delete, EditText editPrompt, EditText editAnswer) {
         if (delete != null) {
             delete.setOnClickListener(it -> {
                 if (editingIndex != NO_CARD && editingIndex < deckReader.getTotalCardCount()) {
