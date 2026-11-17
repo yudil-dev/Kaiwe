@@ -1,5 +1,8 @@
 package comp3350.kaiwe.persistence;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
@@ -13,7 +16,7 @@ import comp3350.kaiwe.persistence.exceptions.InvalidFlashCardException;
  */
 public class DeckPersistenceStub implements IDeckPersistence{
 
-    Deck stubDeck;
+    private List<Deck> stubDecks;
 
     /**
      * Initializes the persistence stub and populates it with a default "Biology" deck.
@@ -22,8 +25,12 @@ public class DeckPersistenceStub implements IDeckPersistence{
      */
     public DeckPersistenceStub() throws InvalidDeckException {
         try {
-            stubDeck = fillStubDeck();
-        } catch (InvalidFlashCardException e) {
+            stubDecks = new ArrayList<>();
+            stubDecks.add(fillStubDeck());
+            Deck deck2 = new Deck("Test Deck 1");
+            deck2.addCard(new FlashCard("Sample Prompt 1", "Sample Answer 1"));
+            stubDecks.add(deck2);
+        } catch (EmptyAnswerException | EmptyPromptException | InvalidFlashCardException e) {
             throw new InvalidDeckException();
         }
     }
@@ -50,6 +57,11 @@ public class DeckPersistenceStub implements IDeckPersistence{
         return deck;
     }
     public Deck load() {
-        return stubDeck;
+        return stubDecks.isEmpty() ? null : stubDecks.get(0);
+    }
+
+    @Override
+    public List<Deck> loadDecks() {
+        return stubDecks;
     }
 }

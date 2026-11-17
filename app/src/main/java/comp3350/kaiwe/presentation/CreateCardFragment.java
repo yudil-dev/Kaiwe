@@ -4,22 +4,25 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Spinner;
+import android.widget.ListView;
 import android.widget.Toast;
+
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.DeckReader;
-import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
@@ -30,11 +33,10 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
  * Responsible for the current state of the view of card creation
  */
 
-public class CreateCardFragment extends Fragment implements AdapterView.OnItemSelectedListener {
+public class CreateCardFragment extends Fragment {
 
     private AppManager appManager;
-    private DeckReader deckReader;
-    private DeckWriter deckWriter;
+    private Button selectDeckButton;
 
     public CreateCardFragment() {}
 
@@ -52,25 +54,12 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
 
         // set instance vars
         this.appManager = (AppManager) requireContext().getApplicationContext();
-        deckReader = appManager.getDeckReader();
-        deckWriter = appManager.getDeckWriter();
 
-        // take the instance of Spinner and apply OnItemSelectedListener on it
-        Spinner spin = view.findViewById(R.id.spinner);
-        spin.setOnItemSelectedListener(this);
-
-        // create the instance of ArrayAdapter having the list of decks
-        ArrayAdapter<String> ad = new ArrayAdapter<>(
-                requireContext(),
-                android.R.layout.simple_spinner_item,
-                (new String[]{deckReader.getDeckName()}) // FIXME: Change this
-        );
-
-        // set simple layout resource file for each item of spinner
-        ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-
-        // set the ArrayAdapter data on the Spinner which binds data to spinner
-        spin.setAdapter(ad);
+        selectDeckButton = view.findViewById(R.id.selectDeckButton);
+        if (selectDeckButton != null) {
+            selectDeckButton.setText(appManager.getDeckReader().getDeckName());
+            selectDeckButton.setOnClickListener(v -> showDeckSelectorBottomSheet());
+        }
 
         // get fields
         Button button = view.findViewById(R.id.addCardButton);
@@ -84,10 +73,10 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
                 String prompt = editPrompt.getText().toString();
                 String answer = editAnswer.getText().toString();
                 try {
-                    deckWriter.addCard(prompt, answer);
-                    FlashCard newFlashCard = new FlashCard(prompt, answer);
+                    appManager.getDeckWriter().addCard(prompt, answer);
                     editPrompt.setText("");
                     editAnswer.setText("");
+                    Toast.makeText(requireContext(), "Card added successfully to " + appManager.getDeckReader().getDeckName() + "!", Toast.LENGTH_SHORT).show();
                 } catch (EmptyPromptException e) {
                     showWarning("Prompt cannot be empty!");
                 } catch (EmptyAnswerException e) {
@@ -98,22 +87,100 @@ public class CreateCardFragment extends Fragment implements AdapterView.OnItemSe
     }
 
     /**
-     * Called when an item in the Spinner is selected.
-     * TODO: Implement persistence to load decks from database,
-     *
-     * @param parent The AdapterView where the selection happened
-     * @param view The view within the AdapterView that was clicked
-     * @param position The position of the view in the adapter
-     * @param id The row id of the item that is selected
+     * Refreshes the selected deck button label when navigating back to this tab via bottom navigation.
      */
     @Override
-    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-        // access the deck's name with parent.getItemAtPosition(position).toString()
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden && selectDeckButton != null && appManager != null) {
+            selectDeckButton.setText(appManager.getDeckReader().getDeckName());
+        }
     }
 
+    /**
+     * Refreshes the selected deck button label upon resuming the fragment.
+     */
     @Override
-    public void onNothingSelected(AdapterView<?> parent) {
-        // no action needed when no selection is made
+    public void onResume() {
+        super.onResume();
+        if (selectDeckButton != null && appManager != null) {
+            selectDeckButton.setText(appManager.getDeckReader().getDeckName());
+        }
+    }
+
+    /**
+     * Displays a bottom sheet dialog allowing the user to select an existing deck
+     * or trigger the creation of a new deck.
+     */
+    private void showDeckSelectorBottomSheet() {
+        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(requireContext());
+        View sheetView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_deck_selector, null);
+        bottomSheetDialog.setContentView(sheetView);
+
+        ListView deckListView = sheetView.findViewById(R.id.deckListView);
+        Button createDeckButton = sheetView.findViewById(R.id.createDeckButton);
+
+        List<Deck> decks = appManager.getDecks();
+        List<String> deckNames = new ArrayList<>();
+        for (Deck d : decks) {
+            deckNames.add(d.getName());
+        }
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                requireContext(),
+                android.R.layout.simple_list_item_1,
+                deckNames
+        );
+        deckListView.setAdapter(adapter);
+
+        deckListView.setOnItemClickListener((parent, view1, position, id) -> {
+            Deck selectedDeck = decks.get(position);
+            appManager.selectDeck(selectedDeck);
+            if (selectDeckButton != null) {
+                selectDeckButton.setText(appManager.getDeckReader().getDeckName());
+            }
+            bottomSheetDialog.dismiss();
+        });
+
+        if (createDeckButton != null) {
+            createDeckButton.setOnClickListener(v -> {
+                bottomSheetDialog.dismiss();
+                showCreateDeckDialog();
+            });
+        }
+
+        bottomSheetDialog.show();
+    }
+
+    /**
+     * Displays an input dialog prompting the user to enter a name for a new deck,
+     * then creates and selects the new deck.
+     */
+    private void showCreateDeckDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
+        builder.setTitle("Create New Deck");
+
+        final EditText input = new EditText(requireContext());
+        input.setHint("Deck Name");
+        builder.setView(input);
+
+        builder.setPositiveButton("Create", (dialog, which) -> {
+            String deckName = input.getText().toString().trim();
+            if (!deckName.isEmpty()) {
+                Deck newDeck = appManager.createDeck(deckName);
+                if (newDeck != null) {
+                    if (selectDeckButton != null) {
+                        selectDeckButton.setText(appManager.getDeckReader().getDeckName());
+                    }
+                    Toast.makeText(requireContext(), "Deck created and selected: " + deckName, Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                Toast.makeText(requireContext(), "Deck name cannot be empty", Toast.LENGTH_SHORT).show();
+            }
+        });
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
+
+        builder.show();
     }
 
     private void showWarning(String message) {

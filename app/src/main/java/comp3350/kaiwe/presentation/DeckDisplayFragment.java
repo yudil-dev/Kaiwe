@@ -95,6 +95,47 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         }
     }
 
+    /**
+     * Synchronizes the practice view's reader and writer with the currently active deck
+     * when navigating back to the practice tab via bottom navigation.
+     */
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden && appManager != null) {
+            if (writer != null) {
+                writer.unregisterObserver(this);
+            }
+            reader = appManager.getDeckReader();
+            writer = appManager.getDeckWriter();
+            writer.registerObserver(this);
+            if (deckNameTextView != null) {
+                deckNameTextView.setText(reader.getDeckName());
+            }
+            updateCardCounter();
+            update();
+            notifyFragmentCardChanged();
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (appManager != null) {
+            if (writer != null) {
+                writer.unregisterObserver(this);
+            }
+            reader = appManager.getDeckReader();
+            writer = appManager.getDeckWriter();
+            writer.registerObserver(this);
+            if (deckNameTextView != null) {
+                deckNameTextView.setText(reader.getDeckName());
+            }
+            updateCardCounter();
+            update();
+        }
+    }
+
     public void updateDeck() {
         notifyFragmentCardChanged();
         updateCardCounter();

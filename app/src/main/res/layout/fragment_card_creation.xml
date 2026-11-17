@@ -45,7 +45,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/spinner"
+        app:layout_constraintTop_toBottomOf="@+id/selectDeckButton"
         app:rippleColor="#FFFFFF"
         app:strokeColor="#17566F" />
 
@@ -90,17 +90,18 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/editPrompt" />
 
-    <Spinner
-        android:id="@+id/spinner"
+    <Button
+        android:id="@+id/selectDeckButton"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="163dp"
         android:layout_height="50dp"
         android:layout_marginStart="32dp"
         android:layout_marginTop="50dp"
         android:layout_marginEnd="32dp"
         android:background="#94B8C5"
-        android:entries="@array/decks"
         android:fontFamily="@font/quicksand"
-        android:pointerIcon="arrow"
+        android:text="Biology"
+        android:textColor="#FFFFFF"
         app:layout_constraintBottom_toTopOf="@+id/addCardButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
