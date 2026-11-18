@@ -17,6 +17,15 @@ import comp3350.kaiwe.persistence.UserPersistenceFake;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.ITimerNotificationDisplay;
 import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
+import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.persistence.IUserPersistence;
+import comp3350.kaiwe.persistence.UserPersistenceFake;
+import comp3350.kaiwe.presentation.CreateAccountController;
+import comp3350.kaiwe.presentation.CreateAccountFragment;
+import comp3350.kaiwe.presentation.DeckDisplayFragment;
+import comp3350.kaiwe.presentation.LoginController;
+import comp3350.kaiwe.presentation.LoginFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
@@ -141,4 +150,25 @@ public class AppManager extends Application {
         UserManager um = new UserManager(loginManager.getUser());
         return new DeckWriter(um.getCurrDeck());
     }
+    /**
+     * @param loginFragment the fragment responsible for Login display
+     * @return the controller connected to the given model
+     */
+    public LoginController setLoginActivity(LoginFragment loginFragment){
+        LoginController loginController = new LoginController(loginManager, loginFragment);
+        loginManager.setLoginController(loginController);
+        return loginController;
+    }
+
+    /**
+     * @param createAccountFragment the fragment responsible for Create Account display
+     * @return the controller connected to the given model
+     */
+    public CreateAccountController setCreateAccountActivity(CreateAccountFragment createAccountFragment){
+        CreateAccountController createAccountController = new CreateAccountController(accountManager, createAccountFragment);
+        accountManager.setCreateAccountController(createAccountController);
+        return createAccountController;
+    }
+
+    public Deck getDeck() {return deck;}
 }
