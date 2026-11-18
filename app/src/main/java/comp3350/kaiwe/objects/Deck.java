@@ -43,6 +43,10 @@ public class Deck {
 
     public void setName(String name) {this.name = name;}
 
+    public void updateCard(int index, FlashCard fc) { cards.set(index, fc); }
+
+    public void removeCard(int index) { cards.remove(index); }
+
     public void incrementCurrCardIndex() {
         currCardIndex++;
     }

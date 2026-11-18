@@ -24,7 +24,7 @@ public class MainActivity extends AppCompatActivity {
         DeckDisplayFragment deckDisplayFragment = new DeckDisplayFragment();
 
         // Set up navigation bar and different tabs
-        createCardFragment = new CreateCardFragment();
+        createCardFragment = new ManageAllFlashCardsFragment();
         practiceFragment = deckDisplayFragment;
         pomodoroTimerFragment = new PomodoroTimerFragment();
 
@@ -71,6 +71,10 @@ public class MainActivity extends AppCompatActivity {
                 selected = pomodoroTimerFragment;
             } else {
                 return false;
+            }
+
+            if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+                getSupportFragmentManager().popBackStackImmediate(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE);
             }
 
             if (selected == activeFragment) {
