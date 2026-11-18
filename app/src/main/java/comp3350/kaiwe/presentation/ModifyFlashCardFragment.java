@@ -157,10 +157,6 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
                     if (editPrompt != null) editPrompt.setText("");
                     if (editAnswer != null) editAnswer.setText("");
 
-                    if (isEditing && getParentFragmentManager().getBackStackEntryCount() > 0) {
-                        getParentFragmentManager().popBackStack();
-                    }
-
                     // this puts you back to the previous screen
                     if (getParentFragmentManager().getBackStackEntryCount() > 0) {
                         getParentFragmentManager().popBackStack();
