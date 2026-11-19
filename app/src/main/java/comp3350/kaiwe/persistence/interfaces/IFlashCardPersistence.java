@@ -36,7 +36,7 @@ public interface IFlashCardPersistence {
      * @param fc the flash card to modify inside the table
      * @throws SQLException if running an SQL statement doesn't function properly.
      */
-    public void editFlashCard(FlashCard fc) throws SQLException;
+    public void updateFlashCard(FlashCard fc) throws SQLException;
 
     /** Adds one flash card into the database.
      *

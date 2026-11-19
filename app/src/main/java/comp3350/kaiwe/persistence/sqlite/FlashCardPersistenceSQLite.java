@@ -1,9 +1,10 @@
 package comp3350.kaiwe.persistence.sqlite;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import android.content.Context;
+import android.database.Cursor;
+
+import androidx.sqlite.db.SupportSQLiteDatabase;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,26 +18,14 @@ import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 /**
  * Responsible for interactions with the flashcard table in the database.
  */
-public class FlashCardPersistenceSQLite extends PersistenceSQLite<FlashCard> implements IFlashCardPersistence {
+public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFlashCardPersistence {
+    final static String READ_QUERY = "select * from cards where deck=?";
+    final static String ADD_QUERY = "insert into cards(prompt, answer, deck) values (?, ?, ?)";
+    final static String UPDATE_QUERY = "update cards set (prompt, answer) = (?, ?) where id =?";
+    final static String DELETE_QUERY = "delete from cards where id=?";
 
-    public FlashCardPersistenceSQLite(String dbPath) {
-        super(dbPath);
-    }
-
-    /**
-     * Create a flash card from the information retrieved in the database.
-     * @param result the table pulled from the database with one flashcard's information
-     * @return a flashcard.
-     * @throws SQLException If something goes wrong with the database.
-     * @throws EmptyPromptException If the card inside the database has an empty prompt.
-     * @throws EmptyAnswerException If the card inside the database has an empty answer.
-     */
-    protected FlashCard constructFromResult(final ResultSet result) throws SQLException, EmptyPromptException, EmptyAnswerException {
-        final String prompt = result.getString("prompt");
-        final String answer = result.getString("answer");
-        final int id = result.getInt("id");
-
-        return new FlashCard(prompt, answer, id);
+    public FlashCardPersistenceSQLite(Context ctx) {
+        super(ctx);
     }
 
     /**
@@ -44,75 +33,64 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite<FlashCard> imp
      *
      * @param deckName name of the deck to retrieve cards from
      * @return list of all cards inside the specified deck
-     * @throws SQLException if something goes wrong with retrieving data from the SQLite Database
-     * Note: A00-G00 Sample Project on UMLearn wraps this thrown exception inside another custom exception.
-     *       If running into issues with catching and handling this exception, take a closer look at what they did.
      * @throws EmptyPromptException if a returned card has an empty prompt.
      * @throws EmptyAnswerException if a returned card has an empty answer.
      */
-    public List<FlashCard> getCardsFromDeck(String deckName) throws SQLException, EmptyPromptException, EmptyAnswerException {
-        final List<FlashCard> cards = new ArrayList<>();
+    public List<FlashCard> getCardsFromDeck(String deckName) throws EmptyPromptException, EmptyAnswerException {
 
-        final Connection connection = connection(); {
-            final PreparedStatement statement = connection.prepareStatement("select * from cards where deck=?");
-            statement.setString(1, deckName);
+        SupportSQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.query(READ_QUERY, null);
+        final List<FlashCard> result = new ArrayList<>();
 
-            final ResultSet result = statement.executeQuery();
+        while (cursor.moveToNext()) {
+            int id = cursor.getInt(0);
+            String prompt = cursor.getString(1);
+            String answer = cursor.getString(2);
 
-            while (result.next()) {
-                final FlashCard curr = constructFromResult(result);
-                cards.add(curr);
-            }
-            result.close();
-            statement.close();
+            FlashCard curr = new FlashCard(prompt, answer, id);
 
-            return cards;
+            result.add(curr);
         }
+
+        cursor.close();
+        return result;
     }
 
     /** Deletes one flash card from the database.
      *
      * @param fc the flash card to delete from the table.
-     * @throws SQLException if running the statement doesn't function properly.
      */
-    public void deleteFlashCard(FlashCard fc) throws SQLException {
-        final ArrayList<String> parameters = new ArrayList<>();
+    public void deleteFlashCard(FlashCard fc) {
+        final String[] parameters = new String[1];
+        parameters[0] = Integer.toString(fc.getID());
 
-        parameters.add(Integer.toString(fc.getID()));
-
-        final String query = "delete from cards where id=?";
-        modifyTable(query, parameters);
+        exec(DELETE_QUERY, parameters);
     }
 
     /** Modifies one flash card inside the database.
      *
      * @param fc the flash card to modify inside the table
-     * @throws SQLException if running the statement doesn't function properly.
      */
-    public void editFlashCard(FlashCard fc) throws SQLException {
-        final ArrayList<String> parameters = new ArrayList<>();
+    public void updateFlashCard(FlashCard fc) {
+        final String[] parameters = new String[3];
+        parameters[0] = fc.getPrompt();
+        parameters[1] = fc.getAnswer();
+        parameters[2] = Integer.toString(fc.getID());
 
-        parameters.add(fc.getPrompt());
-        parameters.add(fc.getAnswer());
-        parameters.add(Integer.toString(fc.getID()));
-
-        final String query = "update cards set (prompt, answer) = (?, ?) where id =?";
-        modifyTable(query, parameters);
+        exec(UPDATE_QUERY, parameters);
     }
 
     /** Adds one flash card into the database.
      *
      * @param currDeck The deck that the flash card belongs to.
      * @param fc the flash card to add into the table
-     * @throws SQLException if running the statement doesn't function properly.
      */
-    public void addFlashCard(Deck currDeck, FlashCard fc) throws SQLException {
-        final ArrayList<String> parameters = new ArrayList<>();
-        parameters.add(fc.getPrompt());
-        parameters.add(fc.getAnswer());
-        parameters.add(currDeck.getName());
+    public void addFlashCard(Deck currDeck, FlashCard fc) {
+        final String[] parameters = new String[3];
+        parameters[0] = fc.getPrompt();
+        parameters[1] = fc.getAnswer();
+        parameters[2] = currDeck.getName();
 
-        final String query = "insert into cards(prompt, answer, deck) values (?, ?, ?)";
-        modifyTable(query, parameters);
+        exec(ADD_QUERY, parameters);
     }
 }

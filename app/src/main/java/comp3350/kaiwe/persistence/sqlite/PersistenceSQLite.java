@@ -1,62 +1,85 @@
 package comp3350.kaiwe.persistence.sqlite;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.List;
+import static androidx.sqlite.db.SupportSQLiteOpenHelper.*;
 
-import comp3350.kaiwe.logic.exceptions.NullDeckException;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import android.content.Context;
+
+import androidx.annotation.NonNull;
+import androidx.sqlite.db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
+import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory;
 
 /**
- * A default abstract class for SQLite Persistence implementation.
- * Handles the basics of construction and connecting to the database.
- * Individual implementations are responsible for how to read/write data to the database.
+ * Responsible for handing repetitive snippets of code for SQLite persistence implementations.
  */
-public abstract class PersistenceSQLite<T> {
-    private final String dbPath;
+public abstract class PersistenceSQLite {
+    private static final String DB_NAME = "kaiwe.db;";
+    private static final int DB_REV = 1;
 
-    public PersistenceSQLite(final String dbPath) {
-        this.dbPath = dbPath;
-    }
+    private static final String CREATE_USERS_TABLE=
+    "create table if not exists users(" +
+        "username varchar(255) not null unique," +
+        "password varchar(255) not null" +
+    ");";
+    private static final String CREATE_DECKS_TABLE=
+    "create table if not exists decks(" +
+        "name varchar(255) not null unique," +
+        "foreign key (account) references accounts(username)" +
+            "on delete cascade" +
+    ");";
+    private static final String CREATE_CARDS_TABLE=
+    "create table if not exists cards(" +
+        "id serial not null unique," +
+        "prompt varchar(255) not null," +
+        "answer varchar(255) not null," +
+        "foreign key (deck) references decks(name)" +
+            "on delete cascade" +
+    ");";
 
-    /**
-     * Creates a connection to the SQLite Database.
-     * @return Connection to the database.
-     * @throws SQLException When a critical error occurs while connecting to the database.
-     */
-    protected Connection connection() throws SQLException {
-        return DriverManager.getConnection("jdbc:sqlite:c:" + dbPath);
-    }
+    private final SupportSQLiteOpenHelper helper;
 
-    /**
-     * Create one object of Type T from the information retrieved in the database.
-     * @param result the table pulled from the database with the item's information
-     * @return an item.
-     * @throws SQLException If something goes wrong with the database.
-     * @throws EmptyPromptException If a card inside the database has an empty prompt.
-     * @throws EmptyAnswerException If a card inside the database has an empty answer.
-     */
-    protected abstract T constructFromResult(final ResultSet result) throws SQLException, EmptyPromptException, EmptyAnswerException, NullDeckException;
+    public PersistenceSQLite(Context ctx) {
+        Factory factory = new FrameworkSQLiteOpenHelperFactory();
 
-    /** A generic method for running an SQL statement with parameterization
-     * @param query the query to run on the Flashcard table.
-     * @param parameters the parameterized values for the query
-     * @throws SQLException if running the statement doesn't function properly.
-     */
-    protected void modifyTable(String query, List<String> parameters) throws SQLException {
-        final Connection connection = connection(); {
-            final PreparedStatement statement = connection.prepareStatement(query);
-            for(int i = 0; i < parameters.size(); i++) {
-                statement.setString(i+1, parameters.get(i));
+        // Database creation statements, passed into the helper creation.
+        final SupportSQLiteOpenHelper.Callback DB_CALLBACK = new SupportSQLiteOpenHelper.Callback(DB_REV) {
+            @Override
+            public void onCreate(@NonNull SupportSQLiteDatabase db) {
+                db.execSQL(CREATE_USERS_TABLE);
+                db.execSQL(CREATE_DECKS_TABLE);
+                db.execSQL(CREATE_CARDS_TABLE);
             }
 
-            statement.executeQuery();
-            statement.close();
-        }
+            @Override
+            public void onUpgrade(@NonNull SupportSQLiteDatabase db, int oldVersion, int newVersion) {
+                db.execSQL("DROP TABLE IF EXISTS users");
+                db.execSQL("DROP TABLE IF EXISTS decks");
+                db.execSQL("DROP TABLE IF EXISTS cards");
+                onCreate(db);
+            }
+        };
 
+        Configuration cfg = Configuration.builder(ctx)
+            .name(DB_NAME)
+            .callback(DB_CALLBACK)
+            .build();
+        helper = factory.create(cfg);
+    }
+
+    public SupportSQLiteDatabase getWritableDatabase() {
+        return helper.getWritableDatabase();
+    }
+    public SupportSQLiteDatabase getReadableDatabase() {
+        return helper.getReadableDatabase();
+    }
+
+    /**
+     * Executes one query on the database that does not return anything.
+     * @param query the query to execute.
+     * @param parameters parameterized options for the query.
+     */
+    public void exec(String query, String[] parameters) {
+        SupportSQLiteDatabase db = getWritableDatabase();
+        db.execSQL(query, parameters);
     }
 }

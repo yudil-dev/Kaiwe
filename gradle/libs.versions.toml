@@ -9,6 +9,8 @@ activityKtx = "1.13.0"
 constraintlayout = "2.1.4"
 junitJupiter = "5.14.0"
 annotation = "1.11.0"
+sqlite = "2.7.1"
+sqliteFramework = "2.7.1"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -20,6 +22,8 @@ activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref
 constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junitJupiter" }
 annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
+sqlite = { group = "androidx.sqlite", name = "sqlite", version.ref = "sqlite" }
+sqlite-framework = { group = "androidx.sqlite", name = "sqlite-framework", version.ref = "sqliteFramework" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
