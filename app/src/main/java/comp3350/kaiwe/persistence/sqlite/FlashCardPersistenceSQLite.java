@@ -28,14 +28,7 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
         super(ctx);
     }
 
-    /**
-     * Retrieves all cards that belong to one deck in the database.
-     *
-     * @param deckName name of the deck to retrieve cards from
-     * @return list of all cards inside the specified deck
-     * @throws EmptyPromptException if a returned card has an empty prompt.
-     * @throws EmptyAnswerException if a returned card has an empty answer.
-     */
+    @Override
     public List<FlashCard> getCardsFromDeck(String deckName) throws EmptyPromptException, EmptyAnswerException {
 
         SupportSQLiteDatabase db = getReadableDatabase();
@@ -56,10 +49,7 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
         return result;
     }
 
-    /** Deletes one flash card from the database.
-     *
-     * @param fc the flash card to delete from the table.
-     */
+    @Override
     public void deleteFlashCard(FlashCard fc) {
         final String[] parameters = new String[1];
         parameters[0] = Integer.toString(fc.getID());
@@ -67,10 +57,7 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
         exec(DELETE_QUERY, parameters);
     }
 
-    /** Modifies one flash card inside the database.
-     *
-     * @param fc the flash card to modify inside the table
-     */
+    @Override
     public void updateFlashCard(FlashCard fc) {
         final String[] parameters = new String[3];
         parameters[0] = fc.getPrompt();
@@ -80,11 +67,7 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
         exec(UPDATE_QUERY, parameters);
     }
 
-    /** Adds one flash card into the database.
-     *
-     * @param currDeck The deck that the flash card belongs to.
-     * @param fc the flash card to add into the table
-     */
+    @Override
     public void addFlashCard(Deck currDeck, FlashCard fc) {
         final String[] parameters = new String[3];
         parameters[0] = fc.getPrompt();

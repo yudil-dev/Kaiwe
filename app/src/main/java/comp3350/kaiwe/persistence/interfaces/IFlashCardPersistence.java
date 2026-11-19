@@ -20,7 +20,7 @@ public interface IFlashCardPersistence {
      * @throws EmptyPromptException if a returned card has an empty prompt.
      * @throws EmptyAnswerException if a returned card has an empty answer.
      */
-    public List<FlashCard> getCardsFromDeck(String deckName) throws SQLException, EmptyPromptException, EmptyAnswerException;
+    List<FlashCard> getCardsFromDeck(String deckName) throws SQLException, EmptyPromptException, EmptyAnswerException;
 
     /**
      * Deletes one flash card from the database.
@@ -28,7 +28,7 @@ public interface IFlashCardPersistence {
      * @param fc the flash card to delete from the table.
      * @throws SQLException if running an SQL statement doesn't function properly.
      */
-    public void deleteFlashCard(FlashCard fc) throws SQLException;
+    void deleteFlashCard(FlashCard fc) throws SQLException;
 
     /**
      * Modifies one flash card inside the database.
@@ -36,7 +36,7 @@ public interface IFlashCardPersistence {
      * @param fc the flash card to modify inside the table
      * @throws SQLException if running an SQL statement doesn't function properly.
      */
-    public void updateFlashCard(FlashCard fc) throws SQLException;
+    void updateFlashCard(FlashCard fc) throws SQLException;
 
     /** Adds one flash card into the database.
      *
@@ -44,5 +44,5 @@ public interface IFlashCardPersistence {
      * @param fc the flash card to add into the table
      * @throws SQLException if running an SQL statement doesn't function properly.
      */
-    public void addFlashCard(Deck currDeck, FlashCard fc) throws SQLException;
+    void addFlashCard(Deck currDeck, FlashCard fc) throws SQLException;
 }
