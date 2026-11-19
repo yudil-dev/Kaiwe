@@ -48,7 +48,15 @@ public class PomodoroTimerRunningFragment extends Fragment {
         this.textViewPomodoroHeader = view.findViewById(R.id.textViewPomodoroHeader);
         this.running_timer_main_background = view.findViewById(R.id.running_timer_main);
 
-        this.pomodoroTimerRunningController = ((AppManager) requireContext().getApplicationContext()).setPomodoroTimerActivity(this);
+        ITimerAlertDisplay timerAlertDisplay = new PomodoroAlertDisplay(requireActivity());
+        this.pomodoroTimerRunningController = new PomodoroTimerRunningController(
+                ((AppManager) requireActivity().getApplicationContext()).getPomodoroTimerManager(),
+                this, timerAlertDisplay);
+
+        PomodoroTimerFragment parent = (PomodoroTimerFragment) getParentFragment();
+        if (parent != null) {
+            parent.setRunningController(this.pomodoroTimerRunningController);
+        }
     }
 
     @Override
@@ -73,14 +81,6 @@ public class PomodoroTimerRunningFragment extends Fragment {
 
     public ImageButton getPauseButton() {
         return this.imageButtonPomodoroPause;
-    }
-
-    // Transfer to the Pomodoro creation screen
-    public void switchToPomodoroCreation() {
-        PomodoroTimerFragment parent = (PomodoroTimerFragment) getParentFragment();
-        if (parent != null) {
-            parent.switchToCreateTimer();
-        }
     }
 
     /**
@@ -128,14 +128,11 @@ public class PomodoroTimerRunningFragment extends Fragment {
     }
 
     // Updates the button states to show a halted timer
-    public String displayPausedTimer() {
+    public void displayPausedTimer() {
         ImageButton startButton = this.imageButtonPomodoroStart;
         ImageButton pauseButton = this.imageButtonPomodoroPause;
 
         pauseButton.setVisibility(INVISIBLE);
         startButton.setVisibility(VISIBLE);
-
-        TextView countDownView = this.textViewPomodoroCountDown;
-        return countDownView.getText().toString();
     }
 }

@@ -30,7 +30,7 @@ public class PomodoroTimerCreationController {
         createSessionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                pomodoroTimerManager.initiateSession(
+                pomodoroTimerManager.initSession(
                             pomodoroTimerCreationFragment.getWorkSessionMinutes(),
                             pomodoroTimerCreationFragment.getBreakSessionMinutes(),
                             pomodoroTimerCreationFragment.getNumSessions());
@@ -48,13 +48,5 @@ public class PomodoroTimerCreationController {
 
     public int getMaxNumSessions() {
         return this.pomodoroTimerManager.getMaxNumSessions();
-    }
-
-    public void switchToRunningTimer() {
-        this.pomodoroTimerCreationFragment.switchToRunningTimer();
-    }
-
-    public void modelInactive() {
-        this.pomodoroTimerManager.pomodoroTimerCreationControllerInactive();
     }
 }

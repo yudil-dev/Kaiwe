@@ -4,7 +4,9 @@
     <string name="show_prompt">Show Prompt</string>
     <string name="study">Study</string>
     <string name="create_card">Create Card</string>
+    <string name="edit_card">Edit Card</string>
     <string name="add_card">Add Card</string>
+    <string name="save_changes">Save Changes</string>
     <string name="hint_prompt">Prompt…</string>
     <string name="hint_notes">Notes…</string>
     <string name="hint_answer">Answer…</string>
@@ -15,6 +17,7 @@
     <string name="NavBarPractice">Practice</string>
     <string name="NavBarManageCards">Add Cards</string>
     <string name="NavBarPomodoro">Pomodoro</string>
+    <string name="trash_bin">Trash bin</string>
     <string name="ButtonKnownText">Mark as Known</string>
     <string name="PracticePreviousButtonDesc">Button switches to the previous practice card</string>
     <string name="PracticeNextButtonDesc">Button switches to the next card to learn</string>

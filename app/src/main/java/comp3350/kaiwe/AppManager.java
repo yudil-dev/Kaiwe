@@ -3,20 +3,18 @@ package comp3350.kaiwe;
 import android.app.Application;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
+import comp3350.kaiwe.androidWrappers.AndroidTimerBuilder;
 import comp3350.kaiwe.logic.DeckReader;
+import comp3350.kaiwe.logic.ITimerBuilder;
 import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.objects.Deck;
-import comp3350.kaiwe.presentation.ITimerNotificationDisplay;
-import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
-import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
-import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
-import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
+import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
 
 import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
-import comp3350.kaiwe.presentation.PomodoroTimerRunningFragment;
 
 /**
  * Global application class serving as the single point of initialization
@@ -40,16 +38,12 @@ public class AppManager extends Application {
         super.onCreate();
         try {
             deckPersistence = new DeckPersistenceStub();
-            // TODO: Deck needs to pull from username of logged-in account.
-            deckPersistence.getDecksForUser("");
-            Deck deck = deckPersistence.getDecksForUser("").get(0);
-
+            Deck deck = deckPersistence.getDecksForUser("Stubby").get(0);
 
             deckReader = new DeckReader(deck);
             deckWriter = new DeckWriter(deck);
-            pomodoroTimerManager = new PomodoroTimerManager();
-        } catch(Exception e) {
-            this.initException = new InvalidAppManagerException();
+        } catch (Exception e) {
+            throw new RuntimeException("AppManager initialization failed", e);
         }
     }
 
@@ -62,31 +56,20 @@ public class AppManager extends Application {
         return initException != null;
     }
 
-    /**
-     * @param pomodoroTimerRunningFragment the fragment responsible for Pomodoro timer display
-     * @return the controller connected to the given model
-     */
-    public PomodoroTimerRunningController setPomodoroTimerActivity(PomodoroTimerRunningFragment pomodoroTimerRunningFragment) {
-        ITimerNotificationDisplay timerNotificationDisplay = new PomodoroNotificationDisplay(pomodoroTimerRunningFragment.requireActivity());
-        PomodoroTimerRunningController pomodoroTimerRunningController
-                = new PomodoroTimerRunningController(pomodoroTimerManager, pomodoroTimerRunningFragment, timerNotificationDisplay);
-        pomodoroTimerManager.setPomodoroTimerController(pomodoroTimerRunningController);
-        return pomodoroTimerRunningController;
+    public void setPomodoroTimerManager(IPomodoroTimerNotifier timerNotifier) {
+        ITimerBuilder timerBuilder = new AndroidTimerBuilder();
+        this.pomodoroTimerManager = new PomodoroTimerManager(timerNotifier, timerBuilder);
     }
 
-    /**
-     * @param pomodoroTimerCreationFragment the fragment responsible for Pomodoro timer creation display
-     * @return the controller connected to the given model
-     */
-    public PomodoroTimerCreationController setPomodoroTimerCreationActivity(PomodoroTimerCreationFragment pomodoroTimerCreationFragment) {
-        PomodoroTimerCreationController pomodoroTimerCreationController =
-                new PomodoroTimerCreationController(pomodoroTimerManager, pomodoroTimerCreationFragment);
-        pomodoroTimerManager.setPomodoroTimerCreationController(pomodoroTimerCreationController);
-        return pomodoroTimerCreationController;
+    public FlashCard getCurrentCard() {
+        return deckReader.getCurrentCard();
     }
 
     public DeckReader getDeckReader() {
         return this.deckReader;
+    }
+    public PomodoroTimerManager getPomodoroTimerManager() {
+        return this.pomodoroTimerManager;
     }
 
     public DeckWriter getDeckWriter() {

@@ -15,11 +15,11 @@ public class PomodoroTimerRunningController {
 
     private final PomodoroTimerManager pomodoroTimerManager;
     private PomodoroTimerRunningFragment pomodoroTimerRunningFragment;
-    private ITimerNotificationDisplay timerNotificationDisplay;
+    private ITimerAlertDisplay timerNotificationDisplay;
 
     public PomodoroTimerRunningController(PomodoroTimerManager pomodoroTimerManager,
                                           PomodoroTimerRunningFragment pomodoroTimerRunningFragment,
-                                          ITimerNotificationDisplay timerNotificationDisplay) {
+                                          ITimerAlertDisplay timerNotificationDisplay) {
         this.pomodoroTimerManager = pomodoroTimerManager;
         this.pomodoroTimerRunningFragment = pomodoroTimerRunningFragment;
         this.timerNotificationDisplay = timerNotificationDisplay;
@@ -51,8 +51,8 @@ public class PomodoroTimerRunningController {
         pauseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String timeRemaining = pomodoroTimerRunningFragment.displayPausedTimer();
-                pomodoroTimerManager.pauseTimer(timeRemaining);
+                pomodoroTimerRunningFragment.displayPausedTimer();
+                pomodoroTimerManager.pauseTimer();
             }
         });
     }
@@ -69,9 +69,9 @@ public class PomodoroTimerRunningController {
 
     public void modelInactive() {
         this.pomodoroTimerRunningFragment = null;
-        this.pomodoroTimerManager.pomodoroTimerControllerInactive();
     }
 
+    // Update view to new period
     public void updatePeriod(boolean workPeriod) {
         this.pomodoroTimerRunningFragment.updatePeriod(workPeriod);
         if (this.pomodoroTimerRunningFragment != null
@@ -86,9 +86,5 @@ public class PomodoroTimerRunningController {
 
     public void beginSession() {
         this.pomodoroTimerManager.beginSession();
-    }
-
-    public void switchToTimerCreation() {
-        this.pomodoroTimerRunningFragment.switchToPomodoroCreation();
     }
 }

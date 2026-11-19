@@ -27,6 +27,7 @@ public class DeckWriter implements Observable {
      * @param prompt Prompt to be answered
      * @param answer Answer to prompt
      * @throws EmptyPromptException If Prompt is empty
+     * @throws EmptyAnswerException If Answer is empty
      */
     public void addCard(String prompt, String answer, int id) throws EmptyPromptException, EmptyAnswerException {
         FlashCard newCard = new FlashCard(prompt, answer, id);
@@ -34,6 +35,28 @@ public class DeckWriter implements Observable {
         notifyObservers();
     }
 
+    /**
+     * Adds a card to deck
+     * @param prompt Prompt to be answered
+     * @param answer Answer to prompt
+     * @throws EmptyPromptException If Prompt is empty
+     * @throws EmptyAnswerException If Answer is empty
+     */
+    public void updateCard(int editingIndex, String prompt, String answer) throws EmptyPromptException, EmptyAnswerException {
+        int id = deck.getCard(editingIndex).getID();
+        FlashCard newCard = new FlashCard(prompt, answer, id);
+        deck.updateCard(editingIndex, newCard);
+        notifyObservers();
+    }
+
+    /**
+     * Removes a card from a deck
+     * @param index index of card to be removed
+     */
+    public void removeCard(int index) {
+        deck.removeCard(index);
+        notifyObservers();
+    }
 
     public void registerObserver(Observer observer) {
         observers.add(observer);
