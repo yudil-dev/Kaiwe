@@ -9,14 +9,15 @@ This document outlines the architecture of the application, detailing the major 
 The application source code is located under `app/src/main/java/comp3350/kaiwe/` and is organized into the following packages and key components:
 
 *   **`presentation/`**  
-    *   *What it is*: Contains Android Activities, UI controllers, and view-related classes.  
-    *   *Key components*: `MainActivity`, `CreateCardFragment`, `FlashCardDisplayFragment`, `DeckDisplayFragment`, `FlashCardFragment`, `PomodoroTimerCreationFragment`, `PomodoroTimerFragment`, `PomodoroTimerRunningFragment`, `PomodoroNotificationDisplay`.
+    *   *What it is*: Contains Android Fragments, UI controllers, and view-related classes.  
+    *   *Key components*: `MainActivity`, `CreateCardFragment`, `FlashCardDisplayFragment`, `DeckDisplayFragment`, `FlashCardFragment`, `PomodoroTimerCreationFragment`, `PomodoroTimerFragment`, `PomodoroTimerRunningFragment`,
+    `PomodoroAlertDisplay`.
 *   **`logic/`**  
     *   *What it is*: Contains the core business logic, managers, and service coordinators  
     *   *Key components*: `DeckReader`, `DeckWriter`, `PomodoroTimerManager`, `UserManager`.
 *   **`objects/`**  
     *   *What it is*: Houses the domain entities.  
-    *   *Key components*: `FlashCard`, `Deck`, `PomodoroTimer`, `User`, `DecrementingTimer`.
+    *   *Key components*: `FlashCard`, `Deck`, `PomodoroTimer`, `User`.
 *   **`persistence/`**  
     *   *What it is*: Handles data access and storage abstraction through interfaces
     *   *Key components*: `DeckPersistenceStub`.
@@ -47,7 +48,7 @@ Data and control flow through a structured top-down architecture:
  User Action 
   │
   ▼ (Taps button / Starts timer)
- Presentation Layer [Activities / Controllers]
+ Presentation Layer [Fragments / Controllers]
   │
   ▼ (Delegates request)
  Logic Layer [Managers / Business Rules]
@@ -130,27 +131,30 @@ classDiagram
         - currTimer: Timeable
         - sessionsToComplete: int
         - onWorkPeriod: boolean
+        - currMinutesLeft: long
+        - currSecondsLeft: long
 
         + beginBreak(timeable breakTimer): void
-        + beginWork(timeable WorkTimer): void
+        + beginWork(timeable workTimer): void
         + resetTimer(timeable freshTimer): void
         + stopTimer(): void
         + resumeTimer(): void
-        + completedAllSessions(): boolean
+        + updateCurrTimeRemaining(long minutes, long seconds): void
     }
     note for Pomodoro """
         Class Invariants for Pomodoro
         <ul>
             <li> breakLength > 0
             <li> workLength > 0
+            <li> currMinutesLeft > 0
+            <li> currSecondsLeft > 0
             <li> currTimer != null
             <li> sessionsToComplete >= 0
-            <li> millisRemainingInSession >= 0
         </ul>
     """
 
     
-    class DecrementingTimer {
+    class AndroidTimer {
         - timer: CountdownTimer
     }
     
@@ -160,6 +164,6 @@ classDiagram
         + start(): void
         + cancel(): void
     }
-    DecrementingTimer ..|> Timeable
+    AndroidTimer ..|> Timeable
     Pomodoro --> Timeable
 ```
