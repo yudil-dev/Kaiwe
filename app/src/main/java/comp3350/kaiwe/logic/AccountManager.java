@@ -19,7 +19,7 @@ public class AccountManager {
     }
 
     /**
-     * @param createAccountController a Controller for the Create Account display
+     * @param createAccountController a Controller for the Create Account  display
      */
     public void setCreateAccountController(CreateAccountController createAccountController) {
         this.createAccountController = createAccountController;

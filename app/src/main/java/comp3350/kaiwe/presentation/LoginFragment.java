@@ -68,6 +68,8 @@ public class LoginFragment extends Fragment {
      * Transfer to Create Account Screen
      */
     public void switchToCreateAccount() {
+        this.editTextUsername.setText("");
+        this.editTextPassword.setText("");
         ((AccountLoginActivity) requireActivity()).switchToCreateAccount();
     }
 
