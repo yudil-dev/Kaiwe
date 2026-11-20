@@ -19,11 +19,13 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.FlashCardAdapter;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
 
 public class ManageAllFlashCardsFragment extends Fragment {
@@ -45,7 +47,27 @@ public class ManageAllFlashCardsFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         this.appManager = (AppManager) requireContext().getApplicationContext();
-        this.deck = appManager.getDeck();
+        try {
+            this.deck = appManager.getCurrDeckReader().getDeck();
+        } catch (UserNotLoggedInException e) {
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No User Logged In!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No User Logged In!", e);
+                    })
+                    .show();
+        } catch (UserDeckNotSelectedException e) {
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No Deck Selected!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No Deck has been selected!", e);
+                    })
+                    .show();
+        }
 
         TextView deckTitle = view.findViewById(R.id.textView2);
         if (deckTitle != null && deck != null) {

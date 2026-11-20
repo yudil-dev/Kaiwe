@@ -1,25 +1,17 @@
 package comp3350.kaiwe.logic;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import comp3350.kaiwe.Observer.Observable;
-import comp3350.kaiwe.Observer.Observer;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.persistence.IDeckPersistence;
 
 /**
  * Logic for manipulating flash cards inside of decks.
  */
-public class DeckWriter implements Observable {
+public class DeckWriter {
 
     private final Deck deck;
-    private final List<Observer> observers;
     public DeckWriter(final Deck deck) {
-        observers = new ArrayList<>();
         this.deck = deck;
     }
 
@@ -32,33 +24,15 @@ public class DeckWriter implements Observable {
     public void addCard(String prompt, String answer) throws EmptyPromptException, EmptyAnswerException {
         FlashCard newCard = new FlashCard(prompt, answer);
         deck.getCards().add(newCard);
-        notifyObservers();
-    }
-
-
-    public void registerObserver(Observer observer) {
-        observers.add(observer);
-    }
-
-    public void notifyObservers() {
-        for (Observer observer : observers) {
-            observer.update();
-        }
     }
 
     public void markCurrentCardKnown() {
         if (!deck.getCards().isEmpty()) {
             deck.getCurrCard().setKnown(true);
-            notifyObservers();
         }
     }
 
     public void resetDeck() {
         deck.reset();
-        notifyObservers();
-    }
-
-    public void unregisterObserver(Observer observer) {
-        observers.remove(observer);
     }
 }

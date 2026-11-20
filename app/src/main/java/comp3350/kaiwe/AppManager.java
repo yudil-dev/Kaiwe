@@ -11,19 +11,16 @@ import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
 import comp3350.kaiwe.persistence.IUserPersistence;
 import comp3350.kaiwe.persistence.UserPersistenceFake;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.ITimerNotificationDisplay;
 import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
-import comp3350.kaiwe.objects.Deck;
-import comp3350.kaiwe.objects.FlashCard;
-import comp3350.kaiwe.persistence.IUserPersistence;
-import comp3350.kaiwe.persistence.UserPersistenceFake;
+
 import comp3350.kaiwe.presentation.CreateAccountController;
 import comp3350.kaiwe.presentation.CreateAccountFragment;
-import comp3350.kaiwe.presentation.DeckDisplayFragment;
 import comp3350.kaiwe.presentation.LoginController;
 import comp3350.kaiwe.presentation.LoginFragment;
 import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
@@ -73,6 +70,8 @@ public class AppManager extends Application {
                 loginManager.loginUser("admin", "admin");
             } catch (InvalidCredentialsException e){
                 System.out.println("Wrong password dumbass");
+            } catch (EmptyFieldsException e) {
+                throw new RuntimeException(e);
             }
 
 
@@ -169,6 +168,4 @@ public class AppManager extends Application {
         accountManager.setCreateAccountController(createAccountController);
         return createAccountController;
     }
-
-    public Deck getDeck() {return deck;}
 }

@@ -91,7 +91,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
                     .show();
         }
 
-        writer.registerObserver(this);
+        reader.getDeck().registerObserver(this);
 
         //Bind the activity elements with xml elements
         deckNameTextView = view.findViewById(R.id.deck_name);
@@ -116,7 +116,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     public void onDestroyView() {
         super.onDestroyView();
         if (writer != null) {
-            writer.unregisterObserver(this);
+            reader.getDeck().unregisterObserver(this);
         }
     }
 
@@ -239,6 +239,22 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             cardCounterTextView.setText("0 / 0");
         } else {
             updateDeck();
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (reader != null) {
+            update();
+        }
+    }
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden && reader != null) {
+            update();
         }
     }
 }

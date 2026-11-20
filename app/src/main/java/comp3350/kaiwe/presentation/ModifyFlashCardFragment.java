@@ -20,10 +20,13 @@ import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
+import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
 /**
  * ModifyCardFragment
@@ -53,7 +56,11 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
 
         // set instance vars
         this.appManager = (AppManager) requireContext().getApplicationContext();
-        this.deck = appManager.getDeck();
+        try {
+            this.deck = appManager.getCurrDeckReader().getDeck();
+        } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
+            throw new RuntimeException(e);
+        }
 
         if (getArguments() != null) {
             this.editingIndex = getArguments().getInt(EXTRA_CARD_INDEX, NO_CARD);
@@ -125,7 +132,7 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
                     } else {
                         deck.addCard(newFlashCard);
                     }
-                    this.appManager.updateDeckReader(newFlashCard);
+//                    this.appManager.updateDeckReader(newFlashCard);
                     if (editPrompt != null) editPrompt.setText("");
                     if (editAnswer != null) editAnswer.setText("");
                     if (getParentFragmentManager().getBackStackEntryCount() > 0) {
@@ -143,7 +150,7 @@ public class ModifyFlashCardFragment extends Fragment implements AdapterView.OnI
             delete.setOnClickListener(it -> {
                 if (editingIndex != NO_CARD && editingIndex < deck.getCards().size()) {
                     deck.removeCard(editingIndex);
-                    this.appManager.refreshDeckReader();
+//                    this.appManager.refreshDeckReader();
                     if (editPrompt != null) editPrompt.setText("");
                     if (editAnswer != null) editAnswer.setText("");
 
