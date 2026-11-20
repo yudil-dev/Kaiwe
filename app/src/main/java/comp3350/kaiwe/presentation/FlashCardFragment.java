@@ -126,6 +126,14 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
 
     public void setCardKnown(boolean isKnown) {
 
+        if (markKnownButton != null) {
+            if (isKnown) {
+                markKnownButton.setText(R.string.mark_unknown);
+            } else {
+                markKnownButton.setText(R.string.mark_known);
+            }
+        }
+
         View fragmentView = getView(); // Or view.findViewById(R.id.your_card_container_id)
 
         if (fragmentView != null) {

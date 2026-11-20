@@ -2,7 +2,11 @@ package comp3350.kaiwe.logic;
 
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.UsernameInUseException;
+import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.IUserPersistence;
 import comp3350.kaiwe.presentation.CreateAccountController;
 
@@ -39,6 +43,15 @@ public class AccountManager {
         }
 
         User createdUser = new User(username, password);
+        Deck defaultDeck = new Deck("My First Deck!");
+
+        try {
+            defaultDeck.addCard(new FlashCard("Welcome to Kaiwe!", "Tap Reveal Answer or add your own cards."));
+        } catch (EmptyPromptException | EmptyAnswerException e) {
+            throw new RuntimeException(e);
+        }
+
+        createdUser.addDeck(defaultDeck);
 
         persistence.saveUser(createdUser);
 

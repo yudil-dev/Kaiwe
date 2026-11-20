@@ -57,26 +57,12 @@ public class AppManager extends Application {
 
             pomodoroTimerManager = new PomodoroTimerManager();
 
-            /*
-                REMOVE THIS LATER ONCE USER LOGIN IS IMPLEMENTED
-                             |
-                             |
-                             |
-                             |
-                             \/
-            */
-
-            try {
-                loginManager.loginUser("admin", "admin");
-            } catch (InvalidCredentialsException e){
-                System.out.println("Wrong password dumbass");
-            } catch (EmptyFieldsException e) {
-                throw new RuntimeException(e);
-            }
-
-
         } catch ( InvalidDeckException exception) {
             this.initException = new InvalidAppManagerException();
+            throw new RuntimeException(
+                    "Fatal initialization error in AppManager during application startup.",
+                    exception
+            );
         }
     }
 
@@ -112,12 +98,8 @@ public class AppManager extends Application {
         return pomodoroTimerCreationController;
     }
 
-    public LoginManager getLoginManager() {
-        return loginManager;
-    }
-
-    public AccountManager getAccountManager() {
-        return accountManager;
+    public boolean isUserLoggedIn() {
+        return loginManager != null && loginManager.getUser() != null;
     }
 
     public DeckReader getCurrDeckReader() throws

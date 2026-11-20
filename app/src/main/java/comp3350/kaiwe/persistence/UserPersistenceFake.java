@@ -20,7 +20,6 @@ public class UserPersistenceFake implements IUserPersistence{
         deckPersistenceStub = new DeckPersistenceStub();
         admin.addDeck(deckPersistenceStub.load());
         admin.setCurrDeck(deckPersistenceStub.load());
-        stubUsers.put("default", new User("default", "default"));
 
         stubUsers.put(admin.getUsername(), admin);
     }

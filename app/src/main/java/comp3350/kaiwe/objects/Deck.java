@@ -32,11 +32,21 @@ public class Deck implements Observable {
     }
 
     public void removeCard(FlashCard fc) {
-        cards.remove(fc);
-        notifyObservers();
+        if (cards.remove(fc)) {
+            clampCurrCardIndex();
+            notifyObservers();
+        }
     }
 
     public FlashCard getCurrCard() {
+        if (cards.isEmpty()) {
+            return null;
+        }
+        if (currCardIndex >= cards.size()) {
+            currCardIndex = cards.size() - 1;
+        } else if (currCardIndex < 0) {
+            currCardIndex = 0;
+        }
         return cards.get(currCardIndex);
     }
     public int getCurrCardIndex() {
@@ -61,8 +71,11 @@ public class Deck implements Observable {
     }
 
     public void removeCard(int index) {
-        cards.remove(index);
-        notifyObservers();
+        if (index >= 0 && index < cards.size()) {
+            cards.remove(index);
+            clampCurrCardIndex();
+            notifyObservers();
+        }
     }
 
     public void incrementCurrCardIndex() {
@@ -84,8 +97,8 @@ public class Deck implements Observable {
 
     @Override
     public void registerObserver(Observer o) {
-        for (Observer observer : observers) {
-            observer.update();
+        if (o != null && !observers.contains(o)) {
+            observers.add(o);
         }
     }
 
@@ -98,5 +111,15 @@ public class Deck implements Observable {
     @Override
     public void unregisterObserver(Observer o) {
         observers.remove(o);
+    }
+
+    private void clampCurrCardIndex() {
+        if (cards.isEmpty()) {
+            currCardIndex = 0;
+        } else if (currCardIndex >= cards.size()) {
+            currCardIndex = cards.size() - 1;
+        } else if (currCardIndex < 0) {
+            currCardIndex = 0;
+        }
     }
 }

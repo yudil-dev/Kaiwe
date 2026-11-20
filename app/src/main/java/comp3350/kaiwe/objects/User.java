@@ -66,6 +66,9 @@ public class User {
 
     public void addDeck(Deck d) {
         decks.add(d);
+        if (currDeck == null) {
+            currDeck = d;
+        }
     }
 
     public void removeDeck(Deck d) {

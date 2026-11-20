@@ -21,11 +21,13 @@
     <string name="ButtonKnownText">Mark as Known</string>
     <string name="PracticePreviousButtonDesc">Button switches to the previous practice card</string>
     <string name="PracticeNextButtonDesc">Button switches to the next card to learn</string>
-    <string name="NoCardsRemaining">You have learned all the cards in this deck!</string>
+    <string name="NoCardsRemaining">No Cards in Deck!</string>
     <string name="DeckRestartButton">Restart\nDeck</string>
     <string name="login">Login</string>
     <string name="username">Username</string>
     <string name="password">Password</string>
     <string name="create_account">Create Account</string>
     <string name="back_to_login">Back to Login</string>
+    <string name="mark_known">Mark Known</string>
+    <string name="mark_unknown">Mark Unknown</string>
 </resources>
