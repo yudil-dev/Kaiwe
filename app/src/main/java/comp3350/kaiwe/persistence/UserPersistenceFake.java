@@ -11,6 +11,7 @@ import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
 
 public class UserPersistenceFake implements IUserPersistence{
@@ -43,7 +44,7 @@ public class UserPersistenceFake implements IUserPersistence{
     }
 
     @Override
-    public User getByUsername(String username) {
+    public User getOneUser(String username) {
 
         User user = null;
 

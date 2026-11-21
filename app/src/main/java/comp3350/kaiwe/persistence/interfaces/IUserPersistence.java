@@ -21,7 +21,6 @@ public interface IUserPersistence {
     /**
      * Adds one User into the database.
      * @param user the user to add into the table.
-     * @throws SQLException if the running statement doesn't function properly.
      */
-    void addUser(User user) throws SQLException;
+    void saveUser(User user);
 }

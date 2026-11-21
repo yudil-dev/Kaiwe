@@ -114,7 +114,7 @@ public class Deck implements Observable {
         notifyObservers();
     }
 
-    public int getId() {
+    public int getID() {
         return id;
     }
 

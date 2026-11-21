@@ -38,7 +38,7 @@ public class DeckPersistenceStub implements IDeckPersistence {
         return result;
     }
 
-    public void addDeck(User currUser, Deck deck) {
+    public void saveDeck(User currUser, Deck deck) {
         // Stubs should provide a static loaded set of values each time.
         System.out.println("Deck successfully saved!");
     }

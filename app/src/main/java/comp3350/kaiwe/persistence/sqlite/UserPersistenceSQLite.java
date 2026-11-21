@@ -15,7 +15,7 @@ import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPersistence {
     final static String READ_QUERY = "select * from users where username=?";
-    final static String ADD_QUERY = "insert into users(name, password) values (?, ?)";
+    final static String ADD_QUERY = "insert into users(username, password) values (?, ?)";
 
     final private DeckPersistenceSQLite getDecks;
 
@@ -27,7 +27,8 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
     @Override
     public User getOneUser(String username) throws EmptyPromptException, EmptyAnswerException {
         SupportSQLiteDatabase db = getReadableDatabase();
-        Cursor cursor = db.query(READ_QUERY, null);
+        String[] parameters = {username};
+        Cursor cursor = db.query(READ_QUERY, parameters);
         User result = null;
 
         if(cursor.moveToNext()) {
@@ -46,7 +47,7 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
     }
 
     @Override
-    public void addUser(User user) {
+    public void saveUser(User user) {
         String[] parameters = new String[2];
         parameters[0] = user.getUsername();
         parameters[1] = user.getPassword();

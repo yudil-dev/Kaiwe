@@ -13,7 +13,9 @@ import org.junit.jupiter.api.Test;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.persistence.IUserPersistence;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 public class LoginManagerTest {
 
@@ -28,11 +30,11 @@ public class LoginManagerTest {
 
     @Test
     @DisplayName("Login a Valid User")
-    public void validUserLoginTest() {
+    public void validUserLoginTest() throws EmptyPromptException, EmptyAnswerException {
 
         //Arrange
         User expectedUser = new User("default", "default");
-        when(mockPersistence.getByUsername("default")).thenReturn(expectedUser);
+        when(mockPersistence.getOneUser("default")).thenReturn(expectedUser);
 
         //Act
         try {
@@ -41,18 +43,19 @@ public class LoginManagerTest {
         catch (InvalidCredentialsException e) {}
         catch (EmptyFieldsException e) {}
 
+
         //Assert
         assertEquals(expectedUser, manager.getUser());
     }
 
     @Test
     @DisplayName("Non-Existent User Login Test ")
-    public void nonExistentUserLoginTest() {
+    public void nonExistentUserLoginTest() throws EmptyPromptException, EmptyAnswerException {
         //Arrange
         String nonExistentUsername = "aaaa";
         String nonExistentUserPassword = "aaaa";
 
-        when(mockPersistence.getByUsername(nonExistentUsername)).thenReturn(null);
+        when(mockPersistence.getOneUser(nonExistentUsername)).thenReturn(null);
 
         //Assert
         assertThrows(
@@ -63,10 +66,10 @@ public class LoginManagerTest {
 
     @Test
     @DisplayName("Invalid Credentials Login Test")
-    public void invalidCredentialsLoginTest() {
+    public void invalidCredentialsLoginTest() throws EmptyPromptException, EmptyAnswerException {
         //Arrange
         User expectedUser = new User("default", "default");
-        when(mockPersistence.getByUsername("default")).thenReturn(expectedUser);
+        when(mockPersistence.getOneUser("default")).thenReturn(expectedUser);
 
         //Assert
         assertThrows(

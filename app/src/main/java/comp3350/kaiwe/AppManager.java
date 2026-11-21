@@ -2,7 +2,6 @@ package comp3350.kaiwe;
 
 import android.app.Application;
 
-import java.util.List;
 import java.util.Set;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
@@ -20,13 +19,13 @@ import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.persistence.IUserPersistence;
-import comp3350.kaiwe.persistence.UserPersistenceFake;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
+import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
+import comp3350.kaiwe.persistence.sqlite.UserPersistenceSQLite;
 import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
 
 import comp3350.kaiwe.presentation.CreateAccountController;
@@ -34,16 +33,15 @@ import comp3350.kaiwe.presentation.CreateAccountFragment;
 import comp3350.kaiwe.presentation.LoginController;
 import comp3350.kaiwe.presentation.LoginFragment;
 
-import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
-
 /**
  * Global application class serving as the single point of initialization
  * and service locator for application-wide dependencies and business managers.
  */
 public class AppManager extends Application {
 
-    private IFlashCardPersistence flashcardPersistence;
     private IUserPersistence userPersistence;
+    private IDeckPersistence deckPersistence;
+    private IFlashCardPersistence flashcardPersistence;
     private LoginManager loginManager;
     private AccountManager accountManager;
     private InvalidAppManagerException initException;
@@ -56,18 +54,11 @@ public class AppManager extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        try {
-            userPersistence = new UserPersistenceFake();
-            flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
-            loginManager = new LoginManager(userPersistence);
-            accountManager = new AccountManager(userPersistence);
-        } catch (InvalidDeckException | EmptyPromptException | EmptyAnswerException exception) {
-            this.initException = new InvalidAppManagerException();
-            throw new RuntimeException(
-                    "Fatal initialization error in AppManager during application startup.",
-                    exception
-            );
-        }
+        flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
+        deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
+        userPersistence = new UserPersistenceSQLite(getApplicationContext());
+        loginManager = new LoginManager(userPersistence);
+        accountManager = new AccountManager(userPersistence, deckPersistence, flashcardPersistence);
     }
 
     /**

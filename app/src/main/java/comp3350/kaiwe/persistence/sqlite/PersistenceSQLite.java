@@ -14,28 +14,29 @@ import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory;
  */
 public abstract class PersistenceSQLite {
     private static final String DB_NAME = "kaiwe.db;";
-    private static final int DB_REV = 1;
+    private static final int DB_REV = 3;
 
     private static final String CREATE_USERS_TABLE=
-    "create table if not exists users(" +
-        "name varchar(255) not null unique," +
+    "create table users(" +
+        "username varchar(255) not null unique," +
         "password varchar(255) not null" +
     ");";
     private static final String CREATE_DECKS_TABLE=
-    "create table if not exists decks(" +
-        "name varchar(255) not null unique," +
+    "create table decks(" +
+        "id integer primary key," +
+        "name varchar(255) not null," +
         "owner varchar(255) not null," +
-        "foreign key (owner) references users(name)" +
-            "on delete cascade" +
+        "foreign key (owner) references users(username)" +
+            " on delete cascade" +
     ");";
     private static final String CREATE_CARDS_TABLE=
-    "create table if not exists cards(" +
-        "id serial not null unique," +
+    "create table cards(" +
+        "id integer primary key," +
         "prompt varchar(255) not null," +
         "answer varchar(255) not null," +
-        "deck varchar(255) not null," +
-        "foreign key (deck) references decks(name)" +
-            "on delete cascade" +
+        "deck_id integer not null," +
+        "foreign key (deck_id) references decks(id)" +
+            " on delete cascade" +
     ");";
 
     private final SupportSQLiteOpenHelper helper;

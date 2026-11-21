@@ -15,7 +15,8 @@ import org.junit.jupiter.api.Test;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.UsernameInUseException;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.persistence.IUserPersistence;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 public class AccountManagerTest {
 
@@ -23,8 +24,9 @@ public class AccountManagerTest {
     @DisplayName("Valid Account Creation")
     public void validAccountCreationTest() {
 
-        IUserPersistence persistence = mock(IUserPersistence.class);
-        AccountManager manager = new AccountManager(persistence);
+        IUserPersistence userPersistence = mock(IUserPersistence.class);
+        IDeckPersistence deckPersistence = mock(IDeckPersistence.class);
+        AccountManager manager = new AccountManager(userPersistence, deckPersistence);
         String username = "default";
         String password = "default";
 

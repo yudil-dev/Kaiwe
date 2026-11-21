@@ -7,15 +7,21 @@ import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.persistence.IUserPersistence;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 import comp3350.kaiwe.presentation.CreateAccountController;
 
 public class AccountManager {
-    IUserPersistence persistence;
+    IFlashCardPersistence flashcardPersistence;
+    IDeckPersistence deckPersistence;
+    IUserPersistence userPersistence;
     CreateAccountController createAccountController;
 
-    public AccountManager(IUserPersistence persistence) {
-        this.persistence = persistence;
+    public AccountManager(IUserPersistence userPersistence, IDeckPersistence deckPersistence, IFlashCardPersistence flashcardPersistence) {
+        this.flashcardPersistence = flashcardPersistence;
+        this.userPersistence = userPersistence;
+        this.deckPersistence = deckPersistence;
     }
 
     /**
@@ -26,7 +32,7 @@ public class AccountManager {
     }
 
     public User createAccount(String username, String password)
-            throws EmptyFieldsException, UsernameInUseException {
+            throws EmptyFieldsException, UsernameInUseException, EmptyPromptException, EmptyAnswerException {
 
         if (
                 username == null || username.trim().isEmpty() ||
@@ -38,22 +44,28 @@ public class AccountManager {
 
         username = username.toLowerCase();
 
-        if (persistence.getByUsername(username) != null) {
+        User existingUser = userPersistence.getOneUser(username);
+        if (existingUser != null) {
             throw new UsernameInUseException();
         }
 
         User createdUser = new User(username, password);
         Deck defaultDeck = new Deck("My First Deck!");
+        createdUser.addDeck(defaultDeck);
 
+        FlashCard defaultFC;
         try {
-            defaultDeck.addCard(new FlashCard("Welcome to Kaiwe!", "Tap Reveal Answer or add your own cards.", 0));
+            defaultFC = new FlashCard("Welcome to Kaiwe!", "Tap Reveal Answer or add your own cards.", 0);
+            defaultDeck.addCard(defaultFC);
         } catch (EmptyPromptException | EmptyAnswerException e) {
             throw new RuntimeException(e);
         }
 
-        createdUser.addDeck(defaultDeck);
 
-        persistence.saveUser(createdUser);
+        userPersistence.saveUser(createdUser);
+        deckPersistence.saveDeck(createdUser, defaultDeck);
+        flashcardPersistence.addFlashCard(defaultDeck, defaultFC);
+
 
         return createdUser;
     }

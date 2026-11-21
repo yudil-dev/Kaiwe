@@ -11,12 +11,12 @@ public interface IFlashCardPersistence {
     /**
      * Retrieves all cards that belong to one deck
      *
-     * @param deckName name of the deck to retrieve cards from
+     * @param deckID identifier of the deck to retrieve cards from
      * @return list of all cards inside the specified deck
      * @throws EmptyPromptException if a returned card has an empty prompt.
      * @throws EmptyAnswerException if a returned card has an empty answer.
      */
-    List<FlashCard> getCardsFromDeck(String deckName) throws EmptyPromptException, EmptyAnswerException;
+    List<FlashCard> getCardsFromDeck(int deckID) throws EmptyPromptException, EmptyAnswerException;
 
     /**
      * Deletes one flash card from the database.

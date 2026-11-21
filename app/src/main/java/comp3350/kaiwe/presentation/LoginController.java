@@ -7,6 +7,8 @@ import android.widget.Button;
 import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
 /**
  * LoginController class
@@ -39,6 +41,8 @@ public class LoginController {
                     loginFragment.showMessage("Invalid Credentials! Try again");
                 } catch (EmptyFieldsException e) {
                     loginFragment.showMessage("Username or password cannot be empty!");
+                } catch (EmptyPromptException | EmptyAnswerException e) {
+                    throw new RuntimeException(e);
                 }
             }
         });

@@ -34,11 +34,12 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
         final List<Deck> result = new ArrayList<>();
 
         while (cursor.moveToNext()) {
-            String name = cursor.getString(0);
+            int id = cursor.getInt(0);
+            String name = cursor.getString(1);
 
             Deck curr = new Deck(name);
 
-            List<FlashCard> allCards = getCards.getCardsFromDeck(name);
+            List<FlashCard> allCards = getCards.getCardsFromDeck(id);
             for(int i = 0; i < allCards.size() ; i++) {
                 curr.addCard(allCards.get(i));
             }
@@ -50,7 +51,7 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
     }
 
     @Override
-    public void addDeck(User currUser, Deck deck) {
+    public void saveDeck(User currUser, Deck deck) {
         String[] parameters = new String[2];
         parameters[0] = deck.getName();
         parameters[1] = currUser.getUsername();

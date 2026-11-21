@@ -19,8 +19,8 @@ import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
  * Responsible for interactions with the flashcard table in the database.
  */
 public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFlashCardPersistence {
-    final static String READ_QUERY = "select * from cards where deck=?";
-    final static String ADD_QUERY = "insert into cards(prompt, answer, deck) values (?, ?, ?)";
+    final static String READ_QUERY = "select * from cards where deck_id=?";
+    final static String ADD_QUERY = "insert into cards(prompt, answer, deck_id) values (?, ?, ?)";
     final static String UPDATE_QUERY = "update cards set (prompt, answer) = (?, ?) where id =?";
     final static String DELETE_QUERY = "delete from cards where id=?";
 
@@ -29,10 +29,13 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
     }
 
     @Override
-    public List<FlashCard> getCardsFromDeck(String deckName) throws EmptyPromptException, EmptyAnswerException {
+    public List<FlashCard> getCardsFromDeck(int deckID) throws EmptyPromptException, EmptyAnswerException {
 
         SupportSQLiteDatabase db = getReadableDatabase();
-        Cursor cursor = db.query(READ_QUERY, null);
+
+        String[] parameters = {Integer.toString(deckID)};
+
+        Cursor cursor = db.query(READ_QUERY, parameters);
         final List<FlashCard> result = new ArrayList<>();
 
         while (cursor.moveToNext()) {
@@ -72,7 +75,7 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
         final String[] parameters = new String[3];
         parameters[0] = fc.getPrompt();
         parameters[1] = fc.getAnswer();
-        parameters[2] = currDeck.getName();
+        parameters[2] = Integer.toString(currDeck.getID());
 
         exec(ADD_QUERY, parameters);
     }

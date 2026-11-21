@@ -6,6 +6,8 @@ import android.widget.Button;
 import comp3350.kaiwe.logic.AccountManager;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.UsernameInUseException;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
 /**
  * CreateAccountController class
@@ -38,6 +40,9 @@ public class CreateAccountController {
                     createAccountFragment.showMessage("Username already in use!");
                 } catch (EmptyFieldsException e) {
                     createAccountFragment.showMessage("Username or password cannot be empty!");
+                } catch (EmptyPromptException | EmptyAnswerException e) {
+                    // Empty cards should not be persisted; There's been a fatal error.
+                    throw new RuntimeException(e);
                 }
             }
         });
