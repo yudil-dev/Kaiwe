@@ -5,7 +5,7 @@ package comp3350.kaiwe.presentation;
  * An interface for notifying about pomodoro session changes
  */
 
-public interface ITimerNotificationDisplay {
+public interface ITimerAlertDisplay {
 
     void periodComplete(boolean onWorkPeriod);
     void sessionComplete();

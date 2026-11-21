@@ -11,12 +11,12 @@ import comp3350.kaiwe.R;
  * to the user when Pomodoro periods/sessions are changed
  */
 
-public class PomodoroNotificationDisplay implements ITimerNotificationDisplay {
+public class PomodoroAlertDisplay implements ITimerAlertDisplay {
 
     private Context mainContext;
     private AlertDialog currentDialog;
 
-    public PomodoroNotificationDisplay(Context mainContext) {
+    public PomodoroAlertDisplay(Context mainContext) {
         this.mainContext = mainContext;
     }
 

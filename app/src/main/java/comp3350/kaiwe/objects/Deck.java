@@ -32,9 +32,23 @@ public class Deck implements Observable {
     }
 
     public void removeCard(FlashCard fc) {
-        if (cards.remove(fc)) {
-            clampCurrCardIndex();
-            notifyObservers();
+        cards.remove(fc);
+        adjustIndexPostRemoval();
+    }
+
+    public void removeCard(int index) {
+        cards.remove(index);
+        adjustIndexPostRemoval();
+    }
+
+    /**
+     * Adjusts the current card index after a card is removed.
+     */
+    private void adjustIndexPostRemoval() {
+        if (cards.isEmpty()) {
+            currCardIndex = 0;
+        } else if (currCardIndex >= cards.size()) {
+            currCardIndex = cards.size() - 1;
         }
     }
 
@@ -49,13 +63,15 @@ public class Deck implements Observable {
         }
         return cards.get(currCardIndex);
     }
+
+    public FlashCard getCard(int index) { return cards.get(index); }
+
     public int getCurrCardIndex() {
         return currCardIndex;
     }
     public int getTotalCardCount() {
         return cards.size();
     }
-
 
     public String getName() {return name;}
     public List<FlashCard> getCards() {return cards;}
@@ -68,14 +84,6 @@ public class Deck implements Observable {
     public void updateCard(int index, FlashCard fc) {
         cards.set(index, fc);
         notifyObservers();
-    }
-
-    public void removeCard(int index) {
-        if (index >= 0 && index < cards.size()) {
-            cards.remove(index);
-            clampCurrCardIndex();
-            notifyObservers();
-        }
     }
 
     public void incrementCurrCardIndex() {
@@ -111,15 +119,5 @@ public class Deck implements Observable {
     @Override
     public void unregisterObserver(Observer o) {
         observers.remove(o);
-    }
-
-    private void clampCurrCardIndex() {
-        if (cards.isEmpty()) {
-            currCardIndex = 0;
-        } else if (currCardIndex >= cards.size()) {
-            currCardIndex = cards.size() - 1;
-        } else if (currCardIndex < 0) {
-            currCardIndex = 0;
-        }
     }
 }

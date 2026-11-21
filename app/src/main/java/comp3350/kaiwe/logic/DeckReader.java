@@ -77,4 +77,6 @@ public class DeckReader {
         return this.deck;
     }
 
+    public FlashCard getCard(int index) { return this.deck.getCard(index); }
+
 }

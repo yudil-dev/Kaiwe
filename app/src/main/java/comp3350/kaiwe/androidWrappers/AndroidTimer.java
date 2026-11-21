@@ -1,26 +1,26 @@
-package comp3350.kaiwe.objects;
+package comp3350.kaiwe.androidWrappers;
 
 import android.os.CountDownTimer;
+
+import comp3350.kaiwe.objects.Timeable;
 
 /**
  * An implementation of the CountDownTimer object
  * containing timeable characteristics
  */
 
-public class DecrementingTimer implements Timeable {
+public class AndroidTimer implements Timeable {
 
     private final CountDownTimer timer;
 
-    public DecrementingTimer(CountDownTimer timer) {
+    public AndroidTimer(CountDownTimer timer) {
         this.timer = timer;
     }
 
-    @Override
     public void start() {
         this.timer.start();
     }
 
-    @Override
     public void cancel() {
         this.timer.cancel();
     }
