@@ -71,7 +71,7 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
     }
 
     @Override
-    public void addFlashCard(Deck currDeck, FlashCard fc) {
+    public void saveFlashCard(Deck currDeck, FlashCard fc) {
         final String[] parameters = new String[3];
         parameters[0] = fc.getPrompt();
         parameters[1] = fc.getAnswer();

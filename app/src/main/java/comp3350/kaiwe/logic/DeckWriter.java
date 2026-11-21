@@ -4,7 +4,6 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
 /**
@@ -30,6 +29,7 @@ public class DeckWriter {
     public void addCard(String prompt, String answer, int id) throws EmptyPromptException, EmptyAnswerException {
         FlashCard newCard = new FlashCard(prompt, answer, id);
         deck.getCards().add(newCard);
+        persistence.saveFlashCard(deck, newCard);
     }
 
     /**
@@ -43,6 +43,7 @@ public class DeckWriter {
         int id = deck.getCard(editingIndex).getID();
         FlashCard newCard = new FlashCard(prompt, answer, id);
         deck.updateCard(editingIndex, newCard);
+        persistence.updateFlashCard(newCard);
     }
 
     /**
@@ -52,6 +53,7 @@ public class DeckWriter {
     public void removeCard(int index) {
         FlashCard toRemove = deck.getCard(index);
         deck.removeCard(index);
+        persistence.deleteFlashCard(toRemove);
     }
 
 

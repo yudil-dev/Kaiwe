@@ -64,7 +64,7 @@ public class AccountManager {
 
         userPersistence.saveUser(createdUser);
         deckPersistence.saveDeck(createdUser, defaultDeck);
-        flashcardPersistence.addFlashCard(defaultDeck, defaultFC);
+        flashcardPersistence.saveFlashCard(defaultDeck, defaultFC);
 
 
         return createdUser;
