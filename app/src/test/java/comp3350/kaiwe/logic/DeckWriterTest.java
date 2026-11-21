@@ -9,6 +9,7 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -29,21 +30,21 @@ public class DeckWriterTest {
         this.deck = new Deck("Testing Deck");
 
         try {
-            this.deck.addCard(new FlashCard("Prompt 1", "Answer 1"));
-            this.deck.addCard(new FlashCard("Prompt 2", "Answer 2"));
-            this.deck.addCard(new FlashCard("Prompt 3", "Answer 3"));
+            this.deck.addCard(new FlashCard("Prompt 1", "Answer 1", 1));
+            this.deck.addCard(new FlashCard("Prompt 2", "Answer 2", 2));
+            this.deck.addCard(new FlashCard("Prompt 3", "Answer 3", 3));
         } catch (Exception e) {
 
         }
 
-        this.writer = new DeckWriter(this.deck);
+        this.writer = new DeckWriter(this.deck, mock(IFlashCardPersistence.class));
     }
 
     @Test
     @DisplayName("Adding a card to a deck fails when the card has an empty prompt.")
     public void addCardPromptFail() {
         assertThrows(EmptyPromptException.class, () ->
-                writer.addCard("", "Answer")
+                writer.addCard("", "Answer", 4)
         );
     }
 
@@ -51,7 +52,7 @@ public class DeckWriterTest {
     @DisplayName("Adding a card to a deck fails when the card has an empty answer.")
     public void addCardAnswerFail() {
         assertThrows(EmptyAnswerException.class, () ->
-                writer.addCard("Prompt", "")
+                writer.addCard("Prompt", "", 4)
         );
     }
 
@@ -62,7 +63,7 @@ public class DeckWriterTest {
         Observer observer = mock(Observer.class);
         writer.registerObserver(observer);
 
-        writer.addCard("What is the Answer to Life, the Universe, and Everything?", "Forty-Two");
+        writer.addCard("What is the Answer to Life, the Universe, and Everything?", "Forty-Two", 4);
         assertEquals(4, deck.getTotalCardCount());
         verify(observer, times(1)).update();
     }

@@ -15,7 +15,9 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
+import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
 import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
 
 import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
@@ -28,6 +30,7 @@ import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 public class AppManager extends Application {
 
     private IDeckPersistence deckPersistence;
+    private IFlashCardPersistence flashcardPersistence;
     private List<Deck> decks;
     private Deck currentDeck;
 
@@ -45,6 +48,8 @@ public class AppManager extends Application {
         super.onCreate();
         try {
             deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
+            flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
+
             decks = deckPersistence.getDecksForUser("test");
             if (decks == null || decks.isEmpty()) {
                 decks = new java.util.ArrayList<>();
@@ -53,7 +58,7 @@ public class AppManager extends Application {
             currentDeck = decks.get(0);
 
             deckReader = new DeckReader(currentDeck);
-            deckWriter = new DeckWriter(currentDeck);
+            deckWriter = new DeckWriter(currentDeck, flashcardPersistence);
 
         } catch (EmptyAnswerException | EmptyPromptException e) {
             throw new RuntimeException("AppManager initialization failed", e);
@@ -87,7 +92,7 @@ public class AppManager extends Application {
         if (deck != null && decks.contains(deck)) {
             currentDeck = deck;
             deckReader = new DeckReader(currentDeck);
-            deckWriter = new DeckWriter(currentDeck);
+            deckWriter = new DeckWriter(currentDeck, flashcardPersistence);
         }
     }
 
