@@ -2,11 +2,10 @@ package comp3350.kaiwe;
 
 import android.app.Application;
 
-import java.util.List;
 import java.util.Set;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
-import comp3350.kaiwe.androidWrappers.AndroidTimerBuilder;
+import comp3350.kaiwe.utility.androidWrappers.AndroidTimerBuilder;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.AccountManager;
 import comp3350.kaiwe.logic.DeckReader;
@@ -25,10 +24,10 @@ import comp3350.kaiwe.persistence.UserPersistenceFake;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
 
-import comp3350.kaiwe.presentation.CreateAccountController;
-import comp3350.kaiwe.presentation.CreateAccountFragment;
-import comp3350.kaiwe.presentation.LoginController;
-import comp3350.kaiwe.presentation.LoginFragment;
+import comp3350.kaiwe.presentation.controller.CreateAccountController;
+import comp3350.kaiwe.presentation.model.CreateAccountFragment;
+import comp3350.kaiwe.presentation.controller.LoginController;
+import comp3350.kaiwe.presentation.model.LoginFragment;
 
 import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 

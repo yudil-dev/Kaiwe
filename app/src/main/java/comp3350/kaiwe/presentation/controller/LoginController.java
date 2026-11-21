@@ -1,4 +1,4 @@
-package comp3350.kaiwe.presentation;
+package comp3350.kaiwe.presentation.controller;
 
 
 import android.view.View;
@@ -7,6 +7,7 @@ import android.widget.Button;
 import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
+import comp3350.kaiwe.presentation.model.LoginFragment;
 
 /**
  * LoginController class

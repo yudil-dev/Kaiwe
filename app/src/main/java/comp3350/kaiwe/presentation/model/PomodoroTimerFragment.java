@@ -1,4 +1,4 @@
-package comp3350.kaiwe.presentation;
+package comp3350.kaiwe.presentation.model;
 
 import android.os.Bundle;
 
@@ -12,6 +12,8 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
+import comp3350.kaiwe.presentation.controller.PomodoroTimerRunningController;
 
 /**
  * PomodoroTimerFragment

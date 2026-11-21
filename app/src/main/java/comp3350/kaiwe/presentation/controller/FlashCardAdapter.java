@@ -1,4 +1,4 @@
-package comp3350.kaiwe.presentation;
+package comp3350.kaiwe.presentation.controller;
 
 import android.view.LayoutInflater;
 import android.view.View;

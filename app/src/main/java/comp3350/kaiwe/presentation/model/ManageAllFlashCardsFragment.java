@@ -1,4 +1,4 @@
-package comp3350.kaiwe.presentation;
+package comp3350.kaiwe.presentation.model;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -18,6 +18,9 @@ import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.presentation.controller.DeckSelector;
+import comp3350.kaiwe.presentation.controller.FlashCardAdapter;
+import comp3350.kaiwe.presentation.IDeckSelector;
 
 
 public class ManageAllFlashCardsFragment extends Fragment {

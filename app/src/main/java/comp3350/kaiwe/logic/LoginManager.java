@@ -4,7 +4,7 @@ import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.IUserPersistence;
-import comp3350.kaiwe.presentation.LoginController;
+import comp3350.kaiwe.presentation.controller.LoginController;
 
 public class LoginManager {
 

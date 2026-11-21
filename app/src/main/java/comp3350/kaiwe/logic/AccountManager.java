@@ -8,7 +8,7 @@ import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.IUserPersistence;
-import comp3350.kaiwe.presentation.CreateAccountController;
+import comp3350.kaiwe.presentation.controller.CreateAccountController;
 
 public class AccountManager {
     IUserPersistence persistence;
