@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 
 public class MainActivity extends AppCompatActivity {
@@ -24,9 +25,12 @@ public class MainActivity extends AppCompatActivity {
         DeckDisplayFragment deckDisplayFragment = new DeckDisplayFragment();
 
         // Set up navigation bar and different tabs
-        createCardFragment = new CreateCardFragment();
+        createCardFragment = new ManageAllFlashCardsFragment();
         practiceFragment = deckDisplayFragment;
-        pomodoroTimerFragment = new PomodoroTimerFragment();
+
+        PomodoroTimerFragment timerFragment = new PomodoroTimerFragment();
+        pomodoroTimerFragment = timerFragment;
+        ((AppManager) getApplicationContext()).setPomodoroTimerManager(timerFragment);
 
         getSupportFragmentManager()
                 .beginTransaction()
@@ -71,6 +75,10 @@ public class MainActivity extends AppCompatActivity {
                 selected = pomodoroTimerFragment;
             } else {
                 return false;
+            }
+
+            if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+                getSupportFragmentManager().popBackStackImmediate(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE);
             }
 
             if (selected == activeFragment) {

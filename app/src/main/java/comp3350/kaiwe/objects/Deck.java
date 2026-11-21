@@ -26,11 +26,31 @@ public class Deck {
 
     public void removeCard(FlashCard fc) {
         cards.remove(fc);
+        adjustIndexPostRemoval();
+    }
+
+    public void removeCard(int index) {
+        cards.remove(index);
+        adjustIndexPostRemoval();
+    }
+
+    /**
+     * Adjusts the current card index after a card is removed.
+     */
+    private void adjustIndexPostRemoval() {
+        if (cards.isEmpty()) {
+            currCardIndex = 0;
+        } else if (currCardIndex >= cards.size()) {
+            currCardIndex = cards.size() - 1;
+        }
     }
 
     public FlashCard getCurrCard() {
         return cards.get(currCardIndex);
     }
+
+    public FlashCard getCard(int index) { return cards.get(index); }
+
     public int getCurrCardIndex() {
         return currCardIndex;
     }
@@ -38,11 +58,12 @@ public class Deck {
         return cards.size();
     }
 
-
     public String getName() {return name;}
     public List<FlashCard> getCards() {return cards;}
 
     public void setName(String name) {this.name = name;}
+
+    public void updateCard(int index, FlashCard fc) { cards.set(index, fc); }
 
     public void incrementCurrCardIndex() {
         currCardIndex++;

@@ -20,17 +20,20 @@ public class PomodoroTimer {
     private int breakLengthMinutes;
     private int workLengthMinutes;
     private Timeable currTimer;
+    private long currMinutesLeft;
+    private long currSecondsLeft;
     private int sessionsToComplete;
     private boolean onWorkPeriod;
 
     public PomodoroTimer(int workLengthMinutes, int breakLengthMinutes, int numSessions) {
 
-        if (breakLengthMinutes < 1 || workLengthMinutes < 1) {
-            throw new InvalidPeriodLengthException("Length of break or work periods must be greater than 0.");
+        if (breakLengthMinutes < minPeriodMinutes || breakLengthMinutes > maxPeriodMinutes ||
+                workLengthMinutes < minPeriodMinutes || workLengthMinutes > maxPeriodMinutes) {
+            throw new InvalidPeriodLengthException("Length of break or work periods must fall within " + minPeriodMinutes + " and " + maxPeriodMinutes + ".");
         }
 
-        if (numSessions < 1) {
-            throw new InvalidSessionNumberException("Amount of sessions must be greater than 0.");
+        if (numSessions < 1 || numSessions > maxNumSessions) {
+            throw new InvalidSessionNumberException("Amount of sessions must fall within 0 and " + maxNumSessions + ".");
         }
 
         this.breakLengthMinutes = breakLengthMinutes;
@@ -38,6 +41,8 @@ public class PomodoroTimer {
         this.currTimer = null;
         this.sessionsToComplete = numSessions;
         this.onWorkPeriod = false;
+        this.currMinutesLeft = 0;
+        this.currSecondsLeft = 0;
     }
 
     public static int getMaxPeriodMinutes() {
@@ -62,6 +67,14 @@ public class PomodoroTimer {
 
     public int getWorkLengthMinutes() {
         return this.workLengthMinutes;
+    }
+
+    public long getCurrMinutesLeft() {
+        return this.currMinutesLeft;
+    }
+
+    public long getCurrSecondsLeft() {
+        return this.currSecondsLeft;
     }
 
     /**
@@ -112,5 +125,10 @@ public class PomodoroTimer {
             throw new InvalidTimerOperationException("Timer cannot be resumed if it has not been started.");
         }
         this.currTimer.start();
+    }
+
+    public void updateCurrTimeRemaining(long minutes, long seconds) {
+        this.currMinutesLeft = minutes;
+        this.currSecondsLeft = seconds;
     }
 }
