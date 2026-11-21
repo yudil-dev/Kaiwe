@@ -37,7 +37,7 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
 
             List<Deck> allDecks = getDecks.getDecksForUser(username);
             for(int i = 0; i < allDecks.size() ; i++) {
-                result.getDecks().add(allDecks.get(i));
+                result.addDeck(allDecks.get(i));
             }
 
         }

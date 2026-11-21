@@ -1,5 +1,6 @@
 package comp3350.kaiwe.presentation;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,7 +16,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
 
 public class ManageAllFlashCardsFragment extends Fragment {
@@ -33,12 +36,33 @@ public class ManageAllFlashCardsFragment extends Fragment {
         return inflater.inflate(R.layout.fragment_flashcard_manager, container, false);
     }
 
+    @SuppressLint("SetTextI18n")
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
         this.appManager = (AppManager) requireContext().getApplicationContext();
-        this.deck = appManager.getDeckReader().getDeck();
+        try {
+            this.deck = appManager.getCurrDeckReader().getDeck();
+        } catch (UserNotLoggedInException e) {
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No User Logged In!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No User Logged In!", e);
+                    })
+                    .show();
+        } catch (UserDeckNotSelectedException e) {
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No Deck Selected!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No Deck has been selected!", e);
+                    })
+                    .show();
+        }
 
         deckTitleButton = view.findViewById(R.id.textView2);
         if (deckTitleButton != null && deck != null) {
@@ -46,7 +70,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
             deckTitleButton.setOnClickListener(v -> {
                 IDeckSelector deckSelector = new DeckSelector();
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
-                    this.deck = appManager.getDeckReader().getDeck();
+                    this.deck = appManager.getCurrDeckReader().getDeck();
                     if (deckTitleButton != null && deck != null) {
                         deckTitleButton.setText(deck.getName() + " ▾");
                     }
@@ -90,7 +114,11 @@ public class ManageAllFlashCardsFragment extends Fragment {
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
         if (!hidden && appManager != null) {
-            this.deck = appManager.getDeckReader().getDeck();
+            try {
+                this.deck = appManager.getCurrDeckReader().getDeck();
+            } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
+                throw new RuntimeException(e);
+            }
             if (deckTitleButton != null && deck != null) {
                 deckTitleButton.setText(deck.getName() + " ▾");
             }
@@ -104,7 +132,11 @@ public class ManageAllFlashCardsFragment extends Fragment {
     public void onResume() {
         super.onResume();
         if (appManager != null) {
-            this.deck = appManager.getDeckReader().getDeck();
+            try {
+                this.deck = appManager.getCurrDeckReader().getDeck();
+            } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
+                throw new RuntimeException(e);
+            }
             if (deckTitleButton != null && deck != null) {
                 deckTitleButton.setText(deck.getName() + " ▾");
             }

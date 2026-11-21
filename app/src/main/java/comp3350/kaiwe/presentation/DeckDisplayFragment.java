@@ -21,10 +21,12 @@ import android.widget.Toast;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.Observer.Observer;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.DeckReader;
 import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
 /**
  * DeckDisplayFragment
@@ -37,7 +39,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     private DeckWriter writer;
     private AppManager appManager;
 
-    private Button deckNameButton;
+    private TextView deckNameTextView;
     private ImageButton nextButton;
     private ImageButton previousButton;
     private Button resetDeckButton;
@@ -64,33 +66,36 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             return;
         }
 
-        reader = appManager.getDeckReader();
-        writer = appManager.getDeckWriter();
-        writer.registerObserver(this);
+        try {
+            reader = appManager.getCurrDeckReader();
+            writer = appManager.getCurrDeckWriter();
+        } catch (UserNotLoggedInException e) {
+            //If user somehow gets pasts the login screen and into the app, without logging in, app crashes
+
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No User Logged In!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No User Logged In!", e);
+                    })
+                    .show();
+        } catch (UserDeckNotSelectedException e) {
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No Deck Selected!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No Deck has been selected!", e);
+                    })
+                    .show();
+        }
+
+        reader.getDeck().registerObserver(this);
 
         //Bind the activity elements with xml elements
-        deckNameButton = view.findViewById(R.id.deck_name);
-        if (deckNameButton != null) {
-            deckNameButton.setText(reader.getDeckName() + " ▾");
-            deckNameButton.setOnClickListener(v -> {
-                IDeckSelector deckSelector = new DeckSelector();
-                deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
-                    reader = appManager.getDeckReader();
-                    if (writer != null) {
-                        writer.unregisterObserver(this);
-                    }
-                    writer = appManager.getDeckWriter();
-                    writer.registerObserver(this);
-
-                    if (deckNameButton != null) {
-                        deckNameButton.setText(reader.getDeckName() + " ▾");
-                    }
-                    updateCardCounter();
-                    update();
-                    notifyFragmentCardChanged();
-                });
-            });
-        }
+        deckNameTextView = view.findViewById(R.id.deck_name);
+        deckNameTextView.setText(reader.getDeckName());
 
         cardCounterTextView = view.findViewById(R.id.card_counter);
         updateCardCounter();
@@ -111,48 +116,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     public void onDestroyView() {
         super.onDestroyView();
         if (writer != null) {
-            writer.unregisterObserver(this);
-        }
-    }
-
-    /**
-     * Synchronizes the practice view's reader and writer with the currently active deck
-     * when navigating back to the practice tab via bottom navigation.
-     */
-    @Override
-    public void onHiddenChanged(boolean hidden) {
-        super.onHiddenChanged(hidden);
-        if (!hidden && appManager != null) {
-            if (writer != null) {
-                writer.unregisterObserver(this);
-            }
-            reader = appManager.getDeckReader();
-            writer = appManager.getDeckWriter();
-            writer.registerObserver(this);
-            if (deckNameButton != null) {
-                deckNameButton.setText(reader.getDeckName() + " ▾");
-            }
-            updateCardCounter();
-            update();
-            notifyFragmentCardChanged();
-        }
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        if (appManager != null) {
-            if (writer != null) {
-                writer.unregisterObserver(this);
-            }
-            reader = appManager.getDeckReader();
-            writer = appManager.getDeckWriter();
-            writer.registerObserver(this);
-            if (deckNameButton != null) {
-                deckNameButton.setText(reader.getDeckName() + " ▾");
-            }
-            updateCardCounter();
-            update();
+            reader.getDeck().unregisterObserver(this);
         }
     }
 
@@ -275,6 +239,22 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             cardCounterTextView.setText("0 / 0");
         } else {
             updateDeck();
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (reader != null) {
+            update();
+        }
+    }
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden && reader != null) {
+            update();
         }
     }
 }

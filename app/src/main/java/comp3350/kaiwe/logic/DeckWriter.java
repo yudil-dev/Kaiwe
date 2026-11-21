@@ -1,10 +1,5 @@
 package comp3350.kaiwe.logic;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import comp3350.kaiwe.Observer.Observable;
-import comp3350.kaiwe.Observer.Observer;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
@@ -15,14 +10,12 @@ import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 /**
  * Logic for manipulating flash cards inside of decks.
  */
-public class DeckWriter implements Observable {
+public class DeckWriter {
 
     private final Deck deck;
     private IFlashCardPersistence persistence;
-    private final List<Observer> observers;
 
     public DeckWriter(final Deck deck, IFlashCardPersistence persistence) {
-        observers = new ArrayList<>();
         this.persistence = persistence;
         this.deck = deck;
     }
@@ -37,8 +30,6 @@ public class DeckWriter implements Observable {
     public void addCard(String prompt, String answer, int id) throws EmptyPromptException, EmptyAnswerException {
         FlashCard newCard = new FlashCard(prompt, answer, id);
         deck.getCards().add(newCard);
-        persistence.addFlashCard(deck, newCard);
-        notifyObservers();
     }
 
     /**
@@ -52,8 +43,6 @@ public class DeckWriter implements Observable {
         int id = deck.getCard(editingIndex).getID();
         FlashCard newCard = new FlashCard(prompt, answer, id);
         deck.updateCard(editingIndex, newCard);
-        persistence.updateFlashCard(newCard);
-        notifyObservers();
     }
 
     /**
@@ -63,33 +52,16 @@ public class DeckWriter implements Observable {
     public void removeCard(int index) {
         FlashCard toRemove = deck.getCard(index);
         deck.removeCard(index);
-        persistence.deleteFlashCard(toRemove);
-        notifyObservers();
     }
 
-    public void registerObserver(Observer observer) {
-        observers.add(observer);
-    }
-
-    public void notifyObservers() {
-        for (Observer observer : observers) {
-            observer.update();
-        }
-    }
 
     public void markCurrentCardKnown() {
         if (!deck.getCards().isEmpty()) {
             deck.getCurrCard().setKnown(true);
-            notifyObservers();
         }
     }
 
     public void resetDeck() {
         deck.reset();
-        notifyObservers();
-    }
-
-    public void unregisterObserver(Observer observer) {
-        observers.remove(observer);
     }
 }

@@ -14,6 +14,8 @@ import androidx.fragment.app.Fragment;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
 
 /**
@@ -79,11 +81,30 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      */
     private void setupController() {
         AppManager appManager = (AppManager) requireActivity().getApplicationContext();
-        if (appManager.getDeckReader().getTotalCardCount() == 0 || appManager.getDeckReader().getCurrentCard() == null) {
-            displayNoCards();
-            return;
+        try {
+            controller = new FlashCardDisplayController(this, appManager.getCurrDeckReader().getCurrentCard());
+        } catch (UserNotLoggedInException e) {
+
+            //If user somehow gets pasts the login screen and into the app, without logging in, app crashes
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No User Logged In!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No User Logged In!", e);
+                    })
+                    .show();
+        } catch (UserDeckNotSelectedException e) {
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Error")
+                    .setMessage("No Deck Selected!")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        throw new RuntimeException("No Deck has been selected!", e);
+                    })
+                    .show();
         }
-        controller = new FlashCardDisplayController(this, appManager.getDeckReader().getCurrentCard());
+
         controller.init();
         toggleAnswerButton.setVisibility(VISIBLE);
         markKnownButton.setVisibility(VISIBLE);
@@ -104,6 +125,14 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
     }
 
     public void setCardKnown(boolean isKnown) {
+
+        if (markKnownButton != null) {
+            if (isKnown) {
+                markKnownButton.setText(R.string.mark_unknown);
+            } else {
+                markKnownButton.setText(R.string.mark_known);
+            }
+        }
 
         View fragmentView = getView(); // Or view.findViewById(R.id.your_card_container_id)
 

@@ -16,9 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
+
 
 public class DeckWriterTest {
 
@@ -60,19 +58,14 @@ public class DeckWriterTest {
     @Test
     @DisplayName("Adding a card to a deck succeeds with valid inputs.")
     public void addCardSuccess() throws EmptyAnswerException, EmptyPromptException{
-        Observer observer = mock(Observer.class);
-        writer.registerObserver(observer);
 
         writer.addCard("What is the Answer to Life, the Universe, and Everything?", "Forty-Two", 4);
         assertEquals(4, deck.getTotalCardCount());
-        verify(observer, times(1)).update();
     }
 
     @Test
     @DisplayName("markCurrentCardKnown sets the current card's isKnown flag to true without removing it.")
     public void markCurrentCardKnownSuccess() {
-        Observer observer = mock(Observer.class);
-        writer.registerObserver(observer);
 
         assertFalse(deck.getCurrCard().isKnown());
 
@@ -80,14 +73,11 @@ public class DeckWriterTest {
 
         assertTrue(deck.getCurrCard().isKnown());
         assertEquals(3, deck.getTotalCardCount());
-        verify(observer, times(1)).update();
     }
 
     @Test
-    @DisplayName("resetDeck resets all cards to unknown, returns index to 0, and notifies observers.")
+    @DisplayName("resetDeck resets all cards to unknown, returns index to 0")
     public void resetDeckSuccess() {
-        Observer observer = mock(Observer.class);
-        writer.registerObserver(observer);
 
         writer.markCurrentCardKnown();
         deck.incrementCurrCardIndex();
@@ -99,19 +89,7 @@ public class DeckWriterTest {
         for (FlashCard card : deck.getCards()) {
             assertFalse(card.isKnown());
         }
-        verify(observer, times(3)).update();
     }
 
 
-    @Test
-    @DisplayName("unregisterObserver prevents observer from receiving further updates.")
-    public void unregisterObserverSuccess() {
-        Observer observer = mock(Observer.class);
-        writer.registerObserver(observer);
-        writer.unregisterObserver(observer);
-
-        writer.markCurrentCardKnown();
-
-        verify(observer, never()).update();
-    }
 }

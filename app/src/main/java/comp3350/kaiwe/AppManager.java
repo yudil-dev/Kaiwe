@@ -2,26 +2,36 @@ package comp3350.kaiwe;
 
 import android.app.Application;
 
-import java.util.List;
-
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
 import comp3350.kaiwe.androidWrappers.AndroidTimerBuilder;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
+import comp3350.kaiwe.logic.AccountManager;
 import comp3350.kaiwe.logic.DeckReader;
 import comp3350.kaiwe.logic.ITimerBuilder;
 import comp3350.kaiwe.logic.DeckWriter;
+import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
+import comp3350.kaiwe.logic.UserManager;
 import comp3350.kaiwe.objects.Deck;
-import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.IUserPersistence;
+import comp3350.kaiwe.persistence.UserPersistenceFake;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
 import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
+//import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
 
-import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
-import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.presentation.CreateAccountController;
+import comp3350.kaiwe.presentation.CreateAccountFragment;
+import comp3350.kaiwe.presentation.LoginController;
+import comp3350.kaiwe.presentation.LoginFragment;
+
+import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 
 /**
  * Global application class serving as the single point of initialization
@@ -29,13 +39,11 @@ import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
  */
 public class AppManager extends Application {
 
+    private IUserPersistence userPersistence;
     private IDeckPersistence deckPersistence;
     private IFlashCardPersistence flashcardPersistence;
-    private List<Deck> decks;
-    private Deck currentDeck;
-
-    private DeckReader deckReader;
-    private DeckWriter deckWriter;
+    private LoginManager loginManager;
+    private AccountManager accountManager;
     private InvalidAppManagerException initException;
     private PomodoroTimerManager pomodoroTimerManager;
 
@@ -47,70 +55,19 @@ public class AppManager extends Application {
     public void onCreate() {
         super.onCreate();
         try {
-            deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
+            userPersistence = new UserPersistenceFake();
             flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
+            deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
 
-            decks = deckPersistence.getDecksForUser("test");
-            if (decks == null || decks.isEmpty()) {
-                decks = new java.util.ArrayList<>();
-                decks.add(new Deck("Default Deck"));
-            }
-            currentDeck = decks.get(0);
-
-            deckReader = new DeckReader(currentDeck);
-            deckWriter = new DeckWriter(currentDeck, flashcardPersistence);
-
-        } catch (EmptyAnswerException | EmptyPromptException e) {
-            throw new RuntimeException("AppManager initialization failed", e);
+            loginManager = new LoginManager(userPersistence);
+            accountManager = new AccountManager(userPersistence);
+        } catch (InvalidDeckException | EmptyPromptException | EmptyAnswerException exception) {
+            this.initException = new InvalidAppManagerException();
+            throw new RuntimeException(
+                    "Fatal initialization error in AppManager during application startup.",
+                    exception
+            );
         }
-    }
-
-    /**
-     * Returns the list of all available decks managed by the application.
-     *
-     * @return list of {@link Deck} instances
-     */
-    public List<Deck> getDecks() {
-        return decks;
-    }
-
-    /**
-     * Returns the currently selected active deck.
-     *
-     * @return the active {@link Deck}
-     */
-    public Deck getCurrentDeck() {
-        return currentDeck;
-    }
-
-    /**
-     * Sets the specified deck as the active deck and updates reader/writer instances.
-     *
-     * @param deck the {@link Deck} to select
-     */
-    public void selectDeck(Deck deck) {
-        if (deck != null && decks.contains(deck)) {
-            currentDeck = deck;
-            deckReader = new DeckReader(currentDeck);
-            deckWriter = new DeckWriter(currentDeck, flashcardPersistence);
-        }
-    }
-
-    /**
-     * Creates a new deck with the given name, adds it to the collection,
-     * and sets it as the active deck.
-     *
-     * @param name the name of the new deck
-     * @return the newly created {@link Deck}, or null if name is empty
-     */
-    public Deck createDeck(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            return null;
-        }
-        Deck newDeck = new Deck(name.trim());
-        decks.add(newDeck);
-        selectDeck(newDeck);
-        return newDeck;
     }
 
     /**
@@ -127,18 +84,57 @@ public class AppManager extends Application {
         this.pomodoroTimerManager = new PomodoroTimerManager(timerNotifier, timerBuilder);
     }
 
-    public FlashCard getCurrentCard() {
-        return deckReader.getCurrentCard();
-    }
-
-    public DeckReader getDeckReader() {
-        return this.deckReader;
-    }
     public PomodoroTimerManager getPomodoroTimerManager() {
         return this.pomodoroTimerManager;
     }
 
-    public DeckWriter getDeckWriter() {
-        return this.deckWriter;
+
+    public DeckReader getCurrDeckReader() throws
+            UserNotLoggedInException,
+            UserDeckNotSelectedException{
+
+        if (loginManager.getUser() == null) {
+            throw new UserNotLoggedInException();
+        }
+
+        if (loginManager.getUser().getCurrDeck() == null) {
+            throw new UserDeckNotSelectedException();
+        }
+        UserManager um = new UserManager(loginManager.getUser());
+        return new DeckReader(um.getCurrDeck());
+
+    }
+
+    public DeckWriter getCurrDeckWriter() throws
+            UserNotLoggedInException, UserDeckNotSelectedException{
+        if (loginManager.getUser() == null) {
+            throw new UserNotLoggedInException();
+        }
+
+        if (loginManager.getUser().getCurrDeck() == null) {
+            throw new UserDeckNotSelectedException();
+        }
+
+        UserManager um = new UserManager(loginManager.getUser());
+        return new DeckWriter(um.getCurrDeck(), flashcardPersistence);
+    }
+    /**
+     * @param loginFragment the fragment responsible for Login display
+     * @return the controller connected to the given model
+     */
+    public LoginController setLoginActivity(LoginFragment loginFragment){
+        LoginController loginController = new LoginController(loginManager, loginFragment);
+        loginManager.setLoginController(loginController);
+        return loginController;
+    }
+
+    /**
+     * @param createAccountFragment the fragment responsible for Create Account display
+     * @return the controller connected to the given model
+     */
+    public CreateAccountController setCreateAccountActivity(CreateAccountFragment createAccountFragment){
+        CreateAccountController createAccountController = new CreateAccountController(accountManager, createAccountFragment);
+        accountManager.setCreateAccountController(createAccountController);
+        return createAccountController;
     }
 }
