@@ -97,15 +97,16 @@ public abstract class PersistenceSQLite {
 
 
     private void addDefaultAdmin(SupportSQLiteDatabase db) {
-        db.execSQL(UserPersistenceSQLite.ADD_QUERY, new String[]{"admin", "admin"});
-        db.execSQL(DeckPersistenceSQLite.ADD_QUERY, new String[]{"Biology", "admin"});
+        db.execSQL("INSERT INTO users (username, password) VALUES (?, ?);", new String[]{"admin", "admin"});
+        db.execSQL("INSERT INTO decks (name, owner) VALUES (?, ?);", new String[]{"Biology", "admin"});
 
         String deckId = "1";
-        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"What organelle is known as the powerhouse of the cell?", "Mitochondria", deckId});
-        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"Which organelle is responsible for synthesizing proteins?", "Ribosome", deckId});
-        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"What organelle contains digestive enzymes to break down waste?", "Lysosome", deckId});
-        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"Which organelle modifies, sorts, and packages proteins for secretion?", "Golgi apparatus", deckId});
-        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"What rigid layer outside the plasma membrane provides structure to plant cells?", "Cell wall", deckId});
-        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"Where does photosynthesis take place inside plant cells?", "Chloroplast", deckId});
+        String insertCard = "INSERT INTO cards (prompt, answer, deck_id) VALUES (?, ?, ?);";
+        db.execSQL(insertCard, new String[]{"What organelle is known as the powerhouse of the cell?", "Mitochondria", deckId});
+        db.execSQL(insertCard, new String[]{"Which organelle is responsible for synthesizing proteins?", "Ribosome", deckId});
+        db.execSQL(insertCard, new String[]{"What organelle contains digestive enzymes to break down waste?", "Lysosome", deckId});
+        db.execSQL(insertCard, new String[]{"Which organelle modifies, sorts, and packages proteins for secretion?", "Golgi apparatus", deckId});
+        db.execSQL(insertCard, new String[]{"What rigid layer outside the plasma membrane provides structure to plant cells?", "Cell wall", deckId});
+        db.execSQL(insertCard, new String[]{"Where does photosynthesis take place inside plant cells?", "Chloroplast", deckId});
     }
 }
