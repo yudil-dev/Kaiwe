@@ -37,7 +37,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     private DeckWriter writer;
     private AppManager appManager;
 
-    private TextView deckNameTextView;
+    private Button deckNameButton;
     private ImageButton nextButton;
     private ImageButton previousButton;
     private Button resetDeckButton;
@@ -69,8 +69,28 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         writer.registerObserver(this);
 
         //Bind the activity elements with xml elements
-        deckNameTextView = view.findViewById(R.id.deck_name);
-        deckNameTextView.setText(reader.getDeckName());
+        deckNameButton = view.findViewById(R.id.deck_name);
+        if (deckNameButton != null) {
+            deckNameButton.setText(reader.getDeckName() + " ▾");
+            deckNameButton.setOnClickListener(v -> {
+                IDeckSelector deckSelector = new DeckSelector();
+                deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
+                    reader = appManager.getDeckReader();
+                    if (writer != null) {
+                        writer.unregisterObserver(this);
+                    }
+                    writer = appManager.getDeckWriter();
+                    writer.registerObserver(this);
+
+                    if (deckNameButton != null) {
+                        deckNameButton.setText(reader.getDeckName() + " ▾");
+                    }
+                    updateCardCounter();
+                    update();
+                    notifyFragmentCardChanged();
+                });
+            });
+        }
 
         cardCounterTextView = view.findViewById(R.id.card_counter);
         updateCardCounter();
@@ -92,6 +112,47 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         super.onDestroyView();
         if (writer != null) {
             writer.unregisterObserver(this);
+        }
+    }
+
+    /**
+     * Synchronizes the practice view's reader and writer with the currently active deck
+     * when navigating back to the practice tab via bottom navigation.
+     */
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden && appManager != null) {
+            if (writer != null) {
+                writer.unregisterObserver(this);
+            }
+            reader = appManager.getDeckReader();
+            writer = appManager.getDeckWriter();
+            writer.registerObserver(this);
+            if (deckNameButton != null) {
+                deckNameButton.setText(reader.getDeckName() + " ▾");
+            }
+            updateCardCounter();
+            update();
+            notifyFragmentCardChanged();
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (appManager != null) {
+            if (writer != null) {
+                writer.unregisterObserver(this);
+            }
+            reader = appManager.getDeckReader();
+            writer = appManager.getDeckWriter();
+            writer.registerObserver(this);
+            if (deckNameButton != null) {
+                deckNameButton.setText(reader.getDeckName() + " ▾");
+            }
+            updateCardCounter();
+            update();
         }
     }
 

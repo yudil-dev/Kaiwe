@@ -6,7 +6,6 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import android.widget.Button;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -23,6 +22,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
     private AppManager appManager;
     private Deck deck;
     private FlashCardAdapter adapter;
+    private Button deckTitleButton;
 
     public ManageAllFlashCardsFragment() {}
 
@@ -40,9 +40,21 @@ public class ManageAllFlashCardsFragment extends Fragment {
         this.appManager = (AppManager) requireContext().getApplicationContext();
         this.deck = appManager.getDeckReader().getDeck();
 
-        TextView deckTitle = view.findViewById(R.id.textView2);
-        if (deckTitle != null && deck != null) {
-            deckTitle.setText(deck.getName());
+        deckTitleButton = view.findViewById(R.id.textView2);
+        if (deckTitleButton != null && deck != null) {
+            deckTitleButton.setText(deck.getName() + " ▾");
+            deckTitleButton.setOnClickListener(v -> {
+                IDeckSelector deckSelector = new DeckSelector();
+                deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
+                    this.deck = appManager.getDeckReader().getDeck();
+                    if (deckTitleButton != null && deck != null) {
+                        deckTitleButton.setText(deck.getName() + " ▾");
+                    }
+                    if (adapter != null && deck != null) {
+                        adapter.setCards(deck.getCards());
+                    }
+                });
+            });
         }
 
         RecyclerView recyclerView = view.findViewById(R.id.cardRecyclerView);
@@ -77,16 +89,28 @@ public class ManageAllFlashCardsFragment extends Fragment {
     @Override
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
-        if (!hidden && adapter != null && deck != null) {
-            adapter.setCards(deck.getCards());
+        if (!hidden && appManager != null) {
+            this.deck = appManager.getDeckReader().getDeck();
+            if (deckTitleButton != null && deck != null) {
+                deckTitleButton.setText(deck.getName() + " ▾");
+            }
+            if (adapter != null && deck != null) {
+                adapter.setCards(deck.getCards());
+            }
         }
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        if (adapter != null && deck != null) {
-            adapter.setCards(deck.getCards());
+        if (appManager != null) {
+            this.deck = appManager.getDeckReader().getDeck();
+            if (deckTitleButton != null && deck != null) {
+                deckTitleButton.setText(deck.getName() + " ▾");
+            }
+            if (adapter != null && deck != null) {
+                adapter.setCards(deck.getCards());
+            }
         }
     }
 }
