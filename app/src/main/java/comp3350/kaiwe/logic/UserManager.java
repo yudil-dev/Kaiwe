@@ -17,6 +17,7 @@ public class UserManager {
             throw new NullDeckException();
         }
         user.addDeck(deck);
+
     }
 
     public boolean hasDeck(Deck deck) {

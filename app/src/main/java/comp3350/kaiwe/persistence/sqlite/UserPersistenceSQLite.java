@@ -1,0 +1,57 @@
+package comp3350.kaiwe.persistence.sqlite;
+
+import android.content.Context;
+import android.database.Cursor;
+
+import androidx.sqlite.db.SupportSQLiteDatabase;
+
+import java.util.List;
+
+import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.User;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
+
+public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPersistence {
+    final static String READ_QUERY = "select * from users where username=?";
+    final static String ADD_QUERY = "insert into users(username, password) values (?, ?)";
+
+    final private DeckPersistenceSQLite getDecks;
+
+    public UserPersistenceSQLite(Context ctx) {
+        super(ctx);
+        getDecks = new DeckPersistenceSQLite(ctx);
+    }
+
+    @Override
+    public User getOneUser(String username) throws EmptyPromptException, EmptyAnswerException {
+        SupportSQLiteDatabase db = getReadableDatabase();
+        String[] parameters = {username};
+        Cursor cursor = db.query(READ_QUERY, parameters);
+        User result = null;
+
+        if(cursor.moveToNext()) {
+            String password = cursor.getString(1);
+
+            result = new User(username, password);
+
+            List<Deck> allDecks = getDecks.getDecksForUser(username);
+            for(int i = 0; i < allDecks.size() ; i++) {
+                result.addDeck(allDecks.get(i));
+            }
+
+        }
+
+        return result;
+    }
+
+    @Override
+    public void saveUser(User user) {
+        String[] parameters = new String[2];
+        parameters[0] = user.getUsername();
+        parameters[1] = user.getPassword();
+
+        exec(ADD_QUERY, parameters);
+    }
+}

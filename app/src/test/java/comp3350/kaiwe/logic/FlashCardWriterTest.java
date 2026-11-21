@@ -4,43 +4,44 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import comp3350.kaiwe.Observer.Observer;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
 
 
-public class DeckWriterTest {
+public class FlashCardWriterTest {
 
     private Deck deck;
-    private DeckWriter writer;
+    private FlashCardWriter writer;
 
     @BeforeEach
     public void setup() {
         this.deck = new Deck("Testing Deck");
 
         try {
-            this.deck.addCard(new FlashCard("Prompt 1", "Answer 1"));
-            this.deck.addCard(new FlashCard("Prompt 2", "Answer 2"));
-            this.deck.addCard(new FlashCard("Prompt 3", "Answer 3"));
+            this.deck.addCard(new FlashCard("Prompt 1", "Answer 1", 1));
+            this.deck.addCard(new FlashCard("Prompt 2", "Answer 2", 2));
+            this.deck.addCard(new FlashCard("Prompt 3", "Answer 3", 3));
         } catch (Exception e) {
 
         }
 
-        this.writer = new DeckWriter(this.deck);
+        this.writer = new FlashCardWriter(this.deck, mock(IFlashCardPersistence.class));
     }
 
     @Test
     @DisplayName("Adding a card to a deck fails when the card has an empty prompt.")
     public void addCardPromptFail() {
         assertThrows(EmptyPromptException.class, () ->
-                writer.addCard("", "Answer")
+                writer.addCard("", "Answer", 4)
         );
     }
 
@@ -48,7 +49,7 @@ public class DeckWriterTest {
     @DisplayName("Adding a card to a deck fails when the card has an empty answer.")
     public void addCardAnswerFail() {
         assertThrows(EmptyAnswerException.class, () ->
-                writer.addCard("Prompt", "")
+                writer.addCard("Prompt", "", 4)
         );
     }
 
@@ -57,7 +58,7 @@ public class DeckWriterTest {
     @DisplayName("Adding a card to a deck succeeds with valid inputs.")
     public void addCardSuccess() throws EmptyAnswerException, EmptyPromptException{
 
-        writer.addCard("What is the Answer to Life, the Universe, and Everything?", "Forty-Two");
+        writer.addCard("What is the Answer to Life, the Universe, and Everything?", "Forty-Two", 4);
         assertEquals(4, deck.getTotalCardCount());
     }
 

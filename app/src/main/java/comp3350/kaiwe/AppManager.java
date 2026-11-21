@@ -2,16 +2,16 @@ package comp3350.kaiwe;
 
 import android.app.Application;
 
-import java.util.List;
 import java.util.Set;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
 import comp3350.kaiwe.androidWrappers.AndroidTimerBuilder;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.AccountManager;
-import comp3350.kaiwe.logic.DeckReader;
-import comp3350.kaiwe.logic.ITimerBuilder;
 import comp3350.kaiwe.logic.DeckWriter;
+import comp3350.kaiwe.logic.FlashCardReader;
+import comp3350.kaiwe.logic.ITimerBuilder;
+import comp3350.kaiwe.logic.FlashCardWriter;
 import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
@@ -20,17 +20,19 @@ import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.persistence.IUserPersistence;
-import comp3350.kaiwe.persistence.UserPersistenceFake;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
+import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
+import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
+import comp3350.kaiwe.persistence.sqlite.UserPersistenceSQLite;
 import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
 
 import comp3350.kaiwe.presentation.CreateAccountController;
 import comp3350.kaiwe.presentation.CreateAccountFragment;
 import comp3350.kaiwe.presentation.LoginController;
 import comp3350.kaiwe.presentation.LoginFragment;
-
-import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 
 /**
  * Global application class serving as the single point of initialization
@@ -39,6 +41,8 @@ import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 public class AppManager extends Application {
 
     private IUserPersistence userPersistence;
+    private IDeckPersistence deckPersistence;
+    private IFlashCardPersistence flashcardPersistence;
     private LoginManager loginManager;
     private AccountManager accountManager;
     private InvalidAppManagerException initException;
@@ -51,17 +55,11 @@ public class AppManager extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        try {
-            userPersistence = new UserPersistenceFake();
-            loginManager = new LoginManager(userPersistence);
-            accountManager = new AccountManager(userPersistence);
-        } catch ( InvalidDeckException exception) {
-            this.initException = new InvalidAppManagerException();
-            throw new RuntimeException(
-                    "Fatal initialization error in AppManager during application startup.",
-                    exception
-            );
-        }
+        flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
+        deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
+        userPersistence = new UserPersistenceSQLite(getApplicationContext());
+        loginManager = new LoginManager(userPersistence);
+        accountManager = new AccountManager(userPersistence, deckPersistence, flashcardPersistence);
     }
 
     /**
@@ -79,7 +77,7 @@ public class AppManager extends Application {
      * @return the active {@link Deck}
      */
     public Deck getCurrentDeck() throws UserDeckNotSelectedException, UserNotLoggedInException {
-        return getCurrDeckReader().getDeck();
+        return getCurrFlashCardReader().getDeck();
     }
 
     /**
@@ -106,7 +104,7 @@ public class AppManager extends Application {
         if (name == null || name.trim().isEmpty()) {
             return null;
         }
-        Deck newDeck = new Deck(name.trim());
+        Deck newDeck = new Deck(-1, name.trim());
 
         User u = loginManager.getUser();
         UserManager um = new UserManager(u);
@@ -134,7 +132,7 @@ public class AppManager extends Application {
     }
 
 
-    public DeckReader getCurrDeckReader() throws
+    public FlashCardReader getCurrFlashCardReader() throws
             UserNotLoggedInException,
             UserDeckNotSelectedException{
 
@@ -146,11 +144,11 @@ public class AppManager extends Application {
             throw new UserDeckNotSelectedException();
         }
         UserManager um = new UserManager(loginManager.getUser());
-        return new DeckReader(um.getCurrDeck());
+        return new FlashCardReader(um.getCurrDeck());
 
     }
 
-    public DeckWriter getCurrDeckWriter() throws
+    public FlashCardWriter getCurrFlashCardWriter() throws
             UserNotLoggedInException, UserDeckNotSelectedException{
         if (loginManager.getUser() == null) {
             throw new UserNotLoggedInException();
@@ -161,8 +159,22 @@ public class AppManager extends Application {
         }
 
         UserManager um = new UserManager(loginManager.getUser());
-        return new DeckWriter(um.getCurrDeck());
+        return new FlashCardWriter(um.getCurrDeck(), flashcardPersistence);
     }
+
+    public DeckWriter getCurrDeckWriter() throws UserNotLoggedInException, UserDeckNotSelectedException {
+        if (loginManager.getUser() == null) {
+            throw new UserNotLoggedInException();
+        }
+
+        if (loginManager.getUser().getCurrDeck() == null) {
+            throw new UserDeckNotSelectedException();
+        }
+
+        UserManager um = new UserManager(loginManager.getUser());
+        return new DeckWriter(loginManager.getUser(), deckPersistence);
+    }
+
     /**
      * @param loginFragment the fragment responsible for Login display
      * @return the controller connected to the given model
