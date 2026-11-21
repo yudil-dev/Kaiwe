@@ -17,7 +17,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.logic.FlashCardAdapter;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
