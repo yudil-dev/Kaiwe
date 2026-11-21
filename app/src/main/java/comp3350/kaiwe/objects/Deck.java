@@ -3,8 +3,8 @@ package comp3350.kaiwe.objects;
 import java.util.ArrayList;
 import java.util.List;
 
-import comp3350.kaiwe.Observer.Observable;
-import comp3350.kaiwe.Observer.Observer;
+import comp3350.kaiwe.utility.observer.Observable;
+import comp3350.kaiwe.utility.observer.Observer;
 
 public class Deck implements Observable {
     private int id;

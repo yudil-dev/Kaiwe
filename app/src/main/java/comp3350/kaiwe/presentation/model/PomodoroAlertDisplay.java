@@ -1,9 +1,10 @@
-package comp3350.kaiwe.presentation;
+package comp3350.kaiwe.presentation.model;
 
 import android.app.AlertDialog;
 import android.content.Context;
 
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.presentation.ITimerAlertDisplay;
 
 /**
  * PomodoroNotificationDisplay

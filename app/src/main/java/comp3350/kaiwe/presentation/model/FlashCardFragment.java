@@ -1,4 +1,4 @@
-package comp3350.kaiwe.presentation;
+package comp3350.kaiwe.presentation.model;
 
 import static android.view.View.INVISIBLE;
 import static android.view.View.VISIBLE;
@@ -16,6 +16,8 @@ import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.presentation.controller.FlashCardDisplayController;
+import comp3350.kaiwe.presentation.IFlashCardDisplay;
 
 
 /**
