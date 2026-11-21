@@ -17,7 +17,7 @@ import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 
 public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPersistence {
     final static String READ_QUERY = "select * from decks where owner=?";
-    final static String ADD_QUERY = "insert into decks(name, owner) values (?, ?)";
+    final static String ADD_QUERY = "insert into decks(name, owner) values (?, ?) returning id";
 
     final private FlashCardPersistenceSQLite getCards;
 
@@ -37,7 +37,7 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
             int id = cursor.getInt(0);
             String name = cursor.getString(1);
 
-            Deck curr = new Deck(name);
+            Deck curr = new Deck(id, name);
 
             List<FlashCard> allCards = getCards.getCardsFromDeck(id);
             for(int i = 0; i < allCards.size() ; i++) {
@@ -56,6 +56,8 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
         parameters[0] = deck.getName();
         parameters[1] = currUser.getUsername();
 
-        exec(ADD_QUERY, parameters);
+        // Sets the deck of the ID after it's saved to the database
+        // Ensures there are no ID "Collisions" with live DMO objects.
+        deck.setID(exec(ADD_QUERY, parameters));
     }
 }

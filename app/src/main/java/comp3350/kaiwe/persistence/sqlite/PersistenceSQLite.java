@@ -3,6 +3,7 @@ package comp3350.kaiwe.persistence.sqlite;
 import static androidx.sqlite.db.SupportSQLiteOpenHelper.*;
 
 import android.content.Context;
+import android.database.Cursor;
 
 import androidx.annotation.NonNull;
 import androidx.sqlite.db.SupportSQLiteDatabase;
@@ -13,16 +14,16 @@ import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory;
  * Responsible for handing repetitive snippets of code for SQLite persistence implementations.
  */
 public abstract class PersistenceSQLite {
-    private static final String DB_NAME = "kaiwe.db;";
+    private static final String DB_NAME = "kaiwe.db";
     private static final int DB_REV = 3;
 
     private static final String CREATE_USERS_TABLE=
-    "create table users(" +
+    "create table if not exists users(" +
         "username varchar(255) not null unique," +
         "password varchar(255) not null" +
     ");";
     private static final String CREATE_DECKS_TABLE=
-    "create table decks(" +
+    "create table if not exists decks(" +
         "id integer primary key," +
         "name varchar(255) not null," +
         "owner varchar(255) not null," +
@@ -30,7 +31,7 @@ public abstract class PersistenceSQLite {
             " on delete cascade" +
     ");";
     private static final String CREATE_CARDS_TABLE=
-    "create table cards(" +
+    "create table if not exists cards(" +
         "id integer primary key," +
         "prompt varchar(255) not null," +
         "answer varchar(255) not null," +
@@ -55,9 +56,9 @@ public abstract class PersistenceSQLite {
 
             @Override
             public void onUpgrade(@NonNull SupportSQLiteDatabase db, int oldVersion, int newVersion) {
-                db.execSQL("DROP TABLE IF EXISTS users");
-                db.execSQL("DROP TABLE IF EXISTS decks");
                 db.execSQL("DROP TABLE IF EXISTS cards");
+                db.execSQL("DROP TABLE IF EXISTS decks");
+                db.execSQL("DROP TABLE IF EXISTS users");
                 onCreate(db);
             }
         };
@@ -81,8 +82,15 @@ public abstract class PersistenceSQLite {
      * @param query the query to execute.
      * @param parameters parameterized options for the query.
      */
-    public void exec(String query, String[] parameters) {
+    public int exec(String query, String[] parameters) {
+        int id = -1;
         SupportSQLiteDatabase db = getWritableDatabase();
-        db.execSQL(query, parameters);
+        Cursor cursor = db.query(query, parameters);
+
+        if(cursor.moveToNext()) {
+            id = cursor.getInt(0);
+        }
+
+        return id;
     }
 }

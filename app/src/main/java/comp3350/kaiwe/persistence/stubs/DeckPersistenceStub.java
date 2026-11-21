@@ -22,7 +22,7 @@ public class DeckPersistenceStub implements IDeckPersistence {
      *
      */
     public DeckPersistenceStub() throws EmptyAnswerException, EmptyPromptException {
-        Deck deck = new Deck("Biology");
+        Deck deck = new Deck(1, "Biology");
         deck.addCard(new FlashCard("What organelle is known as the powerhouse of the cell?", "Mitochondria", 0));
         deck.addCard(new FlashCard("Which organelle is responsible for synthesizing proteins?", "Ribosome", 1));
         deck.addCard(new FlashCard("What organelle contains digestive enzymes to break down waste?", "Lysosome", 2));

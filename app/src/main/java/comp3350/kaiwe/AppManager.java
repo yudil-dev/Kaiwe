@@ -104,7 +104,7 @@ public class AppManager extends Application {
         if (name == null || name.trim().isEmpty()) {
             return null;
         }
-        Deck newDeck = new Deck(name.trim());
+        Deck newDeck = new Deck(-1, name.trim());
 
         User u = loginManager.getUser();
         UserManager um = new UserManager(u);
