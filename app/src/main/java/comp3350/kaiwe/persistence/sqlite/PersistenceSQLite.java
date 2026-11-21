@@ -13,7 +13,7 @@ import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory;
  * Responsible for handing repetitive snippets of code for SQLite persistence implementations.
  */
 public abstract class PersistenceSQLite {
-    private static final String DB_NAME = "kaiwe.db;";
+    private static final String DB_NAME = "kaiwe.db";
     private static final int DB_REV = 3;
 
     private static final String CREATE_USERS_TABLE=
@@ -51,6 +51,7 @@ public abstract class PersistenceSQLite {
                 db.execSQL(CREATE_USERS_TABLE);
                 db.execSQL(CREATE_DECKS_TABLE);
                 db.execSQL(CREATE_CARDS_TABLE);
+                addDefaultAdmin(db);
             }
 
             @Override
@@ -84,5 +85,19 @@ public abstract class PersistenceSQLite {
     public void exec(String query, String[] parameters) {
         SupportSQLiteDatabase db = getWritableDatabase();
         db.execSQL(query, parameters);
+    }
+
+
+    private void addDefaultAdmin(SupportSQLiteDatabase db) {
+        db.execSQL(UserPersistenceSQLite.ADD_QUERY, new String[]{"admin", "admin"});
+        db.execSQL(DeckPersistenceSQLite.ADD_QUERY, new String[]{"Biology", "admin"});
+
+        String deckId = "1";
+        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"What organelle is known as the powerhouse of the cell?", "Mitochondria", deckId});
+        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"Which organelle is responsible for synthesizing proteins?", "Ribosome", deckId});
+        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"What organelle contains digestive enzymes to break down waste?", "Lysosome", deckId});
+        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"Which organelle modifies, sorts, and packages proteins for secretion?", "Golgi apparatus", deckId});
+        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"What rigid layer outside the plasma membrane provides structure to plant cells?", "Cell wall", deckId});
+        db.execSQL(FlashCardPersistenceSQLite.ADD_QUERY, new String[]{"Where does photosynthesis take place inside plant cells?", "Chloroplast", deckId});
     }
 }
