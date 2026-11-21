@@ -79,6 +79,10 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      */
     private void setupController() {
         AppManager appManager = (AppManager) requireActivity().getApplicationContext();
+        if (appManager.getDeckReader().getTotalCardCount() == 0 || appManager.getDeckReader().getCurrentCard() == null) {
+            displayNoCards();
+            return;
+        }
         controller = new FlashCardDisplayController(this, appManager.getDeckReader().getCurrentCard());
         controller.init();
         toggleAnswerButton.setVisibility(VISIBLE);

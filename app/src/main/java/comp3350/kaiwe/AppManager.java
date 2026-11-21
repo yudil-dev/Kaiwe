@@ -57,7 +57,6 @@ public class AppManager extends Application {
 
             deckReader = new DeckReader(currentDeck);
             deckWriter = new DeckWriter(currentDeck);
-            pomodoroTimerManager = new PomodoroTimerManager();
 
         } catch (InvalidDeckException e) {
             throw new RuntimeException("AppManager initialization failed", e);

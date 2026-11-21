@@ -7,8 +7,9 @@
     android:layout_height="match_parent"
     android:background="#7DA5B3">
 
-    <TextView
+    <Button
         android:id="@+id/deck_name"
+        style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="76dp"

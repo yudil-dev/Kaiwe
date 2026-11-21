@@ -46,7 +46,7 @@ public class Deck {
     }
 
     public FlashCard getCurrCard() {
-        return cards.get(currCardIndex);
+        return cards.isEmpty() ? null : cards.get(currCardIndex);
     }
 
     public FlashCard getCard(int index) { return cards.get(index); }

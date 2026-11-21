@@ -44,7 +44,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/selectDeckButton"
+        app:layout_constraintTop_toBottomOf="@+id/editAnswer"
         app:rippleColor="#FFFFFF"
         app:strokeColor="#17566F" />
 
@@ -88,24 +88,6 @@
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/editPrompt" />
-
-    <Button
-        android:id="@+id/selectDeckButton"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:layout_width="163dp"
-        android:layout_height="50dp"
-        android:layout_marginStart="32dp"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="32dp"
-        android:layout_marginBottom="20dp"
-        android:background="#94B8C5"
-        android:fontFamily="@font/quicksand"
-        android:text="Biology"
-        android:textColor="#FFFFFF"
-        app:layout_constraintBottom_toTopOf="@+id/addCardButton"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editAnswer" />
 
     <ImageButton
         android:id="@+id/deleteButton"

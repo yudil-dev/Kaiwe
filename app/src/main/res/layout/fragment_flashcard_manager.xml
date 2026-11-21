@@ -8,8 +8,9 @@
     android:background="@color/material_dynamic_neutral100"
     android:backgroundTint="#7DA5B3">
 
-    <TextView
+    <Button
         android:id="@+id/textView2"
+        style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
