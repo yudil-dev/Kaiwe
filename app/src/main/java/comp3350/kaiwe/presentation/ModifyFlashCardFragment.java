@@ -17,11 +17,13 @@ import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.DeckReader;
 import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
 /**
  * ModifyCardFragment
@@ -52,8 +54,12 @@ public class ModifyFlashCardFragment extends Fragment {
 
         // set instance vars
         this.appManager = (AppManager) requireContext().getApplicationContext();
-        deckReader = appManager.getDeckReader();
-        deckWriter = appManager.getDeckWriter();
+        try {
+            deckReader = appManager.getCurrDeckReader();
+            deckWriter = appManager.getCurrDeckWriter();
+        } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
+            throw new RuntimeException(e);
+        }
 
         if (getArguments() != null) {
             this.editingIndex = getArguments().getInt(EXTRA_CARD_INDEX, NO_CARD);

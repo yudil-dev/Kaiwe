@@ -3,25 +3,43 @@ package comp3350.kaiwe.objects;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Deck {
+import comp3350.kaiwe.Observer.Observable;
+import comp3350.kaiwe.Observer.Observer;
 
+public class Deck implements Observable {
+    private static int nextId = 1;
+
+    private final int id;
     private String name;
     private final List<FlashCard> cards;
+    private final List<Observer> observers;
     private int currCardIndex;
+
+
+    public Deck(String name) {
+        this(nextId++, name);
+    }
 
     /**
      * Creating a deck instance. Category Implementation could change to be modifiable after the Deck is created
      * User selects from a list of icons/dropdown which dictates the Category.
      * @param name Name of the deck
      */
-    public Deck(String name){
+    public Deck(int id, String name){
+        this.id = id;
+        this.observers = new ArrayList<>();
+
         this.name = name;
         cards = new ArrayList<FlashCard>();
         this.currCardIndex = 0;
+        if (id >= nextId) {
+            nextId = id + 1;
+        }
     }
 
     public void addCard(FlashCard fc) {
         cards.add(fc) ;
+        notifyObservers();
     }
 
     public void removeCard(FlashCard fc) {
@@ -46,7 +64,15 @@ public class Deck {
     }
 
     public FlashCard getCurrCard() {
-        return cards.isEmpty() ? null : cards.get(currCardIndex);
+        if (cards.isEmpty()) {
+            return null;
+        }
+        if (currCardIndex >= cards.size()) {
+            currCardIndex = cards.size() - 1;
+        } else if (currCardIndex < 0) {
+            currCardIndex = 0;
+        }
+        return cards.get(currCardIndex);
     }
 
     public FlashCard getCard(int index) { return cards.get(index); }
@@ -61,24 +87,23 @@ public class Deck {
     public String getName() {return name;}
     public List<FlashCard> getCards() {return cards;}
 
-    public void setName(String name) {this.name = name;}
+    public void setName(String name) {
+        this.name = name;
+        notifyObservers();
+    }
 
-    public void updateCard(int index, FlashCard fc) { cards.set(index, fc); }
+    public void updateCard(int index, FlashCard fc) {
+        cards.set(index, fc);
+        notifyObservers();
+    }
 
     public void incrementCurrCardIndex() {
         currCardIndex++;
+        notifyObservers();
     }
     public void decrementCurrCardIndex() {
         currCardIndex--;
-    }
-
-    public Deck copy() {
-        Deck newDeck =  new Deck(this.name);
-        for (int i = 0; i < this.cards.size(); i++) {
-            newDeck.addCard(this.cards.get(i));
-        }
-
-        return newDeck;
+        notifyObservers();
     }
 
     public void reset() {
@@ -86,5 +111,45 @@ public class Deck {
             card.setKnown(false);
         }
         currCardIndex = 0;
+        notifyObservers();
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    @Override
+    public void registerObserver(Observer o) {
+        if (o != null && !observers.contains(o)) {
+            observers.add(o);
+        }
+    }
+
+    @Override
+    public void notifyObservers() {
+        for (Observer observer : observers) {
+            observer.update();
+        }
+    }
+    @Override
+    public void unregisterObserver(Observer o) {
+        observers.remove(o);
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Deck)) {
+            return false;
+        }
+        Deck thatDeck = (Deck) other;
+        return this.id == thatDeck.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(this.id);
     }
 }

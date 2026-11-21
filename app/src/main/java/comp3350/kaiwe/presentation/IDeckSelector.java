@@ -2,7 +2,9 @@ package comp3350.kaiwe.presentation;
 
 import android.content.Context;
 import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
 /**
  * IDeckSelector
@@ -10,7 +12,7 @@ import comp3350.kaiwe.objects.Deck;
  */
 public interface IDeckSelector {
     interface OnDeckSelectedListener {
-        void onDeckSelected(Deck deck);
+        void onDeckSelected(Deck deck) throws UserDeckNotSelectedException, UserNotLoggedInException;
     }
 
     void showDeckSelectorBottomSheet(Context context, AppManager appManager, OnDeckSelectedListener listener);
