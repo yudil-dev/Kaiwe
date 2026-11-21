@@ -86,7 +86,7 @@ public class UserAccountIntegrationTest {
 
         UserManager userManager = new UserManager(admin);
 
-        Deck newDeck = new Deck("Physics");
+        Deck newDeck = new Deck(1, "Physics");
         userManager.addDeck(newDeck);
 
         assertTrue(userManager.hasDeck(newDeck));

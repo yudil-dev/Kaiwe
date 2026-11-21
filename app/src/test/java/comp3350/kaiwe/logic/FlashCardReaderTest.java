@@ -21,7 +21,7 @@ public class FlashCardReaderTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        deck = new Deck("Biology");
+        deck = new Deck(1, "Biology");
         reader = new FlashCardReader(deck);
 
         first = new FlashCard("Prompt 1", "Answer 1", 1);

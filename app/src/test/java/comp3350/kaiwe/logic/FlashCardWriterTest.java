@@ -24,7 +24,7 @@ public class FlashCardWriterTest {
 
     @BeforeEach
     public void setup() {
-        this.deck = new Deck("Testing Deck");
+        this.deck = new Deck(1, "Testing Deck");
 
         try {
             this.deck.addCard(new FlashCard("Prompt 1", "Answer 1", 1));
