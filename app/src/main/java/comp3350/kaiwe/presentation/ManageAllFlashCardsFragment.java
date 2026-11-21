@@ -42,13 +42,13 @@ public class ManageAllFlashCardsFragment extends Fragment {
 
         deckTitleButton = view.findViewById(R.id.textView2);
         if (deckTitleButton != null && deck != null) {
-            deckTitleButton.setText(deck.getName());
+            deckTitleButton.setText(deck.getName() + " ▾");
             deckTitleButton.setOnClickListener(v -> {
                 IDeckSelector deckSelector = new DeckSelector();
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
                     this.deck = appManager.getDeckReader().getDeck();
                     if (deckTitleButton != null && deck != null) {
-                        deckTitleButton.setText(deck.getName());
+                        deckTitleButton.setText(deck.getName() + " ▾");
                     }
                     if (adapter != null && deck != null) {
                         adapter.setCards(deck.getCards());
@@ -92,7 +92,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
         if (!hidden && appManager != null) {
             this.deck = appManager.getDeckReader().getDeck();
             if (deckTitleButton != null && deck != null) {
-                deckTitleButton.setText(deck.getName());
+                deckTitleButton.setText(deck.getName() + " ▾");
             }
             if (adapter != null && deck != null) {
                 adapter.setCards(deck.getCards());
@@ -106,7 +106,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
         if (appManager != null) {
             this.deck = appManager.getDeckReader().getDeck();
             if (deckTitleButton != null && deck != null) {
-                deckTitleButton.setText(deck.getName());
+                deckTitleButton.setText(deck.getName() + " ▾");
             }
             if (adapter != null && deck != null) {
                 adapter.setCards(deck.getCards());

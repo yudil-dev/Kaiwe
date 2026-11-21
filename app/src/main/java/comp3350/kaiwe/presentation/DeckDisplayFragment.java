@@ -71,7 +71,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         //Bind the activity elements with xml elements
         deckNameButton = view.findViewById(R.id.deck_name);
         if (deckNameButton != null) {
-            deckNameButton.setText(reader.getDeckName());
+            deckNameButton.setText(reader.getDeckName() + " ▾");
             deckNameButton.setOnClickListener(v -> {
                 IDeckSelector deckSelector = new DeckSelector();
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
@@ -83,7 +83,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
                     writer.registerObserver(this);
 
                     if (deckNameButton != null) {
-                        deckNameButton.setText(reader.getDeckName());
+                        deckNameButton.setText(reader.getDeckName() + " ▾");
                     }
                     updateCardCounter();
                     update();
@@ -130,7 +130,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             writer = appManager.getDeckWriter();
             writer.registerObserver(this);
             if (deckNameButton != null) {
-                deckNameButton.setText(reader.getDeckName());
+                deckNameButton.setText(reader.getDeckName() + " ▾");
             }
             updateCardCounter();
             update();
@@ -149,7 +149,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             writer = appManager.getDeckWriter();
             writer.registerObserver(this);
             if (deckNameButton != null) {
-                deckNameButton.setText(reader.getDeckName());
+                deckNameButton.setText(reader.getDeckName() + " ▾");
             }
             updateCardCounter();
             update();
