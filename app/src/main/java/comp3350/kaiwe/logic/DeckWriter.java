@@ -24,7 +24,7 @@ public class DeckWriter {
      * @param name Name of the deck.
      */
     public Deck addDeck(String name) {
-        Deck newDeck = new Deck(name);
+        Deck newDeck = new Deck(-1, name);
         user.addDeck(newDeck);
         persistence.saveDeck(user, newDeck);
 

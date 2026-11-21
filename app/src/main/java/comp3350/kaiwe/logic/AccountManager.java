@@ -50,7 +50,7 @@ public class AccountManager {
         }
 
         User createdUser = new User(username, password);
-        Deck defaultDeck = new Deck("My First Deck!");
+        Deck defaultDeck = new Deck(-1, "My First Deck!");
         createdUser.addDeck(defaultDeck);
 
         FlashCard defaultFC;

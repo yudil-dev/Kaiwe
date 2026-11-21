@@ -7,18 +7,11 @@ import comp3350.kaiwe.Observer.Observable;
 import comp3350.kaiwe.Observer.Observer;
 
 public class Deck implements Observable {
-    private static int nextId = 1;
-
-    private final int id;
+    private int id;
     private String name;
     private final List<FlashCard> cards;
     private final List<Observer> observers;
     private int currCardIndex;
-
-
-    public Deck(String name) {
-        this(nextId++, name);
-    }
 
     /**
      * Creating a deck instance. Category Implementation could change to be modifiable after the Deck is created
@@ -28,13 +21,13 @@ public class Deck implements Observable {
     public Deck(int id, String name){
         this.id = id;
         this.observers = new ArrayList<>();
-
         this.name = name;
         cards = new ArrayList<FlashCard>();
         this.currCardIndex = 0;
-        if (id >= nextId) {
-            nextId = id + 1;
-        }
+    }
+
+    public void setID(int id) {
+        this.id = id;
     }
 
     public void addCard(FlashCard fc) {
