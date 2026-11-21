@@ -10,6 +10,7 @@ public class FlashCard {
     private String prompt;
     private String answer;
     private boolean isKnown;
+    private final int id;
 
     /**
      * Creating a Flash Card Instance
@@ -17,7 +18,7 @@ public class FlashCard {
      * @param answer Definition of said term or answer to said question.
      * @throws EmptyPromptException if there is prompt field is empty.
      */
-    public FlashCard(String prompt, String answer) throws EmptyPromptException, EmptyAnswerException{
+    public FlashCard(String prompt, String answer, int id) throws EmptyPromptException, EmptyAnswerException{
         if (prompt.isEmpty()){
             throw new EmptyPromptException();
         }
@@ -27,6 +28,7 @@ public class FlashCard {
         this.prompt = prompt;
         this.answer = answer;
         this.isKnown = false;
+        this.id = id;
     }
 
     public String getPrompt() {
@@ -34,6 +36,9 @@ public class FlashCard {
     }
     public String getAnswer() {
         return answer;
+    }
+    public int getID(){
+        return id;
     }
 
     public void setPrompt(String prompt) throws EmptyPromptException {

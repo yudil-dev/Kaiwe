@@ -7,15 +7,20 @@
     android:layout_height="match_parent"
     android:background="#7DA5B3">
 
-    <TextView
+    <Button
         android:id="@+id/deck_name"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="76dp"
+        android:layout_marginTop="64dp"
+        android:backgroundTint="#17566F"
         android:fontFamily="@font/quicksand"
-        android:textColor="@color/black"
-        android:textSize="24sp"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
         android:textStyle="bold"
+        app:cornerRadius="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
@@ -77,6 +82,7 @@
 
     <Button
         android:id="@+id/buttonReset"
+        android:visibility="gone"
         android:layout_width="96dp"
         android:layout_height="67dp"
         android:layout_marginEnd="20dp"

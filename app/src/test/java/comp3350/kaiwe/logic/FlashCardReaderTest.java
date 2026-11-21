@@ -11,9 +11,9 @@ import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 
-public class DeckReaderTest {
+public class FlashCardReaderTest {
     private Deck deck;
-    private DeckReader reader;
+    private FlashCardReader reader;
 
     private FlashCard first;
     private FlashCard second;
@@ -22,7 +22,7 @@ public class DeckReaderTest {
     @BeforeEach
     void setUp() throws Exception {
         deck = new Deck("Biology");
-        reader = new DeckReader(deck);
+        reader = new FlashCardReader(deck);
 
         first = new FlashCard("Prompt 1", "Answer 1");
         second = new FlashCard("Prompt 2", "Answer 2");

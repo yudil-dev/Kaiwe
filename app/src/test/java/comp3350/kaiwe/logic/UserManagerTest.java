@@ -10,7 +10,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -19,23 +18,20 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 
 public class UserManagerTest {
-    User mockUser;
+    User user;
     UserManager manager;
 
     @BeforeEach
     public void setup() {
-        mockUser = mock(User.class);
-
-        manager = new UserManager(mockUser);
+        user = new User("default", "default");
+        manager = new UserManager(user);
     }
 
     @Test
     @DisplayName("Add Valid Deck to User")
-    public void validDeckAdditionTest() throws NullDeckException{
+    public void testValidDeckAddition() throws NullDeckException{
 
         //Arrange
-        Set<Deck> decks = new HashSet<>();
-        when(mockUser.getDecks()).thenReturn(decks);
         Deck d = new Deck("Default Deck");
 
         //Act
@@ -47,18 +43,14 @@ public class UserManagerTest {
 
     @Test
     @DisplayName("Adding empty deck to user throws Exception")
-    public void nullDeckAdditionTest(){
-        Set<Deck> decks = new HashSet<>();
-        when(mockUser.getDecks()).thenReturn(decks);
+    public void testAddingNullDeckThrowsException(){
         assertThrows(NullDeckException.class, () -> manager.addDeck(null));
     }
 
     @Test
     @DisplayName("Remove Deck From user")
-    public void removeDeckTest() throws NullDeckException{
+    public void testRemovingDeckFromUser() throws NullDeckException{
         //Arrange
-        Set<Deck> decks = new HashSet<>();
-        when(mockUser.getDecks()).thenReturn(decks);
         Deck d = new Deck("Default Deck");
         manager.addDeck(d);
 
@@ -68,12 +60,5 @@ public class UserManagerTest {
         //Assert
         assertFalse(manager.hasDeck(d));
     }
-
-    @Test
-    @DisplayName("valid username change")
-    public void validChangeUsernameTest() throws NullDeckException{
-        //finish this later
-    }
-
 
 }
