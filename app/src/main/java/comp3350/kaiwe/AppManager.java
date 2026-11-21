@@ -13,21 +13,15 @@ import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.logic.UserManager;
-import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
-import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
 import comp3350.kaiwe.persistence.IUserPersistence;
 import comp3350.kaiwe.persistence.UserPersistenceFake;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
-//import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
 
 import comp3350.kaiwe.presentation.CreateAccountController;
 import comp3350.kaiwe.presentation.CreateAccountFragment;
 import comp3350.kaiwe.presentation.LoginController;
 import comp3350.kaiwe.presentation.LoginFragment;
-import comp3350.kaiwe.presentation.PomodoroTimerCreationFragment;
-import comp3350.kaiwe.presentation.PomodoroTimerRunningController;
-import comp3350.kaiwe.presentation.PomodoroTimerCreationController;
 
 import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 
