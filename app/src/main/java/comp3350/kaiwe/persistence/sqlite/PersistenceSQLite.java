@@ -18,13 +18,14 @@ public abstract class PersistenceSQLite {
 
     private static final String CREATE_USERS_TABLE=
     "create table if not exists users(" +
-        "username varchar(255) not null unique," +
+        "name varchar(255) not null unique," +
         "password varchar(255) not null" +
     ");";
     private static final String CREATE_DECKS_TABLE=
     "create table if not exists decks(" +
         "name varchar(255) not null unique," +
-        "foreign key (account) references accounts(username)" +
+        "owner varchar(255) not null," +
+        "foreign key (owner) references users(name)" +
             "on delete cascade" +
     ");";
     private static final String CREATE_CARDS_TABLE=
@@ -32,6 +33,7 @@ public abstract class PersistenceSQLite {
         "id serial not null unique," +
         "prompt varchar(255) not null," +
         "answer varchar(255) not null," +
+        "deck varchar(255) not null," +
         "foreign key (deck) references decks(name)" +
             "on delete cascade" +
     ");";

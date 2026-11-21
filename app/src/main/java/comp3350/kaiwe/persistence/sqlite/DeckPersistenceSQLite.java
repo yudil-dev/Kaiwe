@@ -16,8 +16,8 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 
 public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPersistence {
-    final static String READ_QUERY = "select * from decks where account=?";
-    final static String ADD_QUERY = "insert into decks(name, account) values (?, ?)";
+    final static String READ_QUERY = "select * from decks where owner=?";
+    final static String ADD_QUERY = "insert into decks(name, owner) values (?, ?)";
 
     final private FlashCardPersistenceSQLite getCards;
 
@@ -29,7 +29,8 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
     @Override
     public List<Deck> getDecksForUser(String username) throws EmptyPromptException, EmptyAnswerException {
         SupportSQLiteDatabase db = getReadableDatabase();
-        Cursor cursor = db.query(READ_QUERY, null);
+        String[] parameters = {username};
+        Cursor cursor = db.query(READ_QUERY, parameters);
         final List<Deck> result = new ArrayList<>();
 
         while (cursor.moveToNext()) {

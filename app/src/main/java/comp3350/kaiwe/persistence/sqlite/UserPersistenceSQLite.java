@@ -15,7 +15,7 @@ import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPersistence {
     final static String READ_QUERY = "select * from users where username=?";
-    final static String ADD_QUERY = "insert into users(username, password) values (?, ?)";
+    final static String ADD_QUERY = "insert into users(name, password) values (?, ?)";
 
     final private DeckPersistenceSQLite getDecks;
 

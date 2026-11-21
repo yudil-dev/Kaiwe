@@ -15,6 +15,7 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
 import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
 
 import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
@@ -43,7 +44,7 @@ public class AppManager extends Application {
     public void onCreate() {
         super.onCreate();
         try {
-            deckPersistence = new DeckPersistenceStub();
+            deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
             decks = deckPersistence.getDecksForUser("test");
             if (decks == null || decks.isEmpty()) {
                 decks = new java.util.ArrayList<>();
