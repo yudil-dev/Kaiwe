@@ -1,4 +1,4 @@
-package comp3350.kaiwe.presentation;
+package comp3350.kaiwe.presentation.model;
 
 import android.os.Bundle;
 import android.view.View;
@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.presentation.controller.LoginController;
 
 
 /**

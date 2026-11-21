@@ -43,7 +43,7 @@
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/flashcard_container"
-        android:name="comp3350.kaiwe.presentation.FlashCardFragment"
+        android:name="comp3350.kaiwe.presentation.model.FlashCardFragment"
         android:layout_width="384dp"
         android:layout_height="420dp"
         android:layout_marginStart="20dp"

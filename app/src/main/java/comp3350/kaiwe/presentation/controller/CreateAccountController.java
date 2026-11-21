@@ -1,4 +1,4 @@
-package comp3350.kaiwe.presentation;
+package comp3350.kaiwe.presentation.controller;
 
 import android.view.View;
 import android.widget.Button;
@@ -8,6 +8,7 @@ import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.UsernameInUseException;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.presentation.model.CreateAccountFragment;
 
 /**
  * CreateAccountController class

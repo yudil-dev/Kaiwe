@@ -6,7 +6,7 @@ import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
-import comp3350.kaiwe.presentation.LoginController;
+import comp3350.kaiwe.presentation.controller.LoginController;
 
 public class LoginManager {
 
