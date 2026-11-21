@@ -19,7 +19,7 @@ import comp3350.kaiwe.persistence.IUserPersistence;
 import comp3350.kaiwe.persistence.UserPersistenceFake;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
-import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
+//import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
 
 import comp3350.kaiwe.presentation.CreateAccountController;
 import comp3350.kaiwe.presentation.CreateAccountFragment;
@@ -54,10 +54,6 @@ public class AppManager extends Application {
             userPersistence = new UserPersistenceFake();
             loginManager = new LoginManager(userPersistence);
             accountManager = new AccountManager(userPersistence);
-
-
-            pomodoroTimerManager = new PomodoroTimerManager();
-
         } catch ( InvalidDeckException exception) {
             this.initException = new InvalidAppManagerException();
             throw new RuntimeException(
