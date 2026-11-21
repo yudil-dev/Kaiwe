@@ -1,5 +1,6 @@
 package comp3350.kaiwe.objects;
 
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -79,6 +80,9 @@ public class User {
         return decks.contains(d);
     }
 
+    public Set<Deck> getDecks() {
+        return decks;
+    }
     public void setCurrDeck(Deck deck) {
         currDeck = deck;
     }

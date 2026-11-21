@@ -2,6 +2,9 @@ package comp3350.kaiwe;
 
 import android.app.Application;
 
+import java.util.List;
+import java.util.Set;
+
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
 import comp3350.kaiwe.androidWrappers.AndroidTimerBuilder;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
@@ -13,18 +16,18 @@ import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
+import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.IUserPersistence;
 import comp3350.kaiwe.persistence.UserPersistenceFake;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
-import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
-import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
 import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
-//import comp3350.kaiwe.presentation.PomodoroNotificationDisplay;
 
 import comp3350.kaiwe.presentation.CreateAccountController;
 import comp3350.kaiwe.presentation.CreateAccountFragment;
@@ -39,9 +42,8 @@ import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
  */
 public class AppManager extends Application {
 
-    private IUserPersistence userPersistence;
-    private IDeckPersistence deckPersistence;
     private IFlashCardPersistence flashcardPersistence;
+    private IUserPersistence userPersistence;
     private LoginManager loginManager;
     private AccountManager accountManager;
     private InvalidAppManagerException initException;
@@ -57,8 +59,6 @@ public class AppManager extends Application {
         try {
             userPersistence = new UserPersistenceFake();
             flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
-            deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
-
             loginManager = new LoginManager(userPersistence);
             accountManager = new AccountManager(userPersistence);
         } catch (InvalidDeckException | EmptyPromptException | EmptyAnswerException exception) {
@@ -68,6 +68,57 @@ public class AppManager extends Application {
                     exception
             );
         }
+    }
+
+    /**
+     * Returns the list of all available decks managed by the application.
+     *
+     * @return list of {@link Deck} instances
+     */
+//    public List<Deck> getDecks() {
+//        return loginManager.getUser().getDecks();
+//    }
+
+    /**
+     * Returns the currently selected active deck.
+     *
+     * @return the active {@link Deck}
+     */
+    public Deck getCurrentDeck() throws UserDeckNotSelectedException, UserNotLoggedInException {
+        return getCurrDeckReader().getDeck();
+    }
+
+    /**
+     * Sets the specified deck as the active deck and updates reader/writer instances.
+     *
+     * @param deck the {@link Deck} to select
+     */
+    public void selectDeck(Deck deck) throws DeckNotInUserException {
+        User u = loginManager.getUser();
+        if (u != null && deck != null && u.getDecks().contains(deck)) {
+            UserManager um = new UserManager(u);
+            um.setCurrDeck(deck); // Or u.setCurrDeck(deck) depending on your UserManager API
+        }
+    }
+
+    /**
+     * Creates a new deck with the given name, adds it to the collection,
+     * and sets it as the active deck.
+     *
+     * @param name the name of the new deck
+     * @return the newly created {@link Deck}, or null if name is empty
+     */
+    public Deck createDeck(String name) throws NullDeckException, DeckNotInUserException {
+        if (name == null || name.trim().isEmpty()) {
+            return null;
+        }
+        Deck newDeck = new Deck(name.trim());
+
+        User u = loginManager.getUser();
+        UserManager um = new UserManager(u);
+        um.addDeck(newDeck);
+        um.setCurrDeck(newDeck);
+        return newDeck;
     }
 
     /**
@@ -136,5 +187,9 @@ public class AppManager extends Application {
         CreateAccountController createAccountController = new CreateAccountController(accountManager, createAccountFragment);
         accountManager.setCreateAccountController(createAccountController);
         return createAccountController;
+    }
+
+    public Set<Deck> getDecks() {
+        return loginManager.getUser().getDecks();
     }
 }

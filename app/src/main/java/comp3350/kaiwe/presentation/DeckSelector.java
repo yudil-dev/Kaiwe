@@ -15,10 +15,15 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
+import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
+import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
 /**
  * DeckSelector
@@ -36,7 +41,7 @@ public class DeckSelector implements IDeckSelector {
         ListView deckListView = sheetView.findViewById(R.id.deckListView);
         Button createDeckButton = sheetView.findViewById(R.id.createDeckButton);
 
-        List<Deck> decks = appManager.getDecks();
+        List<Deck> decks = new ArrayList<>(appManager.getDecks());
         List<String> deckNames = new ArrayList<>();
         for (Deck d : decks) {
             deckNames.add(d.getName());
@@ -51,9 +56,19 @@ public class DeckSelector implements IDeckSelector {
 
         deckListView.setOnItemClickListener((parent, view1, position, id) -> {
             Deck selectedDeck = decks.get(position);
-            appManager.selectDeck(selectedDeck);
+            try {
+                appManager.selectDeck(selectedDeck);
+            } catch (DeckNotInUserException e) {
+                throw new RuntimeException(e);
+            }
             if (listener != null) {
-                listener.onDeckSelected(selectedDeck);
+                try {
+                    listener.onDeckSelected(selectedDeck);
+                } catch (UserDeckNotSelectedException e) {
+                    throw new RuntimeException(e);
+                } catch (UserNotLoggedInException e) {
+                    throw new RuntimeException(e);
+                }
             }
             bottomSheetDialog.dismiss();
         });
@@ -80,10 +95,21 @@ public class DeckSelector implements IDeckSelector {
         builder.setPositiveButton("Create", (dialog, which) -> {
             String deckName = input.getText().toString().trim();
             if (!deckName.isEmpty()) {
-                Deck newDeck = appManager.createDeck(deckName);
+                Deck newDeck = null;
+                try {
+                    newDeck = appManager.createDeck(deckName);
+                } catch (NullDeckException | DeckNotInUserException e) {
+                    throw new RuntimeException(e);
+                }
                 if (newDeck != null) {
                     if (listener != null) {
-                        listener.onDeckSelected(newDeck);
+                        try {
+                            listener.onDeckSelected(newDeck);
+                        } catch (UserDeckNotSelectedException e) {
+                            throw new RuntimeException(e);
+                        } catch (UserNotLoggedInException e) {
+                            throw new RuntimeException(e);
+                        }
                     }
                     Toast.makeText(context, "Deck created and selected: " + deckName, Toast.LENGTH_SHORT).show();
                 }
