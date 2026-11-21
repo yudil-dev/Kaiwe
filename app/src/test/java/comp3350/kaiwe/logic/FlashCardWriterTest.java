@@ -57,9 +57,24 @@ public class FlashCardWriterTest {
     @Test
     @DisplayName("Adding a card to a deck succeeds with valid inputs.")
     public void addCardSuccess() throws EmptyAnswerException, EmptyPromptException{
-
         writer.addCard("What is the Answer to Life, the Universe, and Everything?", "Forty-Two", 4);
         assertEquals(4, deck.getTotalCardCount());
+    }
+
+    @Test
+    @DisplayName("Editing a card in a deck fails with invalid inputs.")
+    public void editCardFail() {
+        assertThrows(EmptyPromptException.class, () ->
+                writer.updateCard(0, "", "Forty-Three")
+        );
+    }
+
+    @Test
+    @DisplayName("Editing a card in a deck succeeds with valid inputs.")
+    public void editCardSuccess() throws EmptyAnswerException, EmptyPromptException{
+        writer.updateCard(0, "What is the Answer to Life, the Universe, and Some Things?", "Forty-Three");
+        assertEquals("What is the Answer to Life, the Universe, and Some Things?", deck.getCards().get(0).getPrompt());
+        assertEquals("Forty-Three", deck.getCards().get(0).getAnswer());
     }
 
     @Test

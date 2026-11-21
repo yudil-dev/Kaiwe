@@ -40,8 +40,7 @@ public class LoginManagerTest {
         try {
             manager.loginUser("default", "default");
         }
-        catch (InvalidCredentialsException e) {}
-        catch (EmptyFieldsException e) {}
+        catch (InvalidCredentialsException | EmptyFieldsException ignored) {}
 
 
         //Assert
@@ -79,13 +78,13 @@ public class LoginManagerTest {
 
         //null username and password
         assertThrows(
-                InvalidCredentialsException.class,
+                EmptyFieldsException.class,
                 ()-> manager.loginUser(null, null)
         );
 
         //empty username and password
         assertThrows(
-                InvalidCredentialsException.class,
+                EmptyFieldsException.class,
                 ()-> manager.loginUser("   ", "    ")
         );
 

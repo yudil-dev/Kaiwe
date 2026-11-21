@@ -24,9 +24,9 @@ public class FlashCardReaderTest {
         deck = new Deck("Biology");
         reader = new FlashCardReader(deck);
 
-        first = new FlashCard("Prompt 1", "Answer 1");
-        second = new FlashCard("Prompt 2", "Answer 2");
-        third = new FlashCard("Prompt 3", "Answer 3");
+        first = new FlashCard("Prompt 1", "Answer 1", 1);
+        second = new FlashCard("Prompt 2", "Answer 2", 2);
+        third = new FlashCard("Prompt 3", "Answer 3", 3);
 
         deck.addCard(first);
         deck.addCard(second);

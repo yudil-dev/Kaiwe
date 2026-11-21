@@ -12,14 +12,14 @@ public class FlashCardTest {
     @Test
     @DisplayName("Retrieves Prompt from a created card.")
     public void retrievePrompt() throws EmptyPromptException, EmptyAnswerException {
-        FlashCard card = new FlashCard("What is the Answer to the Ultimate Question of Life, the Universe, and Everything?", "dummy");
+        FlashCard card = new FlashCard("What is the Answer to the Ultimate Question of Life, the Universe, and Everything?", "dummy", 1);
         assertEquals("What is the Answer to the Ultimate Question of Life, the Universe, and Everything?", card.getPrompt());
     }
 
     @Test
     @DisplayName("Retrieves Answer from a created card.")
     public void retrieveAnswer() throws EmptyPromptException, EmptyAnswerException {
-        FlashCard card = new FlashCard("dummy", "Forty-Two");
+        FlashCard card = new FlashCard("dummy", "Forty-Two", 1);
         assertEquals("Forty-Two", card.getAnswer());
     }
 }
