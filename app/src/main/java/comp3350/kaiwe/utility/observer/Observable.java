@@ -1,4 +1,4 @@
-package comp3350.kaiwe.Observer;
+package comp3350.kaiwe.utility.observer;
 
 public interface Observable {
     void registerObserver(Observer o);

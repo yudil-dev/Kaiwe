@@ -10,7 +10,7 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
-import comp3350.kaiwe.presentation.CreateAccountController;
+import comp3350.kaiwe.presentation.controller.CreateAccountController;
 
 public class AccountManager {
     IFlashCardPersistence flashcardPersistence;

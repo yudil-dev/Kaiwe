@@ -1,6 +1,7 @@
-package comp3350.kaiwe.presentation;
+package comp3350.kaiwe.presentation.controller;
 
 import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.presentation.IFlashCardDisplay;
 
 /**
  * Controller mediating interactions between the flashcard presentation layer

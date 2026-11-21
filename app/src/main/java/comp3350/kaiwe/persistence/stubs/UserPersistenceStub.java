@@ -1,6 +1,5 @@
-package comp3350.kaiwe.persistence;
+package comp3350.kaiwe.persistence.stubs;
 
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,12 +11,11 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
-import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
 
-public class UserPersistenceFake implements IUserPersistence{
+public class UserPersistenceStub implements IUserPersistence{
     Map<String, User> stubUsers;
 
-    public UserPersistenceFake() throws InvalidDeckException, EmptyPromptException, EmptyAnswerException {
+    public UserPersistenceStub() throws InvalidDeckException, EmptyPromptException, EmptyAnswerException {
         this.stubUsers = new HashMap<>();
         createStubUsers();
     }
