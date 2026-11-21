@@ -35,6 +35,6 @@ public class UserManager {
         if (!user.containsDeck(deck)) {
             throw new DeckNotInUserException();
         }
-        user.addDeck(deck);
+        user.setCurrDeck(deck);
     }
 }

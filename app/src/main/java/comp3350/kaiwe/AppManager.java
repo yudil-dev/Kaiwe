@@ -3,6 +3,7 @@ package comp3350.kaiwe;
 import android.app.Application;
 
 import java.util.List;
+import java.util.Set;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
 import comp3350.kaiwe.androidWrappers.AndroidTimerBuilder;
@@ -15,6 +16,7 @@ import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
@@ -85,13 +87,13 @@ public class AppManager extends Application {
      *
      * @param deck the {@link Deck} to select
      */
-//    public void selectDeck(Deck deck) {
-//        if (deck != null && decks.contains(deck)) {
-//            currentDeck = deck;
-//            deckReader = new DeckReader(currentDeck);
-//            deckWriter = new DeckWriter(currentDeck);
-//        }
-//    }
+    public void selectDeck(Deck deck) throws DeckNotInUserException {
+        User u = loginManager.getUser();
+        if (u != null && deck != null && u.getDecks().contains(deck)) {
+            UserManager um = new UserManager(u);
+            um.setCurrDeck(deck); // Or u.setCurrDeck(deck) depending on your UserManager API
+        }
+    }
 
     /**
      * Creates a new deck with the given name, adds it to the collection,
@@ -100,7 +102,7 @@ public class AppManager extends Application {
      * @param name the name of the new deck
      * @return the newly created {@link Deck}, or null if name is empty
      */
-    public Deck createDeck(String name) throws NullDeckException {
+    public Deck createDeck(String name) throws NullDeckException, DeckNotInUserException {
         if (name == null || name.trim().isEmpty()) {
             return null;
         }
@@ -109,6 +111,7 @@ public class AppManager extends Application {
         User u = loginManager.getUser();
         UserManager um = new UserManager(u);
         um.addDeck(newDeck);
+        um.setCurrDeck(newDeck);
         return newDeck;
     }
 
@@ -178,5 +181,9 @@ public class AppManager extends Application {
         CreateAccountController createAccountController = new CreateAccountController(accountManager, createAccountFragment);
         accountManager.setCreateAccountController(createAccountController);
         return createAccountController;
+    }
+
+    public Set<Deck> getDecks() {
+        return loginManager.getUser().getDecks();
     }
 }

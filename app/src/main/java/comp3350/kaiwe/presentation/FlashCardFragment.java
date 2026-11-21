@@ -46,7 +46,13 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         markKnownButton = view.findViewById(R.id.buttonKnown);
         markKnownButton.setOnClickListener(v -> controller.onMarkKnownClicked());
 
-        setupController();
+        try {
+            setupController();
+        } catch (UserDeckNotSelectedException e) {
+            throw new RuntimeException(e);
+        } catch (UserNotLoggedInException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -79,7 +85,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      * Instantiates the controller with the current card data from {@link AppManager}
      * and triggers initial display setup.
      */
-    private void setupController() {
+    private void setupController() throws UserDeckNotSelectedException, UserNotLoggedInException {
         AppManager appManager = (AppManager) requireActivity().getApplicationContext();
         try {
             controller = new FlashCardDisplayController(this, appManager.getCurrDeckReader().getCurrentCard());
@@ -106,7 +112,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         }
 
         try {
-            if (appManager.getCurrDeckReader().getTotalCardCount() == 0 || appManager.getDeckReader().getCurrentCard() == null) {
+            if (appManager.getCurrDeckReader().getTotalCardCount() == 0 || appManager.getCurrDeckReader().getCurrentCard() == null) {
                 displayNoCards();
                 return;
             }
@@ -115,7 +121,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         } catch (UserDeckNotSelectedException e) {
             throw new RuntimeException(e);
         }
-        controller = new FlashCardDisplayController(this, appManager.getDeckReader().getCurrentCard());
+        controller = new FlashCardDisplayController(this, appManager.getCurrDeckReader().getCurrentCard());
         controller.init();
         toggleAnswerButton.setVisibility(VISIBLE);
         markKnownButton.setVisibility(VISIBLE);
@@ -126,7 +132,13 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      * changes the active card index.
      */
     public void refreshCurrentCard() {
-        setupController();
+        try {
+            setupController();
+        } catch (UserDeckNotSelectedException e) {
+            throw new RuntimeException(e);
+        } catch (UserNotLoggedInException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void displayNoCards() {

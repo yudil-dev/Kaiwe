@@ -7,23 +7,34 @@ import comp3350.kaiwe.Observer.Observable;
 import comp3350.kaiwe.Observer.Observer;
 
 public class Deck implements Observable {
+    private static int nextId = 1;
+
+    private final int id;
     private String name;
     private final List<FlashCard> cards;
     private final List<Observer> observers;
     private int currCardIndex;
+
+
+    public Deck(String name) {
+        this(nextId++, name);
+    }
 
     /**
      * Creating a deck instance. Category Implementation could change to be modifiable after the Deck is created
      * User selects from a list of icons/dropdown which dictates the Category.
      * @param name Name of the deck
      */
-    public Deck(String name){
-
+    public Deck(int id, String name){
+        this.id = id;
         this.observers = new ArrayList<>();
 
         this.name = name;
         cards = new ArrayList<FlashCard>();
         this.currCardIndex = 0;
+        if (id >= nextId) {
+            nextId = id + 1;
+        }
     }
 
     public void addCard(FlashCard fc) {
@@ -103,6 +114,10 @@ public class Deck implements Observable {
         notifyObservers();
     }
 
+    public int getId() {
+        return id;
+    }
+
     @Override
     public void registerObserver(Observer o) {
         if (o != null && !observers.contains(o)) {
@@ -119,5 +134,22 @@ public class Deck implements Observable {
     @Override
     public void unregisterObserver(Observer o) {
         observers.remove(o);
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Deck)) {
+            return false;
+        }
+        Deck thatDeck = (Deck) other;
+        return this.id == thatDeck.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(this.id);
     }
 }

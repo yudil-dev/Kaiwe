@@ -100,16 +100,24 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             deckNameButton.setOnClickListener(v -> {
                 IDeckSelector deckSelector = new DeckSelector();
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
-                    reader = appManager.getCurrDeckReader();
-                    if (writer != null) {
+
+                    if (reader != null && reader.getDeck() != null) {
                         reader.getDeck().unregisterObserver(this);
                     }
-                    writer = appManager.getCurrDeckWriter();
-                    reader.getDeck().unregisterObserver(this);
+
+                    try {
+                        reader = appManager.getCurrDeckReader();
+                        writer = appManager.getCurrDeckWriter();
+                    } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
+                        throw new RuntimeException(e);
+                    }
+
+                    reader.getDeck().registerObserver(this);
 
                     if (deckNameButton != null) {
                         deckNameButton.setText(reader.getDeckName() + " ▾");
                     }
+
                     updateCardCounter();
                     update();
                     notifyFragmentCardChanged();

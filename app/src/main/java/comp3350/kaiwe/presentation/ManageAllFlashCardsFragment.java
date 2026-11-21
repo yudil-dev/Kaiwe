@@ -68,7 +68,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
             deckTitleButton.setOnClickListener(v -> {
                 IDeckSelector deckSelector = new DeckSelector();
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
-                    this.deck = appManager.getDeckReader().getDeck();
+                    this.deck = appManager.getCurrDeckReader().getDeck();
                     if (deckTitleButton != null && deck != null) {
                         deckTitleButton.setText(deck.getName() + " ▾");
                     }
@@ -112,7 +112,11 @@ public class ManageAllFlashCardsFragment extends Fragment {
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
         if (!hidden && appManager != null) {
-            this.deck = appManager.getDeckReader().getDeck();
+            try {
+                this.deck = appManager.getCurrDeckReader().getDeck();
+            } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
+                throw new RuntimeException(e);
+            }
             if (deckTitleButton != null && deck != null) {
                 deckTitleButton.setText(deck.getName() + " ▾");
             }
@@ -126,7 +130,11 @@ public class ManageAllFlashCardsFragment extends Fragment {
     public void onResume() {
         super.onResume();
         if (appManager != null) {
-            this.deck = appManager.getDeckReader().getDeck();
+            try {
+                this.deck = appManager.getCurrDeckReader().getDeck();
+            } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
+                throw new RuntimeException(e);
+            }
             if (deckTitleButton != null && deck != null) {
                 deckTitleButton.setText(deck.getName() + " ▾");
             }
