@@ -105,6 +105,17 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
                     .show();
         }
 
+        try {
+            if (appManager.getCurrDeckReader().getTotalCardCount() == 0 || appManager.getDeckReader().getCurrentCard() == null) {
+                displayNoCards();
+                return;
+            }
+        } catch (UserNotLoggedInException e) {
+            throw new RuntimeException(e);
+        } catch (UserDeckNotSelectedException e) {
+            throw new RuntimeException(e);
+        }
+        controller = new FlashCardDisplayController(this, appManager.getDeckReader().getCurrentCard());
         controller.init();
         toggleAnswerButton.setVisibility(VISIBLE);
         markKnownButton.setVisibility(VISIBLE);

@@ -39,7 +39,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     private DeckWriter writer;
     private AppManager appManager;
 
-    private TextView deckNameTextView;
+    private Button deckNameButton;
     private ImageButton nextButton;
     private ImageButton previousButton;
     private Button resetDeckButton;
@@ -94,8 +94,28 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         reader.getDeck().registerObserver(this);
 
         //Bind the activity elements with xml elements
-        deckNameTextView = view.findViewById(R.id.deck_name);
-        deckNameTextView.setText(reader.getDeckName());
+        deckNameButton = view.findViewById(R.id.deck_name);
+        if (deckNameButton != null) {
+            deckNameButton.setText(reader.getDeckName() + " ▾");
+            deckNameButton.setOnClickListener(v -> {
+                IDeckSelector deckSelector = new DeckSelector();
+                deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
+                    reader = appManager.getCurrDeckReader();
+                    if (writer != null) {
+                        reader.getDeck().unregisterObserver(this);
+                    }
+                    writer = appManager.getCurrDeckWriter();
+                    reader.getDeck().unregisterObserver(this);
+
+                    if (deckNameButton != null) {
+                        deckNameButton.setText(reader.getDeckName() + " ▾");
+                    }
+                    updateCardCounter();
+                    update();
+                    notifyFragmentCardChanged();
+                });
+            });
+        }
 
         cardCounterTextView = view.findViewById(R.id.card_counter);
         updateCardCounter();
@@ -117,6 +137,61 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         super.onDestroyView();
         if (writer != null) {
             reader.getDeck().unregisterObserver(this);
+        }
+    }
+
+    /**
+     * Synchronizes the practice view's reader and writer with the currently active deck
+     * when navigating back to the practice tab via bottom navigation.
+     */
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden && appManager != null) {
+            if (writer != null) {
+                reader.getDeck().unregisterObserver(this);
+            }
+            try {
+                reader = appManager.getCurrDeckReader();
+                writer = appManager.getCurrDeckWriter();
+            } catch (UserNotLoggedInException e) {
+                throw new RuntimeException(e);
+            } catch (UserDeckNotSelectedException e) {
+                throw new RuntimeException(e);
+            }
+
+            reader.getDeck().registerObserver(this);
+            if (deckNameButton != null) {
+                deckNameButton.setText(reader.getDeckName() + " ▾");
+            }
+            updateCardCounter();
+            update();
+            notifyFragmentCardChanged();
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (appManager != null) {
+            if (writer != null) {
+                reader.getDeck().unregisterObserver(this);
+            }
+            try {
+                reader = appManager.getCurrDeckReader();
+                writer = appManager.getCurrDeckWriter();
+            } catch (UserNotLoggedInException e) {
+                throw new RuntimeException(e);
+            } catch (UserDeckNotSelectedException e) {
+                throw new RuntimeException(e);
+            }
+
+            reader.getDeck().registerObserver(this);
+            if (deckNameButton != null) {
+                deckNameButton.setText(reader.getDeckName() + " ▾");
+            }
+            updateCardCounter();
+            update();
         }
     }
 
@@ -242,19 +317,4 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         }
     }
 
-    @Override
-    public void onResume() {
-        super.onResume();
-        if (reader != null) {
-            update();
-        }
-    }
-
-    @Override
-    public void onHiddenChanged(boolean hidden) {
-        super.onHiddenChanged(hidden);
-        if (!hidden && reader != null) {
-            update();
-        }
-    }
 }

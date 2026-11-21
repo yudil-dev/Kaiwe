@@ -2,6 +2,8 @@ package comp3350.kaiwe;
 
 import android.app.Application;
 
+import java.util.List;
+
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
 import comp3350.kaiwe.androidWrappers.AndroidTimerBuilder;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
@@ -13,6 +15,9 @@ import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.exceptions.NullDeckException;
+import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.IUserPersistence;
 import comp3350.kaiwe.persistence.UserPersistenceFake;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
@@ -55,6 +60,56 @@ public class AppManager extends Application {
                     exception
             );
         }
+    }
+
+    /**
+     * Returns the list of all available decks managed by the application.
+     *
+     * @return list of {@link Deck} instances
+     */
+//    public List<Deck> getDecks() {
+//        return loginManager.getUser().getDecks();
+//    }
+
+    /**
+     * Returns the currently selected active deck.
+     *
+     * @return the active {@link Deck}
+     */
+    public Deck getCurrentDeck() throws UserDeckNotSelectedException, UserNotLoggedInException {
+        return getCurrDeckReader().getDeck();
+    }
+
+    /**
+     * Sets the specified deck as the active deck and updates reader/writer instances.
+     *
+     * @param deck the {@link Deck} to select
+     */
+//    public void selectDeck(Deck deck) {
+//        if (deck != null && decks.contains(deck)) {
+//            currentDeck = deck;
+//            deckReader = new DeckReader(currentDeck);
+//            deckWriter = new DeckWriter(currentDeck);
+//        }
+//    }
+
+    /**
+     * Creates a new deck with the given name, adds it to the collection,
+     * and sets it as the active deck.
+     *
+     * @param name the name of the new deck
+     * @return the newly created {@link Deck}, or null if name is empty
+     */
+    public Deck createDeck(String name) throws NullDeckException {
+        if (name == null || name.trim().isEmpty()) {
+            return null;
+        }
+        Deck newDeck = new Deck(name.trim());
+
+        User u = loginManager.getUser();
+        UserManager um = new UserManager(u);
+        um.addDeck(newDeck);
+        return newDeck;
     }
 
     /**
