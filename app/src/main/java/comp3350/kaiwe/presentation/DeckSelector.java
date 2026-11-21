@@ -20,6 +20,7 @@ import java.util.Set;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
+import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
@@ -31,6 +32,13 @@ import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
  * and deck creation dialogs.
  */
 public class DeckSelector implements IDeckSelector {
+
+    private DeckWriter writer;
+
+    public DeckSelector(DeckWriter writer) {
+        super();
+        this.writer = writer;
+    }
 
     @Override
     public void showDeckSelectorBottomSheet(Context context, AppManager appManager, OnDeckSelectedListener listener) {
@@ -95,12 +103,7 @@ public class DeckSelector implements IDeckSelector {
         builder.setPositiveButton("Create", (dialog, which) -> {
             String deckName = input.getText().toString().trim();
             if (!deckName.isEmpty()) {
-                Deck newDeck = null;
-                try {
-                    newDeck = appManager.createDeck(deckName);
-                } catch (NullDeckException | DeckNotInUserException e) {
-                    throw new RuntimeException(e);
-                }
+                Deck newDeck = writer.addDeck(deckName);
                 if (newDeck != null) {
                     if (listener != null) {
                         try {

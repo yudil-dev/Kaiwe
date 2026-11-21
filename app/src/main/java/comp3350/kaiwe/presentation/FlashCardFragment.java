@@ -88,7 +88,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
     private void setupController() throws UserDeckNotSelectedException, UserNotLoggedInException {
         AppManager appManager = (AppManager) requireActivity().getApplicationContext();
         try {
-            controller = new FlashCardDisplayController(this, appManager.getCurrDeckReader().getCurrentCard());
+            controller = new FlashCardDisplayController(this, appManager.getCurrFlashCardReader().getCurrentCard());
         } catch (UserNotLoggedInException e) {
 
             //If user somehow gets pasts the login screen and into the app, without logging in, app crashes
@@ -112,7 +112,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         }
 
         try {
-            if (appManager.getCurrDeckReader().getTotalCardCount() == 0 || appManager.getCurrDeckReader().getCurrentCard() == null) {
+            if (appManager.getCurrFlashCardReader().getTotalCardCount() == 0 || appManager.getCurrFlashCardReader().getCurrentCard() == null) {
                 displayNoCards();
                 return;
             }
@@ -121,7 +121,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         } catch (UserDeckNotSelectedException e) {
             throw new RuntimeException(e);
         }
-        controller = new FlashCardDisplayController(this, appManager.getCurrDeckReader().getCurrentCard());
+        controller = new FlashCardDisplayController(this, appManager.getCurrFlashCardReader().getCurrentCard());
         controller.init();
         toggleAnswerButton.setVisibility(VISIBLE);
         markKnownButton.setVisibility(VISIBLE);

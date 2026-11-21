@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
+import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 
@@ -24,6 +25,7 @@ import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 public class ManageAllFlashCardsFragment extends Fragment {
     private AppManager appManager;
     private Deck deck;
+    private DeckWriter deckWriter;
     private FlashCardAdapter adapter;
     private Button deckTitleButton;
 
@@ -43,7 +45,8 @@ public class ManageAllFlashCardsFragment extends Fragment {
 
         this.appManager = (AppManager) requireContext().getApplicationContext();
         try {
-            this.deck = appManager.getCurrDeckReader().getDeck();
+            this.deck = appManager.getCurrFlashCardReader().getDeck();
+            this.deckWriter = appManager.getCurrDeckWriter();
         } catch (UserNotLoggedInException e) {
             new androidx.appcompat.app.AlertDialog.Builder(requireContext())
                     .setTitle("Error")
@@ -68,9 +71,9 @@ public class ManageAllFlashCardsFragment extends Fragment {
         if (deckTitleButton != null && deck != null) {
             deckTitleButton.setText(deck.getName() + " ▾");
             deckTitleButton.setOnClickListener(v -> {
-                IDeckSelector deckSelector = new DeckSelector();
+                IDeckSelector deckSelector = new DeckSelector(deckWriter);
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
-                    this.deck = appManager.getCurrDeckReader().getDeck();
+                    this.deck = appManager.getCurrFlashCardReader().getDeck();
                     if (deckTitleButton != null && deck != null) {
                         deckTitleButton.setText(deck.getName() + " ▾");
                     }
@@ -115,7 +118,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
         super.onHiddenChanged(hidden);
         if (!hidden && appManager != null) {
             try {
-                this.deck = appManager.getCurrDeckReader().getDeck();
+                this.deck = appManager.getCurrFlashCardReader().getDeck();
             } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
                 throw new RuntimeException(e);
             }
@@ -133,7 +136,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
         super.onResume();
         if (appManager != null) {
             try {
-                this.deck = appManager.getCurrDeckReader().getDeck();
+                this.deck = appManager.getCurrFlashCardReader().getDeck();
             } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
                 throw new RuntimeException(e);
             }

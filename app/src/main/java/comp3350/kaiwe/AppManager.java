@@ -8,9 +8,10 @@ import comp3350.kaiwe.exceptions.InvalidAppManagerException;
 import comp3350.kaiwe.androidWrappers.AndroidTimerBuilder;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.AccountManager;
-import comp3350.kaiwe.logic.DeckReader;
-import comp3350.kaiwe.logic.ITimerBuilder;
 import comp3350.kaiwe.logic.DeckWriter;
+import comp3350.kaiwe.logic.FlashCardReader;
+import comp3350.kaiwe.logic.ITimerBuilder;
+import comp3350.kaiwe.logic.FlashCardWriter;
 import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 
@@ -76,7 +77,7 @@ public class AppManager extends Application {
      * @return the active {@link Deck}
      */
     public Deck getCurrentDeck() throws UserDeckNotSelectedException, UserNotLoggedInException {
-        return getCurrDeckReader().getDeck();
+        return getCurrFlashCardReader().getDeck();
     }
 
     /**
@@ -131,7 +132,7 @@ public class AppManager extends Application {
     }
 
 
-    public DeckReader getCurrDeckReader() throws
+    public FlashCardReader getCurrFlashCardReader() throws
             UserNotLoggedInException,
             UserDeckNotSelectedException{
 
@@ -143,11 +144,11 @@ public class AppManager extends Application {
             throw new UserDeckNotSelectedException();
         }
         UserManager um = new UserManager(loginManager.getUser());
-        return new DeckReader(um.getCurrDeck());
+        return new FlashCardReader(um.getCurrDeck());
 
     }
 
-    public DeckWriter getCurrDeckWriter() throws
+    public FlashCardWriter getCurrFlashCardWriter() throws
             UserNotLoggedInException, UserDeckNotSelectedException{
         if (loginManager.getUser() == null) {
             throw new UserNotLoggedInException();
@@ -158,8 +159,22 @@ public class AppManager extends Application {
         }
 
         UserManager um = new UserManager(loginManager.getUser());
-        return new DeckWriter(um.getCurrDeck(), flashcardPersistence);
+        return new FlashCardWriter(um.getCurrDeck(), flashcardPersistence);
     }
+
+    public DeckWriter getCurrDeckWriter() throws UserNotLoggedInException, UserDeckNotSelectedException {
+        if (loginManager.getUser() == null) {
+            throw new UserNotLoggedInException();
+        }
+
+        if (loginManager.getUser().getCurrDeck() == null) {
+            throw new UserDeckNotSelectedException();
+        }
+
+        UserManager um = new UserManager(loginManager.getUser());
+        return new DeckWriter(loginManager.getUser(), deckPersistence);
+    }
+
     /**
      * @param loginFragment the fragment responsible for Login display
      * @return the controller connected to the given model

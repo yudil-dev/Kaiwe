@@ -4,7 +4,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import comp3350.kaiwe.Observer.Observer;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
@@ -18,10 +17,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 
 
-public class DeckWriterTest {
+public class FlashCardWriterTest {
 
     private Deck deck;
-    private DeckWriter writer;
+    private FlashCardWriter writer;
 
     @BeforeEach
     public void setup() {
@@ -35,7 +34,7 @@ public class DeckWriterTest {
 
         }
 
-        this.writer = new DeckWriter(this.deck, mock(IFlashCardPersistence.class));
+        this.writer = new FlashCardWriter(this.deck, mock(IFlashCardPersistence.class));
     }
 
     @Test

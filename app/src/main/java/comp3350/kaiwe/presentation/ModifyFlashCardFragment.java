@@ -18,8 +18,8 @@ import android.widget.Toast;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.logic.DeckReader;
-import comp3350.kaiwe.logic.DeckWriter;
+import comp3350.kaiwe.logic.FlashCardReader;
+import comp3350.kaiwe.logic.FlashCardWriter;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
@@ -35,8 +35,8 @@ public class ModifyFlashCardFragment extends Fragment {
     public static final int NO_CARD = -1;
 
     private AppManager appManager;
-    private DeckReader deckReader;
-    private DeckWriter deckWriter;
+    private FlashCardReader flashCardReader;
+    private FlashCardWriter flashCardWriter;
     private int editingIndex = NO_CARD;
 
     public ModifyFlashCardFragment() {}
@@ -55,8 +55,8 @@ public class ModifyFlashCardFragment extends Fragment {
         // set instance vars
         this.appManager = (AppManager) requireContext().getApplicationContext();
         try {
-            deckReader = appManager.getCurrDeckReader();
-            deckWriter = appManager.getCurrDeckWriter();
+            flashCardReader = appManager.getCurrFlashCardReader();
+            flashCardWriter = appManager.getCurrFlashCardWriter();
         } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
             throw new RuntimeException(e);
         }
@@ -81,8 +81,8 @@ public class ModifyFlashCardFragment extends Fragment {
     }
 
     public void setExistingOrNew(TextView taskName, EditText editPrompt, EditText editAnswer, Button button, ImageButton delete) {
-        if (editingIndex != NO_CARD && editingIndex < deckReader.getTotalCardCount()) { // existing card
-            FlashCard existing = deckReader.getCard(editingIndex);
+        if (editingIndex != NO_CARD && editingIndex < flashCardReader.getTotalCardCount()) { // existing card
+            FlashCard existing = flashCardReader.getCard(editingIndex);
             if (editPrompt != null) {
                 editPrompt.setText(existing.getPrompt());
             }
@@ -123,11 +123,11 @@ public class ModifyFlashCardFragment extends Fragment {
                 String prompt = editPrompt != null ? editPrompt.getText().toString() : "";
                 String answer = editAnswer != null ? editAnswer.getText().toString() : "";
                 try {
-                    boolean isEditing = editingIndex != NO_CARD && editingIndex < deckReader.getTotalCardCount();
+                    boolean isEditing = editingIndex != NO_CARD && editingIndex < flashCardReader.getTotalCardCount();
                     if (isEditing) {
-                        deckWriter.updateCard(editingIndex, prompt, answer);
+                        flashCardWriter.updateCard(editingIndex, prompt, answer);
                     } else {
-                        deckWriter.addCard(prompt, answer, 0);
+                        flashCardWriter.addCard(prompt, answer, 0);
                     }
                     if (editPrompt != null) editPrompt.setText("");
                     if (editAnswer != null) editAnswer.setText("");
@@ -149,8 +149,8 @@ public class ModifyFlashCardFragment extends Fragment {
     public void setUpDeleteAction(ImageButton delete, EditText editPrompt, EditText editAnswer) {
         if (delete != null) {
             delete.setOnClickListener(it -> {
-                if (editingIndex != NO_CARD && editingIndex < deckReader.getTotalCardCount()) {
-                    deckWriter.removeCard(editingIndex);
+                if (editingIndex != NO_CARD && editingIndex < flashCardReader.getTotalCardCount()) {
+                    flashCardWriter.removeCard(editingIndex);
                     if (editPrompt != null) editPrompt.setText("");
                     if (editAnswer != null) editAnswer.setText("");
 

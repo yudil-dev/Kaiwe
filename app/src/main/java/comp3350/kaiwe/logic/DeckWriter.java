@@ -1,69 +1,33 @@
 package comp3350.kaiwe.logic;
 
 import comp3350.kaiwe.objects.Deck;
-import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 
 /**
- * Logic for manipulating flash cards inside of decks.
+ * Logic for manipulating decks.
  */
 public class DeckWriter {
 
-    private final Deck deck;
-    private IFlashCardPersistence persistence;
+    private final User user;
+    private IDeckPersistence persistence;
 
-    public DeckWriter(final Deck deck, IFlashCardPersistence persistence) {
+    public DeckWriter(final User user, IDeckPersistence persistence) {
+        this.user = user;
         this.persistence = persistence;
-        this.deck = deck;
     }
 
     /**
      * Adds a card to deck
-     * @param prompt Prompt to be answered
-     * @param answer Answer to prompt
-     * @throws EmptyPromptException If Prompt is empty
-     * @throws EmptyAnswerException If Answer is empty
+     * @param name Name of the deck.
      */
-    public void addCard(String prompt, String answer, int id) throws EmptyPromptException, EmptyAnswerException {
-        FlashCard newCard = new FlashCard(prompt, answer, id);
-        deck.getCards().add(newCard);
-        persistence.saveFlashCard(deck, newCard);
-    }
+    public Deck addDeck(String name) {
+        Deck newDeck = new Deck(name);
+        user.addDeck(newDeck);
+        persistence.saveDeck(user, newDeck);
 
-    /**
-     * Adds a card to deck
-     * @param prompt Prompt to be answered
-     * @param answer Answer to prompt
-     * @throws EmptyPromptException If Prompt is empty
-     * @throws EmptyAnswerException If Answer is empty
-     */
-    public void updateCard(int editingIndex, String prompt, String answer) throws EmptyPromptException, EmptyAnswerException {
-        int id = deck.getCard(editingIndex).getID();
-        FlashCard newCard = new FlashCard(prompt, answer, id);
-        deck.updateCard(editingIndex, newCard);
-        persistence.updateFlashCard(newCard);
-    }
-
-    /**
-     * Removes a card from a deck
-     * @param index index of card to be removed
-     */
-    public void removeCard(int index) {
-        FlashCard toRemove = deck.getCard(index);
-        deck.removeCard(index);
-        persistence.deleteFlashCard(toRemove);
-    }
-
-
-    public void markCurrentCardKnown() {
-        if (!deck.getCards().isEmpty()) {
-            deck.getCurrCard().setKnown(true);
-        }
-    }
-
-    public void resetDeck() {
-        deck.reset();
+        return newDeck;
     }
 }
