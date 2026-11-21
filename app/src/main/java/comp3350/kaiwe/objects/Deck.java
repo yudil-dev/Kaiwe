@@ -28,6 +28,7 @@ public class Deck implements Observable {
 
     public void setID(int id) {
         this.id = id;
+        notifyObservers();
     }
 
     public void addCard(FlashCard fc) {
