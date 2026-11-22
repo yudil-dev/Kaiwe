@@ -8,11 +8,11 @@ import static org.junit.Assert.assertTrue;
 import android.content.Context;
 
 import androidx.test.core.app.ApplicationProvider;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.robolectric.RobolectricTestRunner;
 
 import java.util.List;
 
@@ -29,7 +29,7 @@ import comp3350.kaiwe.persistence.sqlite.UserPersistenceSQLite;
  * Integration tests verifying interaction between
  * FlashCardReader, FlashCardWriter and UserPersistenceSQLite, FlashCardPersistenceSQLite.
  */
-@RunWith(RobolectricTestRunner.class)
+@RunWith(AndroidJUnit4.class)
 public class DeckIntegrationTest {
 
     private Deck deck;
