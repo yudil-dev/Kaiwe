@@ -32,7 +32,7 @@ public class UserManagerTest {
     public void testValidDeckAddition() throws NullDeckException{
 
         //Arrange
-        Deck d = new Deck("Default Deck");
+        Deck d = new Deck(1, "Default Deck");
 
         //Act
         manager.addDeck(d);
@@ -51,7 +51,7 @@ public class UserManagerTest {
     @DisplayName("Remove Deck From user")
     public void testRemovingDeckFromUser() throws NullDeckException{
         //Arrange
-        Deck d = new Deck("Default Deck");
+        Deck d = new Deck(1, "Default Deck");
         manager.addDeck(d);
 
         //Act

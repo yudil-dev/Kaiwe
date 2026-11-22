@@ -57,6 +57,10 @@ dependencies {
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
+    //Robolectric & AndroidX Test
+    androidTestImplementation("org.robolectric:robolectric:4.14.1")
+    androidTestImplementation("androidx.test:core:1.6.1")
+
     //Mockito
     testImplementation("org.mockito:mockito-junit-jupiter:5.24.0")
 

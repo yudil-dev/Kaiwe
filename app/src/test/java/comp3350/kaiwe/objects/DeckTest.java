@@ -15,11 +15,11 @@ public class DeckTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        deck = new Deck("Biology");
+        deck = new Deck(1, "Biology");
 
-        card1 = new FlashCard("Prompt 1", "Answer 1");
-        card2 = new FlashCard("Prompt 2", "Answer 2");
-        card3 = new FlashCard("Prompt 3", "Answer 3");
+        card1 = new FlashCard("Prompt 1", "Answer 1", 1);
+        card2 = new FlashCard("Prompt 2", "Answer 2", 2);
+        card3 = new FlashCard("Prompt 3", "Answer 3", 3);
 
         deck.addCard(card1);
         deck.addCard(card2);

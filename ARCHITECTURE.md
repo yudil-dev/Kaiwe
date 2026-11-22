@@ -21,6 +21,9 @@ The application source code is located under `app/src/main/java/comp3350/kaiwe/`
 *   **`persistence/`**  
     *   *What it is*: Handles data access and storage abstraction through interfaces
     *   *Key components*: `DeckPersistenceStub`.
+*   **`utility/`**  
+    *   *What it is*: Contains supporting files for program functionality
+    *   *Key components*: `Observable`, `Observer`, `AndroidTimer`, `AndroidTimerBuilder`.
 *   **Application Entry Point**  
     *   *What it is*: Manages global application initialization and state. 
     *   *Key component*: `AppManager.java`.

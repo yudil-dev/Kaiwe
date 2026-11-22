@@ -1,0 +1,100 @@
+package comp3350.kaiwe.integration;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+import android.content.Context;
+
+import androidx.test.core.app.ApplicationProvider;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import comp3350.kaiwe.logic.AccountManager;
+import comp3350.kaiwe.logic.LoginManager;
+import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
+import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.User;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
+import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
+import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
+import comp3350.kaiwe.persistence.sqlite.UserPersistenceSQLite;
+
+/**
+ * Integration tests verifying interaction between
+ * AccountManager, LoginManager, UserManager and UserPersistenceSQLite, DeckPersistenceSQLite.
+ */
+@RunWith(AndroidJUnit4.class)
+public class UserAccountIntegrationTest {
+
+    private IUserPersistence userPersistence;
+    private AccountManager accountManager;
+    private LoginManager loginManager;
+
+    @Before
+    public void setUp() {
+        Context context = ApplicationProvider.getApplicationContext();
+
+        userPersistence = new UserPersistenceSQLite(context);
+        IDeckPersistence deckPersistence = new DeckPersistenceSQLite(context);
+        IFlashCardPersistence flashCardPersistence = new FlashCardPersistenceSQLite(context);
+
+        accountManager = new AccountManager(userPersistence, deckPersistence, flashCardPersistence);
+        loginManager = new LoginManager(userPersistence);
+    }
+
+    @Test
+    public void testCreateAccountIntegration() throws Exception {
+        String username = "sqlite_user_" + System.currentTimeMillis();
+        User newUser = accountManager.createAccount(username, "password123");
+
+        assertNotNull(newUser);
+        assertEquals(username, newUser.getUsername());
+
+        // Verify retrieval directly from SQLite persistence
+        User retrievedUser = userPersistence.getOneUser(username);
+        assertNotNull("User should be persisted in SQLite", retrievedUser);
+        assertEquals(username, retrievedUser.getUsername());
+        assertEquals("password123", retrievedUser.getPassword());
+        assertNotNull("Default deck should be saved in SQLite for user", retrievedUser.getCurrDeck());
+    }
+
+    @Test
+    public void testLoginIntegration() throws Exception {
+        String username = "login_user_" + System.currentTimeMillis();
+        accountManager.createAccount(username, "securepass");
+
+        loginManager.loginUser(username, "securepass");
+
+        User loggedInUser = loginManager.getUser();
+        assertNotNull(loggedInUser);
+        assertEquals(username, loggedInUser.getUsername());
+    }
+
+    @Test(expected = InvalidCredentialsException.class)
+    public void testInvalidLoginThrowsException() throws Exception {
+        loginManager.loginUser("nonexistent_user", "wrongpass");
+    }
+
+    @Test
+    public void testUserManagerDeckIntegration() throws Exception {
+        loginManager.loginUser("admin", "admin");
+        User admin = loginManager.getUser();
+
+        UserManager userManager = new UserManager(admin);
+
+        Deck newDeck = new Deck(100, "Physics");
+        userManager.addDeck(newDeck);
+
+        assertTrue(userManager.hasDeck(newDeck));
+
+        userManager.setCurrDeck(newDeck);
+        assertEquals("Physics", userManager.getCurrDeck().getName());
+    }
+}

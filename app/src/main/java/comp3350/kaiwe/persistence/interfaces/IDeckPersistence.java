@@ -24,6 +24,7 @@ public interface IDeckPersistence {
      *
      * @param currUser The user that the deck belongs to.
      * @param deck the deck to add into the table.
+     * @return ID of the deck.
      */
-    void saveDeck(User currUser, Deck deck);
+    int saveDeck(User currUser, Deck deck);
 }
