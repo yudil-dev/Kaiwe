@@ -21,11 +21,12 @@ public class DeckWriter {
 
     /**
      * Adds a card to deck
+     * Note: Empty deck name is not possible under standard operation.
      * @param name Name of the deck.
      */
     public Deck addDeck(String name) {
         Deck newDeck = new Deck(-1, name);
-        persistence.saveDeck(user, newDeck);
+        newDeck.setID(persistence.saveDeck(user, newDeck));
         user.addDeck(newDeck);
 
         return newDeck;

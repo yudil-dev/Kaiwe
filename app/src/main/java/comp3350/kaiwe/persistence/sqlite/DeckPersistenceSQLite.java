@@ -51,7 +51,7 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
     }
 
     @Override
-    public void saveDeck(User currUser, Deck deck) {
+    public int saveDeck(User currUser, Deck deck) {
         String[] parameters = new String[2];
         parameters[0] = deck.getName();
         parameters[1] = currUser.getUsername();
@@ -59,5 +59,6 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
         // Sets the deck of the ID after it's saved to the database
         // Ensures there are no ID "Collisions" with live DMO objects.
         deck.setID(exec(ADD_QUERY, parameters));
+        return deck.getID();
     }
 }
