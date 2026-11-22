@@ -9,6 +9,8 @@ import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
+import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
 
 /**
  * In-memory stub implementation of {@link IDeckPersistence} providing sample seed data
@@ -21,16 +23,22 @@ public class DeckPersistenceStub implements IDeckPersistence {
      * Initializes the persistence stub and populates it with a default "Biology" deck.
      *
      */
-    public DeckPersistenceStub() throws EmptyAnswerException, EmptyPromptException {
+    public DeckPersistenceStub() {
         Deck deck = new Deck(1, "Biology");
-        deck.addCard(new FlashCard("What organelle is known as the powerhouse of the cell?", "Mitochondria", 0));
-        deck.addCard(new FlashCard("Which organelle is responsible for synthesizing proteins?", "Ribosome", 1));
-        deck.addCard(new FlashCard("What organelle contains digestive enzymes to break down waste?", "Lysosome", 2));
-        deck.addCard(new FlashCard("Which organelle modifies, sorts, and packages proteins for secretion?", "Golgi apparatus", 3));
-        deck.addCard(new FlashCard("What rigid layer outside the plasma membrane provides structure to plant cells?", "Cell wall", 4));
-        deck.addCard(new FlashCard("Where does photosynthesis take place inside plant cells?", "Chloroplast", 5));
+        IFlashCardPersistence flashCards= new FlashCardPersistenceStub();
+
+        List<FlashCard> cards = null;
+        try {
+            cards = flashCards.getCardsFromDeck(1);
+        } catch (EmptyPromptException | EmptyAnswerException e) {
+            throw new RuntimeException(e);
+        }
+        for(int i = 0; i < cards.size(); i++) {
+            deck.addCard(cards.get(i));
+        }
 
         result = new ArrayList<Deck>();
+
         result.add(deck);
     }
 

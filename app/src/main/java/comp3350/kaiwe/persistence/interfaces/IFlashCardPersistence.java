@@ -30,7 +30,7 @@ public interface IFlashCardPersistence {
      *
      * @param fc the flash card to modify inside the table
      */
-    void updateFlashCard(FlashCard fc);
+    void updateFlashCard(FlashCard fc) throws EmptyPromptException, EmptyAnswerException;
 
     /** Adds one flash card into the database.
      *

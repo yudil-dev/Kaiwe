@@ -15,16 +15,21 @@ import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 public class UserPersistenceStub implements IUserPersistence{
     Map<String, User> stubUsers;
 
-    public UserPersistenceStub() throws InvalidDeckException, EmptyPromptException, EmptyAnswerException {
+    public UserPersistenceStub() {
         this.stubUsers = new HashMap<>();
         createStubUsers();
     }
-    private void createStubUsers() throws InvalidDeckException, EmptyPromptException, EmptyAnswerException {
+    private void createStubUsers() {
         User admin = new User("admin", "admin");
         IDeckPersistence deckPersistenceStub;
         deckPersistenceStub = new DeckPersistenceStub();
 
-        List<Deck> allDecks = deckPersistenceStub.getDecksForUser("admin");
+        List<Deck> allDecks = null;
+        try {
+            allDecks = deckPersistenceStub.getDecksForUser("admin");
+        } catch (EmptyPromptException | EmptyAnswerException e) {
+            throw new RuntimeException(e);
+        }
 
         for(int i = 0; i < allDecks.size(); i++) {
             admin.addDeck(allDecks.get(i));

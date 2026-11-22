@@ -5,6 +5,12 @@ import android.app.Application;
 import java.util.Set;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
+import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
+import comp3350.kaiwe.persistence.stubs.FlashCardPersistenceStub;
+import comp3350.kaiwe.persistence.stubs.UserPersistenceStub;
 import comp3350.kaiwe.utility.androidWrappers.AndroidTimerBuilder;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.AccountManager;
