@@ -1,0 +1,64 @@
+package comp3350.kaiwe.logic;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import comp3350.kaiwe.logic.exceptions.NullDeckException;
+import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.User;
+
+public class UserManagerTest {
+    User user;
+    UserManager manager;
+
+    @BeforeEach
+    public void setup() {
+        user = new User("default", "default");
+        manager = new UserManager(user);
+    }
+
+    @Test
+    @DisplayName("Add Valid Deck to User")
+    public void testValidDeckAddition() throws NullDeckException{
+
+        //Arrange
+        Deck d = new Deck(1, "Default Deck");
+
+        //Act
+        manager.addDeck(d);
+
+        //Assert
+        assertTrue(manager.hasDeck(d));
+    }
+
+    @Test
+    @DisplayName("Adding empty deck to user throws Exception")
+    public void testAddingNullDeckThrowsException(){
+        assertThrows(NullDeckException.class, () -> manager.addDeck(null));
+    }
+
+    @Test
+    @DisplayName("Remove Deck From user")
+    public void testRemovingDeckFromUser() throws NullDeckException{
+        //Arrange
+        Deck d = new Deck(1, "Default Deck");
+        manager.addDeck(d);
+
+        //Act
+        manager.removeDeck(d);
+
+        //Assert
+        assertFalse(manager.hasDeck(d));
+    }
+
+}

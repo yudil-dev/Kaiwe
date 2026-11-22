@@ -32,6 +32,7 @@ android {
     testOptions {
         unitTests.all {
             it.useJUnitPlatform()
+            it.jvmArgs("-XX:+EnableDynamicAgentLoading")
         }
     }
 }
@@ -39,17 +40,28 @@ android {
 dependencies {
 
     implementation(libs.activity.ktx)
+    implementation(libs.annotation)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    implementation(libs.sqlite)
+    implementation(libs.sqlite.framework)
     testImplementation(libs.junit)
     testImplementation(libs.junit.jupiter)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 
+    //Junit
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.2")
     testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.2")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.2")
-
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    //Robolectric & AndroidX Test
+    androidTestImplementation("org.robolectric:robolectric:4.14.1")
+    androidTestImplementation("androidx.test:core:1.6.1")
+
+    //Mockito
+    testImplementation("org.mockito:mockito-junit-jupiter:5.24.0")
+
 }
