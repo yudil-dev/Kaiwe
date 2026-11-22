@@ -15,7 +15,10 @@ import org.junit.jupiter.api.Test;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.UsernameInUseException;
 import comp3350.kaiwe.objects.User;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 public class AccountManagerTest {
@@ -26,7 +29,8 @@ public class AccountManagerTest {
 
         IUserPersistence userPersistence = mock(IUserPersistence.class);
         IDeckPersistence deckPersistence = mock(IDeckPersistence.class);
-        AccountManager manager = new AccountManager(userPersistence, deckPersistence);
+        IFlashCardPersistence flashCardPersistence = mock(IFlashCardPersistence.class);
+        AccountManager manager = new AccountManager(userPersistence, deckPersistence, flashCardPersistence);
         String username = "default";
         String password = "default";
 
@@ -36,12 +40,9 @@ public class AccountManagerTest {
             assertNotNull(createdUser);
             assertEquals(username, createdUser.getUsername());
             assertEquals(password, createdUser.getPassword());
-            verify(persistence).saveUser(createdUser);
-        } catch (EmptyFieldsException | UsernameInUseException e) {
+            verify(userPersistence).saveUser(createdUser);
+        } catch (EmptyFieldsException | UsernameInUseException | EmptyPromptException | EmptyAnswerException e) {
             fail();
         }
-
-
     }
-
 }
