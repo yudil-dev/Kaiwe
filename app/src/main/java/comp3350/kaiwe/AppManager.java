@@ -17,7 +17,6 @@ import comp3350.kaiwe.logic.PomodoroTimerManager;
 
 import comp3350.kaiwe.logic.UserManager;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
-import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
@@ -63,24 +62,6 @@ public class AppManager extends Application {
     }
 
     /**
-     * Returns the list of all available decks managed by the application.
-     *
-     * @return list of {@link Deck} instances
-     */
-//    public List<Deck> getDecks() {
-//        return loginManager.getUser().getDecks();
-//    }
-
-    /**
-     * Returns the currently selected active deck.
-     *
-     * @return the active {@link Deck}
-     */
-    public Deck getCurrentDeck() throws UserDeckNotSelectedException, UserNotLoggedInException {
-        return getCurrFlashCardReader().getDeck();
-    }
-
-    /**
      * Sets the specified deck as the active deck and updates reader/writer instances.
      *
      * @param deck the {@link Deck} to select
@@ -91,26 +72,6 @@ public class AppManager extends Application {
             UserManager um = new UserManager(u);
             um.setCurrDeck(deck); // Or u.setCurrDeck(deck) depending on your UserManager API
         }
-    }
-
-    /**
-     * Creates a new deck with the given name, adds it to the collection,
-     * and sets it as the active deck.
-     *
-     * @param name the name of the new deck
-     * @return the newly created {@link Deck}, or null if name is empty
-     */
-    public Deck createDeck(String name) throws NullDeckException, DeckNotInUserException {
-        if (name == null || name.trim().isEmpty()) {
-            return null;
-        }
-        Deck newDeck = new Deck(-1, name.trim());
-
-        User u = loginManager.getUser();
-        UserManager um = new UserManager(u);
-        um.addDeck(newDeck);
-        um.setCurrDeck(newDeck);
-        return newDeck;
     }
 
     /**
@@ -180,9 +141,7 @@ public class AppManager extends Application {
      * @return the controller connected to the given model
      */
     public LoginController setLoginActivity(LoginFragment loginFragment){
-        LoginController loginController = new LoginController(loginManager, loginFragment);
-        loginManager.setLoginController(loginController);
-        return loginController;
+        return new LoginController(loginManager, loginFragment);
     }
 
     /**
@@ -190,9 +149,7 @@ public class AppManager extends Application {
      * @return the controller connected to the given model
      */
     public CreateAccountController setCreateAccountActivity(CreateAccountFragment createAccountFragment){
-        CreateAccountController createAccountController = new CreateAccountController(accountManager, createAccountFragment);
-        accountManager.setCreateAccountController(createAccountController);
-        return createAccountController;
+        return new CreateAccountController(accountManager, createAccountFragment);
     }
 
     public Set<Deck> getDecks() {

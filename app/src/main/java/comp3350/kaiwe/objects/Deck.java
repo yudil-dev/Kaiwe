@@ -36,11 +36,6 @@ public class Deck implements Observable {
         notifyObservers();
     }
 
-    public void removeCard(FlashCard fc) {
-        cards.remove(fc);
-        adjustIndexPostRemoval();
-    }
-
     public void removeCard(int index) {
         cards.remove(index);
         adjustIndexPostRemoval();

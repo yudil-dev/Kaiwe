@@ -6,24 +6,15 @@ import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
-import comp3350.kaiwe.presentation.controller.LoginController;
 
 public class LoginManager {
 
-    User user;
+    private User user;
     IUserPersistence persistence;
-    LoginController loginController;
 
     public LoginManager(IUserPersistence persistence) {
         this.persistence = persistence;
         this.user = null;
-    }
-
-    /**
-     * @param loginController a Controller for the login display
-     */
-    public void setLoginController(LoginController loginController){
-        this.loginController = loginController;
     }
 
     public void loginUser(String username, String password) throws

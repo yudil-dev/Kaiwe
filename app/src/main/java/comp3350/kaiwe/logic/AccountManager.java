@@ -10,25 +10,16 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
-import comp3350.kaiwe.presentation.controller.CreateAccountController;
 
 public class AccountManager {
     IFlashCardPersistence flashcardPersistence;
     IDeckPersistence deckPersistence;
     IUserPersistence userPersistence;
-    CreateAccountController createAccountController;
 
     public AccountManager(IUserPersistence userPersistence, IDeckPersistence deckPersistence, IFlashCardPersistence flashcardPersistence) {
         this.flashcardPersistence = flashcardPersistence;
         this.userPersistence = userPersistence;
         this.deckPersistence = deckPersistence;
-    }
-
-    /**
-     * @param createAccountController a Controller for the Create Account  display
-     */
-    public void setCreateAccountController(CreateAccountController createAccountController) {
-        this.createAccountController = createAccountController;
     }
 
     public User createAccount(String username, String password)

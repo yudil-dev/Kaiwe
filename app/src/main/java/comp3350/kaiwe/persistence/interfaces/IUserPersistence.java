@@ -1,7 +1,5 @@
 package comp3350.kaiwe.persistence.interfaces;
 
-import java.sql.SQLException;
-
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
