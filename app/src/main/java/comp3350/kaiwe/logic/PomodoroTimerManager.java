@@ -53,17 +53,21 @@ public class PomodoroTimerManager {
      * @param millisRemaining the updated period time
      */
     public void timerUpdated(long millisRemaining) {
-        long minutes = TimeUnit.MILLISECONDS.toMinutes(millisRemaining);
-        long seconds = TimeUnit.MILLISECONDS.toSeconds(millisRemaining)
-                - TimeUnit.MINUTES.toSeconds(minutes);
+        if (this.currSession != null) {
+            long minutes = TimeUnit.MILLISECONDS.toMinutes(millisRemaining);
+            long seconds = TimeUnit.MILLISECONDS.toSeconds(millisRemaining)
+                    - TimeUnit.MINUTES.toSeconds(minutes);
 
-        this.currSession.updateCurrTimeRemaining(minutes, seconds);
-        this.pomodoroTimerNotifier.timerUpdated(minutes, seconds);
+            this.currSession.updateCurrTimeRemaining(minutes, seconds);
+            this.pomodoroTimerNotifier.timerUpdated(minutes, seconds);
+        }
     }
 
     public void beginSession() {
-        this.currSession.beginWork(timerBuilder.createTimer(
-                TimeUnit.MINUTES.toMillis(this.currSession.getWorkLengthMinutes()), this));
+        if (this.currSession != null) {
+            this.currSession.beginWork(timerBuilder.createTimer(
+                    TimeUnit.MINUTES.toMillis(this.currSession.getWorkLengthMinutes()), this));
+        }
     }
 
     /**
@@ -94,18 +98,24 @@ public class PomodoroTimerManager {
 
     // Creates a new session timer
     public void pauseTimer() {
-        this.currSession.resetTimer(this.timerBuilder.createTimer(TimeUnit.MINUTES.toMillis(this.currSession.getCurrMinutesLeft())
-                                            + TimeUnit.SECONDS.toMillis(this.currSession.getCurrSecondsLeft()), this));
+        if (this.currSession != null) {
+            this.currSession.resetTimer(this.timerBuilder.createTimer(TimeUnit.MINUTES.toMillis(this.currSession.getCurrMinutesLeft())
+                    + TimeUnit.SECONDS.toMillis(this.currSession.getCurrSecondsLeft()), this));
+        }
     }
 
     public void resumeTimer() {
-        this.currSession.resumeTimer();
+        if (this.currSession != null) {
+            this.currSession.resumeTimer();
+        }
     }
 
     // Transition out of the currently running timer
     public void stopTimer() {
-        this.pomodoroTimerNotifier.createTimerStarted();
-        this.currSession.stopTimer();
-        this.currSession = null;
+        if (this.currSession != null) {
+            this.pomodoroTimerNotifier.createTimerStarted();
+            this.currSession.stopTimer();
+            this.currSession = null;
+        }
     }
 }

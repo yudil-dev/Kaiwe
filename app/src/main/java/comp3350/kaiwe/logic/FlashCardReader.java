@@ -52,10 +52,6 @@ public class FlashCardReader {
         return deck.getCurrCard();
     }
 
-    public boolean isCurrentCardKnown() {
-        return getCurrentCard().isKnown();
-    }
-
     public int getCurrCardIndex() {
         return this.deck.getCurrCardIndex();
     }
