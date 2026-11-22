@@ -1,5 +1,5 @@
 package comp3350.kaiwe.integration;
-import comp3350.kaiwe.Observer.Observer;
+import comp3350.kaiwe.utility.observer.Observer;
 
 /**
  * Test Observer implementation to record notification counts.
