@@ -37,6 +37,7 @@ public class FlashCardDisplayController {
         view.toggleAnswer(practiceManager.getCurrAnswer(), practiceManager.getCurrPrompt());
     }
 
+    // Alerts the practice manager that a card is known
     public void onMarkKnownClicked() {
         this.practiceManager.currCardMarkedAsKnown();
     }

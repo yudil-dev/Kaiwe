@@ -18,6 +18,12 @@ import comp3350.kaiwe.logic.DeckPracticeManager;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.presentation.IDeckSelectorV2;
 
+/**
+ * PracticeTabDeckSelector is a controller class that is responsible
+ * for coordinating the display of the practice tab deck selection
+ * with a DeckPracticeManager
+ */
+
 public class PracticeTabDeckSelector implements IDeckSelectorV2 {
 
     private DeckPracticeManager deckPracticeManager;
@@ -26,6 +32,7 @@ public class PracticeTabDeckSelector implements IDeckSelectorV2 {
         this.deckPracticeManager = deckPracticeManager;
     }
 
+    // Display the select deck screen and set up listeners
     @Override
     public void showDeckSelectorBottomSheet(Context context, AppManager appManager) {
         BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(context);
@@ -34,8 +41,11 @@ public class PracticeTabDeckSelector implements IDeckSelectorV2 {
 
         ListView deckListView = sheetView.findViewById(R.id.deckListView);
         Button createDeckButton = sheetView.findViewById(R.id.createDeckButton);
+
+        // Hide create deck button as it isn't relevant for the practice tab
         createDeckButton.setVisibility(INVISIBLE);
 
+        // Show list of decks
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 context,
                 android.R.layout.simple_list_item_1,
@@ -43,6 +53,7 @@ public class PracticeTabDeckSelector implements IDeckSelectorV2 {
         );
         deckListView.setAdapter(adapter);
 
+        // Set up listener for when a deck is selected
         deckListView.setOnItemClickListener((parent, view1, position, id) -> {
             try {
                 this.deckPracticeManager.selectNewDeck(position);

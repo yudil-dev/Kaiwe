@@ -29,8 +29,6 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
     @Override
     public User getOneUser(String username) throws EmptyPromptException, EmptyAnswerException {
 
-
-
         SupportSQLiteDatabase db = getReadableDatabase();
 
         String[] parameters = {username};

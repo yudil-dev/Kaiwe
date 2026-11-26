@@ -140,6 +140,10 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         }
     }
 
+    public DeckPracticeManager getDeckPracticeManager() {
+        return this.deckPracticeManager;
+    }
+
     public void updateDeck() {
         notifyFragmentCardChanged();
         updateCardCounter();
@@ -252,10 +256,10 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         cardCounterTextView.setText(counterText);
     }
 
-    public DeckPracticeManager getDeckPracticeManager() {
-        return this.deckPracticeManager;
-    }
-
+    /**
+     * Refresh state of screen upon notification that alterations
+     * have been made
+     */
     public void update() {
         flashcardReader = this.deckPracticeManager.getCurrFlashCardReader();
         if (deckNameButton != null) {

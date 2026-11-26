@@ -9,6 +9,14 @@ import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.utility.observer.Observable;
 import comp3350.kaiwe.utility.observer.Observer;
 
+/**
+ * DeckPracticeManager is a logic class responsible for managing
+ * operations to do with practicing a deck of cards
+ * It implements Observer and Observable so it can be notified of
+ * the state of deck objects, and so that it can notify observers
+ * of changes to its state
+ */
+
 public class DeckPracticeManager implements Observer, Observable {
 
     private UserManager userManager;
@@ -32,14 +40,6 @@ public class DeckPracticeManager implements Observer, Observable {
         return getCurrFlashCardReader().getCurrentCard().getAnswer();
     }
 
-    public void resetDeck() {
-        for (FlashCard card : this.originalDeck.getCards()) {
-            card.setKnown(false);
-        }
-        this.currDeck = this.originalDeck.copy();
-        notifyObservers();
-    }
-
     public FlashCardReader getCurrFlashCardReader() {
         return new FlashCardReader(this.currDeck);
     }
@@ -53,12 +53,21 @@ public class DeckPracticeManager implements Observer, Observable {
         return deckNames;
     }
 
+    public void resetDeck() {
+        this.originalDeck.reset();
+        this.currDeck = this.originalDeck.copy();
+    }
+
+    /**
+     * Set the old deck back to its original state and set up the new deck
+     * @param deckIndex the index of the deck selected
+     * @throws DeckNotInUserException if the deck does not exist
+     */
     public void selectNewDeck(int deckIndex) throws DeckNotInUserException {
-        for (FlashCard card : this.originalDeck.getCards()) {
-            card.setKnown(false);
-        }
         this.originalDeck.unregisterObserver(this);
+        this.originalDeck.reset();
         this.originalDeck = this.userManager.getDecks().get(deckIndex);
+
         this.userManager.setCurrSelectedDeck(originalDeck);
         this.originalDeck.registerObserver(this);
         this.currDeck = this.originalDeck.copy();
@@ -66,6 +75,7 @@ public class DeckPracticeManager implements Observer, Observable {
         notifyObservers();
     }
 
+    // Update the current card to being known
     public void currCardMarkedAsKnown() {
         FlashCard currCard = getCurrFlashCardReader().getCurrentCard();
         currCard.setKnown(true);
@@ -73,6 +83,7 @@ public class DeckPracticeManager implements Observer, Observable {
         update();
     }
 
+    // Update state of current deck as changes were made
     @Override
     public void update() {
         int prevIndex = this.currDeck.getCurrCardIndex();

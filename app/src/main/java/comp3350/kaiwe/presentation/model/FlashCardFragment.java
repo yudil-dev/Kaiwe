@@ -19,7 +19,6 @@ import comp3350.kaiwe.logic.FlashCardReader;
 import comp3350.kaiwe.presentation.controller.FlashCardDisplayController;
 import comp3350.kaiwe.presentation.IFlashCardDisplay;
 
-
 /**
  * Fragment responsible for rendering an individual flashcard view, displaying
  * the prompt, handling the reveal action, and showing the hidden answer.
@@ -108,6 +107,9 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         setupController();
     }
 
+    /*
+    Ensure screen represents correct state of no cards
+     */
     public void displayNoCards() {
         toggleAnswerButton.setVisibility(INVISIBLE);
         promptTextView.setText(R.string.NoCardsRemaining);

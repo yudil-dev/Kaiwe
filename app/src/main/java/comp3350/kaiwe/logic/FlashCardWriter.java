@@ -55,15 +55,4 @@ public class FlashCardWriter {
         deck.removeCard(index);
         persistence.deleteFlashCard(toRemove);
     }
-
-
-    public void markCurrentCardKnown() {
-        if (!deck.getCards().isEmpty()) {
-            deck.getCurrCard().setKnown(true);
-        }
-    }
-
-    public void resetDeck() {
-        deck.reset();
-    }
 }
