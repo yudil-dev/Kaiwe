@@ -1,0 +1,59 @@
+package comp3350.kaiwe.presentation.controller;
+
+import static android.view.View.INVISIBLE;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.ListView;
+import android.widget.Toast;
+
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+
+import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.R;
+import comp3350.kaiwe.logic.DeckPracticeManager;
+import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
+import comp3350.kaiwe.presentation.IDeckSelectorV2;
+
+public class PracticeTabDeckSelector implements IDeckSelectorV2 {
+
+    private DeckPracticeManager deckPracticeManager;
+
+    public PracticeTabDeckSelector(DeckPracticeManager deckPracticeManager) {
+        this.deckPracticeManager = deckPracticeManager;
+    }
+
+    @Override
+    public void showDeckSelectorBottomSheet(Context context, AppManager appManager) {
+        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(context);
+        View sheetView = LayoutInflater.from(context).inflate(R.layout.dialog_deck_selector, null);
+        bottomSheetDialog.setContentView(sheetView);
+
+        ListView deckListView = sheetView.findViewById(R.id.deckListView);
+        Button createDeckButton = sheetView.findViewById(R.id.createDeckButton);
+        createDeckButton.setVisibility(INVISIBLE);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                context,
+                android.R.layout.simple_list_item_1,
+                this.deckPracticeManager.getAllDeckNames()
+        );
+        deckListView.setAdapter(adapter);
+
+        deckListView.setOnItemClickListener((parent, view1, position, id) -> {
+            try {
+                this.deckPracticeManager.selectNewDeck(position);
+            }
+            catch (DeckNotInUserException e) {
+                Toast.makeText(adapter.getContext(), "Deck selection did not work.", Toast.LENGTH_SHORT).show();
+            }
+
+            bottomSheetDialog.dismiss();
+        });
+
+        bottomSheetDialog.show();
+    }
+}

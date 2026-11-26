@@ -1,5 +1,6 @@
 package comp3350.kaiwe.logic;
 
+import java.util.ArrayList;
 import java.util.Set;
 
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
@@ -55,5 +56,9 @@ public class UserManager {
         }
         user.setCurrDeck(deck);
         userPersistence.updateSelectedDeck(deck.getID(), user.getUsername());
+    }
+
+    public ArrayList<Deck> getDecks() {
+        return new ArrayList<>(this.user.getDecks());
     }
 }

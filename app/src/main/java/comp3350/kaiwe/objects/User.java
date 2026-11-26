@@ -1,6 +1,6 @@
 package comp3350.kaiwe.objects;
 
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
 
@@ -13,7 +13,7 @@ public class User {
     public User(String username, String password) {
         this.username = username;
         this.password = password;
-        decks = new HashSet<>();
+        decks = new LinkedHashSet<>();
         currDeck = null;
     }
 
