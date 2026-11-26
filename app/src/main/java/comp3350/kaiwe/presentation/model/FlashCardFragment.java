@@ -14,6 +14,7 @@ import androidx.fragment.app.Fragment;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
+import comp3350.kaiwe.logic.DeckPracticeManager;
 import comp3350.kaiwe.logic.FlashCardReader;
 import comp3350.kaiwe.presentation.controller.FlashCardDisplayController;
 import comp3350.kaiwe.presentation.IFlashCardDisplay;
@@ -83,14 +84,15 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
     private void setupController() {
         DeckDisplayFragment fragment = (DeckDisplayFragment) getParentFragment();
         if (fragment != null) {
-            FlashCardReader flashCardReader = fragment.getDeckPracticeManager().getCurrFlashCardReader();
-            controller = new FlashCardDisplayController(this, flashCardReader.getCurrentCard());
+            DeckPracticeManager deckPracticeManager = fragment.getDeckPracticeManager();
+            FlashCardReader flashCardReader = deckPracticeManager.getCurrFlashCardReader();
+            controller = new FlashCardDisplayController(this, flashCardReader.getCurrentCard(), deckPracticeManager);
 
                 if (flashCardReader.getTotalCardCount() == 0 || flashCardReader.getCurrentCard() == null) {
                     displayNoCards();
                     return;
                 }
-            controller = new FlashCardDisplayController(this, flashCardReader.getCurrentCard());
+            controller = new FlashCardDisplayController(this, flashCardReader.getCurrentCard(), deckPracticeManager);
             controller.init();
             toggleAnswerButton.setVisibility(VISIBLE);
             markKnownButton.setVisibility(VISIBLE);
@@ -109,33 +111,5 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         toggleAnswerButton.setVisibility(INVISIBLE);
         promptTextView.setText(R.string.NoCardsRemaining);
         markKnownButton.setVisibility(INVISIBLE);
-    }
-
-    public void setCardKnown(boolean isKnown) {
-
-        if (markKnownButton != null) {
-            if (isKnown) {
-                markKnownButton.setText(R.string.mark_unknown);
-            } else {
-                markKnownButton.setText(R.string.mark_known);
-            }
-        }
-
-        View fragmentView = getView(); // Or view.findViewById(R.id.your_card_container_id)
-
-        if (fragmentView != null) {
-            fragmentView.setBackgroundResource(android.R.color.transparent);
-        }
-
-        if (getParentFragment() != null && getParentFragment().getView() != null) {
-
-            View outerBackground = getParentFragment().getView();
-
-            if (isKnown) {
-                outerBackground.setBackgroundResource(R.color.card_known_green);
-            } else {
-                outerBackground.setBackgroundResource(R.color.mainBackground);
-            }
-        }
     }
 }

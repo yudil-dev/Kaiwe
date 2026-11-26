@@ -26,6 +26,7 @@ public class DeckPracticeManager implements Observer, Observable {
 
     public void resetDeck() {
         this.currDeck = this.originalDeck.copy();
+        notifyObservers();
     }
 
     public FlashCardReader getCurrFlashCardReader() {
@@ -42,8 +43,6 @@ public class DeckPracticeManager implements Observer, Observable {
     }
 
     public void selectNewDeck(int deckIndex) throws DeckNotInUserException {
-
-
         this.originalDeck.unregisterObserver(this);
         this.originalDeck = this.userManager.getDecks().get(deckIndex);
         this.userManager.setCurrSelectedDeck(originalDeck);
@@ -51,6 +50,12 @@ public class DeckPracticeManager implements Observer, Observable {
         this.currDeck = this.originalDeck;
 
         notifyObservers();
+    }
+
+    public void cardMarkedAsKnown(FlashCard card) {
+        if (card.isKnown()) {
+            this.currDeck.removeCard(card);
+        }
     }
 
     @Override

@@ -1,5 +1,6 @@
 package comp3350.kaiwe.presentation.controller;
 
+import comp3350.kaiwe.logic.DeckPracticeManager;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.presentation.IFlashCardDisplay;
 
@@ -8,9 +9,10 @@ import comp3350.kaiwe.presentation.IFlashCardDisplay;
  * ({@link IFlashCardDisplay}) and the underlying object({@link FlashCard}).
  */
 public class FlashCardDisplayController {
+
+    private DeckPracticeManager practiceManager;
     private final IFlashCardDisplay view;
     private final FlashCard flashCard;
-
 
     /**
      * Constructs a controller bound to a specific display view and card manager.
@@ -18,9 +20,10 @@ public class FlashCardDisplayController {
      * @param view             the display interface implemented by the UI component
      * @param flashCard the logic manager providing card content
      */
-    public FlashCardDisplayController(IFlashCardDisplay view, FlashCard flashCard) {
+    public FlashCardDisplayController(IFlashCardDisplay view, FlashCard flashCard, DeckPracticeManager deckPracticeManager) {
         this.view = view;
         this.flashCard = flashCard;
+        this.practiceManager = deckPracticeManager;
     }
 
     /**
@@ -28,7 +31,6 @@ public class FlashCardDisplayController {
      */
     public void init() {
         view.setPrompt(flashCard.getPrompt());
-        view.setCardKnown(flashCard.isKnown());
     }
 
     /**
@@ -40,7 +42,7 @@ public class FlashCardDisplayController {
     }
 
     public void onMarkKnownClicked() {
-        flashCard.setKnown(!flashCard.isKnown()); // Toggles known/unknown (or setKnown(true) if one-way)
-        view.setCardKnown(flashCard.isKnown());
+        flashCard.setKnown(true);
+        this.practiceManager.cardMarkedAsKnown(flashCard);
     }
 }
