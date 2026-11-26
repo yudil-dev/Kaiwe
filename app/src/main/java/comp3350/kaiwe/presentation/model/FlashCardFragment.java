@@ -86,13 +86,14 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         if (fragment != null) {
             DeckPracticeManager deckPracticeManager = fragment.getDeckPracticeManager();
             FlashCardReader flashCardReader = deckPracticeManager.getCurrFlashCardReader();
-            controller = new FlashCardDisplayController(this, flashCardReader.getCurrentCard(), deckPracticeManager);
+            controller = new FlashCardDisplayController(this, deckPracticeManager);
 
-                if (flashCardReader.getTotalCardCount() == 0 || flashCardReader.getCurrentCard() == null) {
-                    displayNoCards();
-                    return;
-                }
-            controller = new FlashCardDisplayController(this, flashCardReader.getCurrentCard(), deckPracticeManager);
+            if (flashCardReader.getTotalCardCount() == 0) {
+                displayNoCards();
+                return;
+            }
+
+            controller = new FlashCardDisplayController(this, deckPracticeManager);
             controller.init();
             toggleAnswerButton.setVisibility(VISIBLE);
             markKnownButton.setVisibility(VISIBLE);

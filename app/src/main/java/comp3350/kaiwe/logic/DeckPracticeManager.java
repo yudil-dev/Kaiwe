@@ -19,18 +19,29 @@ public class DeckPracticeManager implements Observer, Observable {
     public DeckPracticeManager(UserManager userManager) {
         this.userManager = userManager;
         this.originalDeck = userManager.getCurrSelectedDeck();
-        this.currDeck = this.originalDeck;
+        this.currDeck = this.originalDeck.copy();
         this.originalDeck.registerObserver(this);
         this.observers = new ArrayList<>();
     }
 
+    public String getCurrPrompt() {
+        return getCurrFlashCardReader().getCurrentCard().getPrompt();
+    }
+
+    public String getCurrAnswer() {
+        return getCurrFlashCardReader().getCurrentCard().getAnswer();
+    }
+
     public void resetDeck() {
+        for (FlashCard card : this.originalDeck.getCards()) {
+            card.setKnown(false);
+        }
         this.currDeck = this.originalDeck.copy();
         notifyObservers();
     }
 
     public FlashCardReader getCurrFlashCardReader() {
-        return new FlashCardReader(currDeck);
+        return new FlashCardReader(this.currDeck);
     }
 
     public ArrayList<String> getAllDeckNames() {
@@ -43,19 +54,23 @@ public class DeckPracticeManager implements Observer, Observable {
     }
 
     public void selectNewDeck(int deckIndex) throws DeckNotInUserException {
+        for (FlashCard card : this.originalDeck.getCards()) {
+            card.setKnown(false);
+        }
         this.originalDeck.unregisterObserver(this);
         this.originalDeck = this.userManager.getDecks().get(deckIndex);
         this.userManager.setCurrSelectedDeck(originalDeck);
         this.originalDeck.registerObserver(this);
-        this.currDeck = this.originalDeck;
+        this.currDeck = this.originalDeck.copy();
 
         notifyObservers();
     }
 
-    public void cardMarkedAsKnown(FlashCard card) {
-        if (card.isKnown()) {
-            this.currDeck.removeCard(card);
-        }
+    public void currCardMarkedAsKnown() {
+        FlashCard currCard = getCurrFlashCardReader().getCurrentCard();
+        currCard.setKnown(true);
+        this.currDeck.removeCard(currCard);
+        update();
     }
 
     @Override
