@@ -104,8 +104,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
 
         resetDeckButton = view.findViewById(R.id.buttonReset);
 
-        //change this to deckWriter.notifyAll();
-        resetDeckButton.setOnClickListener(v -> deckPracticeManager.resetDeck());
+        resetDeckButton.setOnClickListener(v -> resetDeck());
     }
 
     /**
@@ -179,6 +178,17 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     private void showButtons() {
         nextButton.setVisibility(VISIBLE);
         previousButton.setVisibility(VISIBLE);
+    }
+
+    // Restart deck session, alerting the user if there are no cards that
+    // can be studied in the deck
+    private void resetDeck() {
+        try {
+            this.deckPracticeManager.resetDeck();
+        } catch (EmptyDeckException e) {
+            String message = "There are no cards in the original deck.";
+            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+        }
     }
 
     /**

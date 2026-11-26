@@ -76,6 +76,7 @@ public class User {
     }
 
     public boolean containsDeck(Deck d) {
+        boolean c = decks.contains(d);
         return decks.contains(d);
     }
 

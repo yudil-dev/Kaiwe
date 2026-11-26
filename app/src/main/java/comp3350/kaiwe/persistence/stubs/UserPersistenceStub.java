@@ -3,6 +3,7 @@ package comp3350.kaiwe.persistence.stubs;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
@@ -47,13 +48,24 @@ public class UserPersistenceStub implements IUserPersistence{
 
     @Override
     public void updateSelectedDeck(int deckId, String username) {
-        // TODO: IMplement this
+        User user = stubUsers.get(username.toLowerCase());
+        if (user != null && (user.getLastSelectedDeck() == null || user.getLastSelectedDeck().getID() != deckId)) {
+            Set<Deck> decks = user.getDecks();
+            for (Deck deck : decks) {
+                if (deck.getID() == deckId) {
+                    user.setLastSelectedDeck(deck);
+                }
+            }
+        }
     }
 
     @Override
     public int getLastSelectedDeckIndex(String username) {
-        // TODO: IMplement this
-        return 0;
+        User user = stubUsers.get(username.toLowerCase());
+        if (user != null) {
+            return user.getLastSelectedDeck().getID();
+        }
+        return -1;
     }
 
     @Override

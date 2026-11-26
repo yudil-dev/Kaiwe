@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
+import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.utility.observer.Observable;
@@ -53,7 +54,12 @@ public class DeckPracticeManager implements Observer, Observable {
         return deckNames;
     }
 
-    public void resetDeck() {
+    public void resetDeck() throws EmptyDeckException {
+
+        if (this.originalDeck.getCards().isEmpty()) {
+            throw new EmptyDeckException();
+        }
+
         this.originalDeck.reset();
         this.currDeck = this.originalDeck.copy();
     }
@@ -64,15 +70,18 @@ public class DeckPracticeManager implements Observer, Observable {
      * @throws DeckNotInUserException if the deck does not exist
      */
     public void selectNewDeck(int deckIndex) throws DeckNotInUserException {
-        this.originalDeck.unregisterObserver(this);
-        this.originalDeck.reset();
-        this.originalDeck = this.userManager.getDecks().get(deckIndex);
+        if (this.userManager.getDecks().get(deckIndex) != this.originalDeck) {
+            this.originalDeck.unregisterObserver(this);
+            this.originalDeck.reset();
 
-        this.userManager.setCurrSelectedDeck(originalDeck);
-        this.originalDeck.registerObserver(this);
-        this.currDeck = this.originalDeck.copy();
+            this.originalDeck = this.userManager.getDecks().get(deckIndex);
 
-        notifyObservers();
+            this.userManager.setCurrSelectedDeck(originalDeck);
+            this.originalDeck.registerObserver(this);
+            this.currDeck = this.originalDeck.copy();
+
+            notifyObservers();
+        }
     }
 
     // Update the current card to being known

@@ -29,7 +29,7 @@ public class FlashCardWriter {
     public void addCard(String prompt, String answer, int id) throws EmptyPromptException, EmptyAnswerException {
         FlashCard newCard = new FlashCard(prompt, answer, id);
         deck.addCard(newCard);
-        persistence.saveFlashCard(deck, newCard);
+        newCard.setID(persistence.saveFlashCard(deck, newCard));
     }
 
     /**

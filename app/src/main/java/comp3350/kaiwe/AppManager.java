@@ -6,6 +6,9 @@ import java.util.Set;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
 import comp3350.kaiwe.logic.DeckPracticeManager;
+import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
+import comp3350.kaiwe.persistence.stubs.FlashCardPersistenceStub;
+import comp3350.kaiwe.persistence.stubs.UserPersistenceStub;
 import comp3350.kaiwe.utility.androidWrappers.AndroidTimerBuilder;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.AccountManager;
@@ -56,9 +59,12 @@ public class AppManager extends Application {
     public void onCreate() {
         super.onCreate();
 
-        flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
-        deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
-        userPersistence = new UserPersistenceSQLite(getApplicationContext());
+//        flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
+//        deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
+//        userPersistence = new UserPersistenceSQLite(getApplicationContext());
+        flashcardPersistence = new FlashCardPersistenceStub();
+        deckPersistence = new DeckPersistenceStub();
+        userPersistence = new UserPersistenceStub();
         loginManager = new LoginManager(userPersistence);
         accountManager = new AccountManager(userPersistence, deckPersistence, flashcardPersistence);
     }
