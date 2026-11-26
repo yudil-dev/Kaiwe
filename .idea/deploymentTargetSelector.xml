@@ -4,32 +4,21 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-11-22T06:26:46.521387929Z">
+        <DropdownSelection timestamp="2026-11-25T16:09:13.373265400Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="PhysicalDevice" identifier="serial=ZY32MFFWMP" />
+              <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\Jocelyn\.android\avd\Pixel_9a_4.avd" />
             </handle>
           </Target>
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="DeckIntegrationTest">
+      <SelectionState runConfigName="Tests in 'comp3350.kaiwe.integration'">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-11-21T22:02:08.776018246Z">
+        <DropdownSelection timestamp="2026-10-21T14:54:23.865080Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="LocalEmulator" identifier="path=/home/dex/.config/.android/avd/Medium_Phone.avd" />
-            </handle>
-          </Target>
-        </DropdownSelection>
-        <DialogSelection />
-      </SelectionState>
-      <SelectionState runConfigName="UserAccountIntegrationTest">
-        <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-11-21T22:02:08.776018246Z">
-          <Target type="DEFAULT_BOOT">
-            <handle>
-              <DeviceId pluginId="LocalEmulator" identifier="path=/home/dex/.config/.android/avd/Medium_Phone.avd" />
+              <DeviceId pluginId="LocalEmulator" identifier="path=/Users/laseadeosun/.android/avd/Pixel_9a.avd" />
             </handle>
           </Target>
         </DropdownSelection>

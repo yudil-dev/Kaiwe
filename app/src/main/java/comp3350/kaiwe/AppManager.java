@@ -5,6 +5,7 @@ import android.app.Application;
 import java.util.Set;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
+import comp3350.kaiwe.logic.DeckPracticeManager;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
@@ -75,7 +76,7 @@ public class AppManager extends Application {
     public void selectDeck(Deck deck) throws DeckNotInUserException {
         User u = loginManager.getUser();
         if (u != null && deck != null && u.getDecks().contains(deck)) {
-            UserManager um = new UserManager(u);
+            UserManager um = new UserManager(u, userPersistence);
             um.setCurrDeck(deck); // Or u.setCurrDeck(deck) depending on your UserManager API
         }
     }
@@ -110,7 +111,7 @@ public class AppManager extends Application {
         if (loginManager.getUser().getCurrDeck() == null) {
             throw new UserDeckNotSelectedException();
         }
-        UserManager um = new UserManager(loginManager.getUser());
+        UserManager um = new UserManager(loginManager.getUser(), userPersistence);
         return new FlashCardReader(um.getCurrDeck());
 
     }
@@ -125,7 +126,7 @@ public class AppManager extends Application {
             throw new UserDeckNotSelectedException();
         }
 
-        UserManager um = new UserManager(loginManager.getUser());
+        UserManager um = new UserManager(loginManager.getUser(), userPersistence);
         return new FlashCardWriter(um.getCurrDeck(), flashcardPersistence);
     }
 
@@ -138,7 +139,7 @@ public class AppManager extends Application {
             throw new UserDeckNotSelectedException();
         }
 
-        UserManager um = new UserManager(loginManager.getUser());
+        UserManager um = new UserManager(loginManager.getUser(),userPersistence);
         return new DeckWriter(loginManager.getUser(), deckPersistence);
     }
 
@@ -160,5 +161,15 @@ public class AppManager extends Application {
 
     public Set<Deck> getDecks() {
         return loginManager.getUser().getDecks();
+    }
+
+    public DeckPracticeManager getDeckPracticeManager() throws UserNotLoggedInException{
+
+        if (loginManager.getUser() == null) {
+            throw new UserNotLoggedInException();
+        }
+
+        UserManager um = new UserManager(loginManager.getUser(), userPersistence);
+        return new DeckPracticeManager(um);
     }
 }

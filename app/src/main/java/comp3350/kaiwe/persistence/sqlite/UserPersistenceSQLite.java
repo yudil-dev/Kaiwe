@@ -16,6 +16,8 @@ import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPersistence {
     final static String READ_QUERY = "select * from users where username=?";
     final static String ADD_QUERY = "insert into users(username, password) values (?, ?)";
+    final static String UPDATE_QUERY = "update users set currSelectedDeckIndex = ? WHERE username = ?";
+    final static String READ_LAST_SELECTED_QUERY = "select currSelectedDeckIndex from users WHERE username = ?";
 
     final private DeckPersistenceSQLite getDecks;
 
@@ -53,5 +55,28 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
         parameters[1] = user.getPassword();
 
         exec(ADD_QUERY, parameters);
+    }
+
+    @Override
+    public void updateSelectedDeck(int deckId, String username) {
+        String[] parameters = new String[2];
+        parameters[0] = "" + deckId;
+        parameters[1] = username;
+
+        exec(UPDATE_QUERY, parameters);
+    }
+
+    @Override
+    public int getLastSelectedDeckIndex(String username) {
+        SupportSQLiteDatabase db = getReadableDatabase();
+        String[] parameters = {username};
+        Cursor cursor = db.query(READ_LAST_SELECTED_QUERY, parameters);
+        int result = -1;
+
+        if(cursor.moveToNext()) {
+            result = cursor.getInt(0);
+        }
+
+        return result;
     }
 }

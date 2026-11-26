@@ -1,15 +1,28 @@
 package comp3350.kaiwe.logic;
 
+import java.util.Set;
+
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 public class UserManager {
 
     User user;
-    public UserManager(User user) {
+    IUserPersistence userPersistence;
+    public UserManager(User user, IUserPersistence userPersistence) {
         this.user = user;
+        int selectedId = userPersistence.getLastSelectedDeckIndex(user.getUsername());
+        Set<Deck> decks = user.getDecks();
+
+        // Ensure the selected deck is that last deck selected
+        for (Deck deck : decks) {
+            if (deck.getID() == selectedId) {
+                user.setCurrDeck(deck);
+            }
+        }
     }
 
     public void addDeck(Deck deck) throws NullDeckException{
@@ -18,6 +31,10 @@ public class UserManager {
         }
         user.addDeck(deck);
 
+    }
+
+    public String getUsername() {
+        return this.user.getUsername();
     }
 
     public boolean hasDeck(Deck deck) {
@@ -37,5 +54,6 @@ public class UserManager {
             throw new DeckNotInUserException();
         }
         user.setCurrDeck(deck);
+        userPersistence.updateSelectedDeck(deck.getID(), user.getUsername());
     }
 }

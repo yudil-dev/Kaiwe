@@ -107,6 +107,15 @@ public class Deck implements Observable {
         return id;
     }
 
+    // Create a copy of the deck with the same flash cards
+    public Deck copy() {
+        Deck deck = new Deck(this.id, this.name);
+        for (FlashCard card : this.cards) {
+            deck.addCard(card);
+        }
+        return deck;
+    }
+
     @Override
     public void registerObserver(Observer o) {
         if (o != null && !observers.contains(o)) {

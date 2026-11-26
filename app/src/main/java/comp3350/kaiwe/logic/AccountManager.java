@@ -52,11 +52,10 @@ public class AccountManager {
             throw new RuntimeException(e);
         }
 
-
         userPersistence.saveUser(createdUser);
         deckPersistence.saveDeck(createdUser, defaultDeck);
         flashcardPersistence.saveFlashCard(defaultDeck, defaultFC);
-
+        userPersistence.updateSelectedDeck(defaultDeck.getID(), createdUser.getUsername());
 
         return createdUser;
     }
