@@ -16,6 +16,7 @@ import java.util.Set;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 public class UserManagerTest {
     User user;
@@ -24,7 +25,7 @@ public class UserManagerTest {
     @BeforeEach
     public void setup() {
         user = new User("default", "default");
-        manager = new UserManager(user);
+        manager = new UserManager(user, mock(IUserPersistence.class));
     }
 
     @Test
@@ -61,4 +62,9 @@ public class UserManagerTest {
         assertFalse(manager.hasDeck(d));
     }
 
+    @Test
+    @DisplayName("Remove Deck From user")
+    public void testCurrManagedDeck() {
+
+    }
 }

@@ -59,12 +59,9 @@ public class AppManager extends Application {
     public void onCreate() {
         super.onCreate();
 
-//        flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
-//        deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
-//        userPersistence = new UserPersistenceSQLite(getApplicationContext());
-        flashcardPersistence = new FlashCardPersistenceStub();
-        deckPersistence = new DeckPersistenceStub();
-        userPersistence = new UserPersistenceStub();
+        flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
+        deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
+        userPersistence = new UserPersistenceSQLite(getApplicationContext());
         loginManager = new LoginManager(userPersistence);
         accountManager = new AccountManager(userPersistence, deckPersistence, flashcardPersistence);
     }
