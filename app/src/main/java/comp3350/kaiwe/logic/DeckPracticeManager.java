@@ -18,7 +18,8 @@ public class DeckPracticeManager implements Observer, Observable {
 
     public DeckPracticeManager(UserManager userManager) {
         this.userManager = userManager;
-        this.originalDeck = userManager.getCurrDeck();
+        this.originalDeck = userManager.getCurrSelectedDeck();
+        this.currDeck = this.originalDeck;
         this.originalDeck.registerObserver(this);
         this.observers = new ArrayList<>();
     }
@@ -41,15 +42,20 @@ public class DeckPracticeManager implements Observer, Observable {
     }
 
     public void selectNewDeck(int deckIndex) throws DeckNotInUserException {
+
+
         this.originalDeck.unregisterObserver(this);
         this.originalDeck = this.userManager.getDecks().get(deckIndex);
-        this.userManager.setCurrDeck(originalDeck);
+        this.userManager.setCurrSelectedDeck(originalDeck);
         this.originalDeck.registerObserver(this);
+        this.currDeck = this.originalDeck;
+
         notifyObservers();
     }
 
     @Override
     public void update() {
+        int prevIndex = this.currDeck.getCurrCardIndex();
         // Update current deck when the original deck has been updated
         this.currDeck = new Deck(this.currDeck.getID(), this.currDeck.getName());
         for (FlashCard card : this.originalDeck.getCards()) {
@@ -57,12 +63,20 @@ public class DeckPracticeManager implements Observer, Observable {
                 this.currDeck.addCard(card);
             }
         }
+        if (prevIndex >= this.currDeck.getCards().size()) {
+            prevIndex = this.currDeck.getCards().size() - 1;
+        }
+        for (int i = 0; i < prevIndex; i++) {
+            this.currDeck.incrementCurrCardIndex();
+        }
         notifyObservers();
     }
 
     @Override
     public void registerObserver(Observer o) {
-        this.observers.add(o);
+        if (o != null && !observers.contains(o)) {
+            observers.add(o);
+        }
     }
 
     @Override

@@ -6,12 +6,6 @@ import java.util.Set;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
 import comp3350.kaiwe.logic.DeckPracticeManager;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
-import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
-import comp3350.kaiwe.persistence.stubs.FlashCardPersistenceStub;
-import comp3350.kaiwe.persistence.stubs.UserPersistenceStub;
 import comp3350.kaiwe.utility.androidWrappers.AndroidTimerBuilder;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.AccountManager;
@@ -61,6 +55,7 @@ public class AppManager extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+
         flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
         deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
         userPersistence = new UserPersistenceSQLite(getApplicationContext());
@@ -77,7 +72,7 @@ public class AppManager extends Application {
         User u = loginManager.getUser();
         if (u != null && deck != null && u.getDecks().contains(deck)) {
             UserManager um = new UserManager(u, userPersistence);
-            um.setCurrDeck(deck); // Or u.setCurrDeck(deck) depending on your UserManager API
+            um.setCurrManagedDeck(deck); // Or u.setCurrDeck(deck) depending on your UserManager API
         }
     }
 
@@ -108,11 +103,11 @@ public class AppManager extends Application {
             throw new UserNotLoggedInException();
         }
 
-        if (loginManager.getUser().getCurrDeck() == null) {
+        if (loginManager.getUser().getCurrManageDeckSelected() == null) {
             throw new UserDeckNotSelectedException();
         }
         UserManager um = new UserManager(loginManager.getUser(), userPersistence);
-        return new FlashCardReader(um.getCurrDeck());
+        return new FlashCardReader(um.getCurrManagedDeck());
 
     }
 
@@ -122,12 +117,12 @@ public class AppManager extends Application {
             throw new UserNotLoggedInException();
         }
 
-        if (loginManager.getUser().getCurrDeck() == null) {
+        if (loginManager.getUser().getCurrManageDeckSelected() == null) {
             throw new UserDeckNotSelectedException();
         }
 
         UserManager um = new UserManager(loginManager.getUser(), userPersistence);
-        return new FlashCardWriter(um.getCurrDeck(), flashcardPersistence);
+        return new FlashCardWriter(um.getCurrManagedDeck(), flashcardPersistence);
     }
 
     public DeckWriter getCurrDeckWriter() throws UserNotLoggedInException, UserDeckNotSelectedException {
@@ -135,7 +130,7 @@ public class AppManager extends Application {
             throw new UserNotLoggedInException();
         }
 
-        if (loginManager.getUser().getCurrDeck() == null) {
+        if (loginManager.getUser().getCurrManageDeckSelected() == null) {
             throw new UserDeckNotSelectedException();
         }
 

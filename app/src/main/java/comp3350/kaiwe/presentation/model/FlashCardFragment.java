@@ -14,8 +14,7 @@ import androidx.fragment.app.Fragment;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.logic.FlashCardReader;
 import comp3350.kaiwe.presentation.controller.FlashCardDisplayController;
 import comp3350.kaiwe.presentation.IFlashCardDisplay;
 
@@ -48,13 +47,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         markKnownButton = view.findViewById(R.id.buttonKnown);
         markKnownButton.setOnClickListener(v -> controller.onMarkKnownClicked());
 
-        try {
-            setupController();
-        } catch (UserDeckNotSelectedException e) {
-            throw new RuntimeException(e);
-        } catch (UserNotLoggedInException e) {
-            throw new RuntimeException(e);
-        }
+        setupController();
     }
 
     /**
@@ -87,46 +80,21 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      * Instantiates the controller with the current card data from {@link AppManager}
      * and triggers initial display setup.
      */
-    private void setupController() throws UserDeckNotSelectedException, UserNotLoggedInException {
-        AppManager appManager = (AppManager) requireActivity().getApplicationContext();
-        try {
-            controller = new FlashCardDisplayController(this, appManager.getCurrFlashCardReader().getCurrentCard());
-        } catch (UserNotLoggedInException e) {
+    private void setupController() {
+        DeckDisplayFragment fragment = (DeckDisplayFragment) getParentFragment();
+        if (fragment != null) {
+            FlashCardReader flashCardReader = fragment.getDeckPracticeManager().getCurrFlashCardReader();
+            controller = new FlashCardDisplayController(this, flashCardReader.getCurrentCard());
 
-            //If user somehow gets pasts the login screen and into the app, without logging in, app crashes
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Error")
-                    .setMessage("No User Logged In!")
-                    .setCancelable(false)
-                    .setPositiveButton("OK", (dialog, which) -> {
-                        throw new RuntimeException("No User Logged In!", e);
-                    })
-                    .show();
-        } catch (UserDeckNotSelectedException e) {
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Error")
-                    .setMessage("No Deck Selected!")
-                    .setCancelable(false)
-                    .setPositiveButton("OK", (dialog, which) -> {
-                        throw new RuntimeException("No Deck has been selected!", e);
-                    })
-                    .show();
+                if (flashCardReader.getTotalCardCount() == 0 || flashCardReader.getCurrentCard() == null) {
+                    displayNoCards();
+                    return;
+                }
+            controller = new FlashCardDisplayController(this, flashCardReader.getCurrentCard());
+            controller.init();
+            toggleAnswerButton.setVisibility(VISIBLE);
+            markKnownButton.setVisibility(VISIBLE);
         }
-
-        try {
-            if (appManager.getCurrFlashCardReader().getTotalCardCount() == 0 || appManager.getCurrFlashCardReader().getCurrentCard() == null) {
-                displayNoCards();
-                return;
-            }
-        } catch (UserNotLoggedInException e) {
-            throw new RuntimeException(e);
-        } catch (UserDeckNotSelectedException e) {
-            throw new RuntimeException(e);
-        }
-        controller = new FlashCardDisplayController(this, appManager.getCurrFlashCardReader().getCurrentCard());
-        controller.init();
-        toggleAnswerButton.setVisibility(VISIBLE);
-        markKnownButton.setVisibility(VISIBLE);
     }
 
     /**
@@ -134,13 +102,7 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
      * changes the active card index.
      */
     public void refreshCurrentCard() {
-        try {
-            setupController();
-        } catch (UserDeckNotSelectedException e) {
-            throw new RuntimeException(e);
-        } catch (UserNotLoggedInException e) {
-            throw new RuntimeException(e);
-        }
+        setupController();
     }
 
     public void displayNoCards() {

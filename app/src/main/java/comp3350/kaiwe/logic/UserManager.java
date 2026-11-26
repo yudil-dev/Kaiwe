@@ -15,13 +15,14 @@ public class UserManager {
     IUserPersistence userPersistence;
     public UserManager(User user, IUserPersistence userPersistence) {
         this.user = user;
+        this.userPersistence = userPersistence;
         int selectedId = userPersistence.getLastSelectedDeckIndex(user.getUsername());
         Set<Deck> decks = user.getDecks();
 
         // Ensure the selected deck is that last deck selected
         for (Deck deck : decks) {
             if (deck.getID() == selectedId) {
-                user.setCurrDeck(deck);
+                user.setLastSelectedDeck(deck);
             }
         }
     }
@@ -46,15 +47,26 @@ public class UserManager {
         user.removeDeck(deck);
     }
 
-    public Deck getCurrDeck() {
-        return user.getCurrDeck();
+    public Deck getCurrSelectedDeck() {
+        return user.getLastSelectedDeck();
     }
 
-    public void setCurrDeck(Deck deck) throws DeckNotInUserException{
+    public Deck getCurrManagedDeck() {
+        return user.getCurrManageDeckSelected();
+    }
+
+    public void setCurrManagedDeck(Deck deck) throws DeckNotInUserException {
         if (!user.containsDeck(deck)) {
             throw new DeckNotInUserException();
         }
-        user.setCurrDeck(deck);
+        user.setCurrManageDeckSelected(deck);
+    }
+
+    public void setCurrSelectedDeck(Deck deck) throws DeckNotInUserException {
+        if (!user.containsDeck(deck)) {
+            throw new DeckNotInUserException();
+        }
+        user.setLastSelectedDeck(deck);
         userPersistence.updateSelectedDeck(deck.getID(), user.getUsername());
     }
 

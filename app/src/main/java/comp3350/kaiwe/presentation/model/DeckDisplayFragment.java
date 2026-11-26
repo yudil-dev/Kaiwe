@@ -25,14 +25,9 @@ import comp3350.kaiwe.presentation.controller.PracticeTabDeckSelector;
 import comp3350.kaiwe.utility.observer.Observer;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.logic.FlashCardReader;
-import comp3350.kaiwe.logic.FlashCardWriter;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
-import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
-import comp3350.kaiwe.presentation.controller.DeckSelector;
-import comp3350.kaiwe.presentation.IDeckSelector;
 
 /**
  * DeckDisplayFragment
@@ -255,6 +250,10 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         // +1: Internal object is 0-indexed
         String counterText = (flashcardReader.getCurrCardIndex() + 1) + " / " + flashcardReader.getTotalCardCount();
         cardCounterTextView.setText(counterText);
+    }
+
+    public DeckPracticeManager getDeckPracticeManager() {
+        return this.deckPracticeManager;
     }
 
     public void update() {

@@ -8,7 +8,6 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.persistence.exceptions.InvalidDeckException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
@@ -34,7 +33,7 @@ public class UserPersistenceStub implements IUserPersistence{
         for(int i = 0; i < allDecks.size(); i++) {
             admin.addDeck(allDecks.get(i));
         }
-        admin.setCurrDeck(allDecks.get(0));
+        admin.setLastSelectedDeck(allDecks.get(0));
 
         stubUsers.put(admin.getUsername(), admin);
     }
@@ -44,6 +43,17 @@ public class UserPersistenceStub implements IUserPersistence{
         if (user != null && user.getUsername() != null) {
             stubUsers.put(user.getUsername().toLowerCase(), user);
         }
+    }
+
+    @Override
+    public void updateSelectedDeck(int deckId, String username) {
+        // TODO: IMplement this
+    }
+
+    @Override
+    public int getLastSelectedDeckIndex(String username) {
+        // TODO: IMplement this
+        return 0;
     }
 
     @Override

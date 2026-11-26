@@ -43,7 +43,7 @@ public class DeckIntegrationTest {
 
         UserPersistenceSQLite userPersistence = new UserPersistenceSQLite(context);
         User admin = userPersistence.getOneUser("admin");
-        deck = admin.getCurrDeck();
+        deck = admin.getLastSelectedDeck();
         assertNotNull("Admin should have a current deck loaded from SQLite", deck);
 
         flashCardPersistence = new FlashCardPersistenceSQLite(context);
