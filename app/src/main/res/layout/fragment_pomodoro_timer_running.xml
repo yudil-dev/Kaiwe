@@ -22,7 +22,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageViewPomodoroTimerContainer"
         app:layout_constraintVertical_bias="0.0"
-        app:tint="@color/primaryLight" />
+        app:tint="@color/primaryDark" />
 
     <ImageButton
         android:id="@+id/imageButtonPomodoroStop"
@@ -37,7 +37,7 @@
         app:layout_constraintTop_toBottomOf="@+id/imageViewPomodoroTimerContainer"
         app:layout_constraintVertical_bias="0.0"
         app:srcCompat="@drawable/stop_icon"
-        app:tint="@color/primaryLight" />
+        app:tint="@color/primaryDark" />
 
     <TextView
         android:id="@+id/textViewPomodoroHeader"
@@ -48,12 +48,12 @@
         android:text="@string/PomodoroWorkHeader"
         android:textAlignment="center"
         android:textAllCaps="true"
+        android:textColor="@color/primaryLight"
         android:textSize="48sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.100000024" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/imageViewPomodoroTimerContainer"
@@ -95,6 +95,6 @@
         app:layout_constraintStart_toEndOf="@+id/imageButtonPomodoroStop"
         app:layout_constraintTop_toBottomOf="@+id/imageViewPomodoroTimerContainer"
         app:srcCompat="@drawable/pause_icon"
-        app:tint="@color/primaryLight" />
+        app:tint="@color/primaryDark" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

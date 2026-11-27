@@ -132,6 +132,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/numberPickerNumberSessionsInput"
         app:srcCompat="@drawable/play_icon"
-        app:tint="@color/primaryLight" />
+        app:tint="@color/primaryDark" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
