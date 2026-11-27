@@ -3,17 +3,11 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="orange">#E85607</color>
-    <color name="create_account_background">#17566F</color>
-    <color name="breakPeriod">#94B677</color>
-    <color name="mainBackground">#7DA5B3</color>
-    <color name="loginBackground">#65824B</color>
-    <color name="app_background">#7DA5B3</color>
-    <color name="card_known_green">#94B677</color>
 
     <color name="primaryLight">#a2bbc5</color>
     <color name="primaryMain">#17566f</color>
     <color name="primaryDark">#051116</color>
-    <color name="secondaryLight">#e0e6db</color>
+    <color name="secondaryLight">#a3b493</color>
     <color name="secondaryMain">#65824b</color>
     <color name="secondaryDark">#141a0f</color>
 </resources>
