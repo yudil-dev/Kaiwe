@@ -112,10 +112,10 @@ public class PomodoroTimerRunningFragment extends Fragment {
 
         if (workPeriod) {
             pomodoroHeader.setText(R.string.PomodoroWorkHeader);
-            this.running_timer_main_background.setBackgroundColor(getResources().getColor(R.color.mainBackground, null));
+            this.running_timer_main_background.setBackgroundColor(getResources().getColor(R.color.primaryMain, null));
         }
         else {
-            this.running_timer_main_background.setBackgroundColor(getResources().getColor(R.color.breakPeriod, null));
+            this.running_timer_main_background.setBackgroundColor(getResources().getColor(R.color.secondaryMain, null));
             pomodoroHeader.setText(R.string.PomodoroBreakHeader);
         }
     }
