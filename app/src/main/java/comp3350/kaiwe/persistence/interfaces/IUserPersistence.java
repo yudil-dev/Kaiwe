@@ -33,5 +33,5 @@ public interface IUserPersistence {
      * @param username the username for the account to read from
      * @return the id of the last selected deck
      */
-    int getLastSelectedDeckIndex(String username);
+    int getLastSelectedDeckId(String username);
 }

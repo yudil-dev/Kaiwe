@@ -60,7 +60,7 @@ public class UserPersistenceStub implements IUserPersistence{
     }
 
     @Override
-    public int getLastSelectedDeckIndex(String username) {
+    public int getLastSelectedDeckId(String username) {
         User user = stubUsers.get(username.toLowerCase());
         if (user != null) {
             return user.getLastSelectedDeck().getID();

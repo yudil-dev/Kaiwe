@@ -1,18 +1,16 @@
 package comp3350.kaiwe.logic;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.HashSet;
-import java.util.Set;
-
+import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
@@ -64,7 +62,17 @@ public class UserManagerTest {
 
     @Test
     @DisplayName("Remove Deck From user")
-    public void testCurrManagedDeck() {
+    public void testCurrManagedDeck() throws DeckNotInUserException {
 
+
+        Deck d = new Deck(1, "Default Deck");
+
+        assertThrows(DeckNotInUserException.class, () -> {manager.setCurrManagedDeck(d);});
+
+        user.addDeck(d);
+
+        manager.setCurrManagedDeck(d);
+
+        assertEquals(d, manager.getCurrManagedDeck());
     }
 }

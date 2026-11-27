@@ -45,6 +45,14 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
                 result.addDeck(allDecks.get(i));
             }
 
+            int selctedDeckId = getLastSelectedDeckId(username);
+
+            // Ensure the selected deck is that last deck selected
+            for (Deck deck : allDecks) {
+                if (deck.getID() == selctedDeckId) {
+                    result.setLastSelectedDeck(deck);
+                }
+            }
         }
 
         return result;
@@ -69,7 +77,7 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
     }
 
     @Override
-    public int getLastSelectedDeckIndex(String username) {
+    public int getLastSelectedDeckId(String username) {
         SupportSQLiteDatabase db = getReadableDatabase();
         String[] parameters = {username};
         Cursor cursor = db.query(READ_LAST_SELECTED_QUERY, parameters);

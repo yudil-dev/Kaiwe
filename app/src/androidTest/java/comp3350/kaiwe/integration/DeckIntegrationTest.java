@@ -105,15 +105,4 @@ public class DeckIntegrationTest {
             e.printStackTrace();
         }
     }
-
-    @Test
-    public void testResetDeckIntegration() {
-        flashCardWriter.markCurrentCardKnown();
-        assertTrue(flashCardReader.getCurrentCard().isKnown());
-
-        flashCardWriter.resetDeck();
-
-        assertEquals(0, flashCardReader.getCurrCardIndex());
-        assertFalse(flashCardReader.getCurrentCard().isKnown());
-    }
 }

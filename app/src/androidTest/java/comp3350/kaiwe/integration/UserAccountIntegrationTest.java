@@ -87,14 +87,19 @@ public class UserAccountIntegrationTest {
         loginManager.loginUser("admin", "admin");
         User admin = loginManager.getUser();
 
-        UserManager userManager = new UserManager(admin);
+        UserManager userManager = new UserManager(admin, userPersistence);
 
         Deck newDeck = new Deck(100, "Physics");
+        Deck secondDeck = new Deck(101, "Physics2");
         userManager.addDeck(newDeck);
+        userManager.addDeck(secondDeck);
 
         assertTrue(userManager.hasDeck(newDeck));
 
-        userManager.setCurrSelectedDeck(newDeck);
-        assertEquals("Physics", userManager.getCurrSelectedDeck().getName());
+        userManager.setCurrSelectedDeck(secondDeck);
+        assertEquals("Physics2", userManager.getCurrSelectedDeck().getName());
+
+        int retrievedIndex = userPersistence.getLastSelectedDeckId(admin.getUsername());
+        assertEquals(101, retrievedIndex);
     }
 }

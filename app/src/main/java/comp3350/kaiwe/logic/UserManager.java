@@ -1,7 +1,6 @@
 package comp3350.kaiwe.logic;
 
 import java.util.ArrayList;
-import java.util.Set;
 
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
@@ -16,15 +15,6 @@ public class UserManager {
     public UserManager(User user, IUserPersistence userPersistence) {
         this.user = user;
         this.userPersistence = userPersistence;
-        int selectedId = userPersistence.getLastSelectedDeckIndex(user.getUsername());
-        Set<Deck> decks = user.getDecks();
-
-        // Ensure the selected deck is that last deck selected
-        for (Deck deck : decks) {
-            if (deck.getID() == selectedId) {
-                user.setLastSelectedDeck(deck);
-            }
-        }
     }
 
     public void addDeck(Deck deck) throws NullDeckException{
