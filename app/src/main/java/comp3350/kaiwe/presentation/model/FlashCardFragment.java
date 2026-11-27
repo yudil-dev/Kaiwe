@@ -170,9 +170,9 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
             View outerBackground = getParentFragment().getView();
 
             if (isKnown) {
-                outerBackground.setBackgroundResource(R.color.card_known_green);
+                outerBackground.setBackgroundResource(R.color.secondaryMain);
             } else {
-                outerBackground.setBackgroundResource(R.color.mainBackground);
+                outerBackground.setBackgroundResource(R.color.primaryMain);
             }
         }
     }
