@@ -9,4 +9,11 @@
     <color name="loginBackground">#65824B</color>
     <color name="app_background">#7DA5B3</color>
     <color name="card_known_green">#94B677</color>
+
+    <color name="primaryLight">#a2bbc5</color>
+    <color name="primaryMain">#17566f</color>
+    <color name="primaryDark">#051116</color>
+    <color name="secondaryLight">#e0e6db</color>
+    <color name="secondaryMain">#65824b</color>
+    <color name="secondaryDark">#141a0f</color>
 </resources>
