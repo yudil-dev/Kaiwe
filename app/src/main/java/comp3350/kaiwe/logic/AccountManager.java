@@ -42,7 +42,6 @@ public class AccountManager {
 
         User createdUser = new User(username, password);
         Deck defaultDeck = new Deck(-1, "My First Deck!");
-        createdUser.addDeck(defaultDeck);
 
         FlashCard defaultFC;
         try {
@@ -52,11 +51,12 @@ public class AccountManager {
             throw new RuntimeException(e);
         }
 
-
         userPersistence.saveUser(createdUser);
         deckPersistence.saveDeck(createdUser, defaultDeck);
         flashcardPersistence.saveFlashCard(defaultDeck, defaultFC);
-
+        userPersistence.updateSelectedDeck(defaultDeck.getID(), createdUser.getUsername());
+        createdUser.addDeck(defaultDeck);
+        createdUser.setLastSelectedDeck(defaultDeck);
 
         return createdUser;
     }

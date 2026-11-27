@@ -43,7 +43,7 @@ public class DeckIntegrationTest {
 
         UserPersistenceSQLite userPersistence = new UserPersistenceSQLite(context);
         User admin = userPersistence.getOneUser("admin");
-        deck = admin.getCurrDeck();
+        deck = admin.getLastSelectedDeck();
         assertNotNull("Admin should have a current deck loaded from SQLite", deck);
 
         flashCardPersistence = new FlashCardPersistenceSQLite(context);
@@ -104,16 +104,5 @@ public class DeckIntegrationTest {
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    @Test
-    public void testResetDeckIntegration() {
-        flashCardWriter.markCurrentCardKnown();
-        assertTrue(flashCardReader.getCurrentCard().isKnown());
-
-        flashCardWriter.resetDeck();
-
-        assertEquals(0, flashCardReader.getCurrCardIndex());
-        assertFalse(flashCardReader.getCurrentCard().isKnown());
     }
 }

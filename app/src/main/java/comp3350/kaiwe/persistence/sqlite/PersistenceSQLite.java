@@ -20,7 +20,9 @@ public abstract class PersistenceSQLite {
     private static final String CREATE_USERS_TABLE=
     "create table if not exists users(" +
         "username varchar(255) not null unique," +
-        "password varchar(255) not null" +
+        "password varchar(255) not null," +
+        "currSelectedDeckIndex integer," +
+        "foreign key (currSelectedDeckIndex) references decks(id)" +
     ");";
     private static final String CREATE_DECKS_TABLE=
     "create table if not exists decks(" +
@@ -95,7 +97,10 @@ public abstract class PersistenceSQLite {
         return id;
     }
 
-
+    /**
+     * Ensure a default admin account is created
+     * @param db
+     */
     private void addDefaultAdmin(SupportSQLiteDatabase db) {
         db.execSQL("INSERT INTO users (username, password) VALUES (?, ?);", new String[]{"admin", "admin"});
         db.execSQL("INSERT INTO decks (name, owner) VALUES (?, ?);", new String[]{"Biology", "admin"});
@@ -108,5 +113,7 @@ public abstract class PersistenceSQLite {
         db.execSQL(insertCard, new String[]{"Which organelle modifies, sorts, and packages proteins for secretion?", "Golgi apparatus", deckId});
         db.execSQL(insertCard, new String[]{"What rigid layer outside the plasma membrane provides structure to plant cells?", "Cell wall", deckId});
         db.execSQL(insertCard, new String[]{"Where does photosynthesis take place inside plant cells?", "Chloroplast", deckId});
+
+        db.execSQL("UPDATE users SET currSelectedDeckIndex = 1 WHERE username = ?", new String[]{"admin"});
     }
 }

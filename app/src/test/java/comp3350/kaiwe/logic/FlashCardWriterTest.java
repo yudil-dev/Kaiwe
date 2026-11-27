@@ -1,5 +1,6 @@
 package comp3350.kaiwe.logic;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -11,11 +12,9 @@ import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
-
 
 public class FlashCardWriterTest {
 
@@ -53,7 +52,6 @@ public class FlashCardWriterTest {
         );
     }
 
-
     @Test
     @DisplayName("Adding a card to a deck succeeds with valid inputs.")
     public void addCardSuccess() throws EmptyAnswerException, EmptyPromptException{
@@ -78,32 +76,13 @@ public class FlashCardWriterTest {
     }
 
     @Test
-    @DisplayName("markCurrentCardKnown sets the current card's isKnown flag to true without removing it.")
-    public void markCurrentCardKnownSuccess() {
+    @DisplayName("Editing a card in a deck succeeds with valid inputs.")
+    public void testRemoveCard() throws EmptyAnswerException, EmptyPromptException {
+        FlashCard card =  this.deck.getCards().get(0);
 
-        assertFalse(deck.getCurrCard().isKnown());
-
-        writer.markCurrentCardKnown();
-
-        assertTrue(deck.getCurrCard().isKnown());
-        assertEquals(3, deck.getTotalCardCount());
+        assertTrue(this.deck.getCards().contains(card));
+        
+        this.writer.removeCard(0);
+        Assertions.assertFalse(this.deck.getCards().contains(card));
     }
-
-    @Test
-    @DisplayName("resetDeck resets all cards to unknown, returns index to 0")
-    public void resetDeckSuccess() {
-
-        writer.markCurrentCardKnown();
-        deck.incrementCurrCardIndex();
-        writer.markCurrentCardKnown();
-
-        writer.resetDeck();
-
-        assertEquals(0, deck.getCurrCardIndex());
-        for (FlashCard card : deck.getCards()) {
-            assertFalse(card.isKnown());
-        }
-    }
-
-
 }

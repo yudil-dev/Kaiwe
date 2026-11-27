@@ -15,10 +15,9 @@ public class FlashCardReader {
     /**
      * Advances to and retrieves the next card in the deck.
      *
-     * @return the subsequent {@link FlashCard}
      * @throws DeckIndexOutOfBoundsException if already on the last card
      */
-    public FlashCard getNextCard() throws DeckIndexOutOfBoundsException, EmptyDeckException {
+    public void getNextCard() throws DeckIndexOutOfBoundsException, EmptyDeckException {
 
         int numFlashCards = deck.getCards().size();
         if (numFlashCards == 0) {
@@ -30,16 +29,14 @@ public class FlashCardReader {
         }
 
         deck.incrementCurrCardIndex();
-        return deck.getCurrCard();
     }
 
     /**
      * Moves backward to and retrieves the previous card in the deck.
      *
-     * @return the preceding {@link FlashCard}
      * @throws DeckIndexOutOfBoundsException if already on the first card
      */
-    public FlashCard getPreviousCard() throws DeckIndexOutOfBoundsException, EmptyDeckException {
+    public void getPreviousCard() throws DeckIndexOutOfBoundsException, EmptyDeckException {
 
         if (deck.getCards().isEmpty()) {
             throw new EmptyDeckException();
@@ -49,7 +46,6 @@ public class FlashCardReader {
         }
 
         deck.decrementCurrCardIndex();
-        return deck.getCurrCard();
     }
 
     public int getCurrCardIndex() {
