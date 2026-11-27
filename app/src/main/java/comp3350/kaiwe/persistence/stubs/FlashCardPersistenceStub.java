@@ -1,8 +1,9 @@
 package comp3350.kaiwe.persistence.stubs;
 
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
@@ -10,46 +11,65 @@ import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
-
-
 public class FlashCardPersistenceStub implements IFlashCardPersistence {
 
-    private List<FlashCard> data;
+    private Map<Integer, List<FlashCard>> stubCards;
+    private static int nextId = 1;
 
     public FlashCardPersistenceStub() {
-        data = new ArrayList<FlashCard>();
+        this.stubCards = new HashMap<>();
+    }
 
+    public void createDefaultCards(int deckId) {
+        List<FlashCard> data = new ArrayList<>();
         try {
-            data.add(new FlashCard("What organelle is known as the powerhouse of the cell?", "Mitochondria", 0));
-            data.add(new FlashCard("Which organelle is responsible for synthesizing proteins?", "Ribosome", 1));
-            data.add(new FlashCard("What organelle contains digestive enzymes to break down waste?", "Lysosome", 2));
-            data.add(new FlashCard("Which organelle modifies, sorts, and packages proteins for secretion?", "Golgi apparatus", 3));
-            data.add(new FlashCard("What rigid layer outside the plasma membrane provides structure to plant cells?", "Cell wall", 4));
-            data.add(new FlashCard("Where does photosynthesis take place inside plant cells?", "Chloroplast", 5));
+            data.add(new FlashCard("What organelle is known as the powerhouse of the cell?", "Mitochondria", nextId++));
+            data.add(new FlashCard("Which organelle is responsible for synthesizing proteins?", "Ribosome", nextId++));
+            data.add(new FlashCard("What organelle contains digestive enzymes to break down waste?", "Lysosome", nextId++));
+            data.add(new FlashCard("Which organelle modifies, sorts, and packages proteins for secretion?", "Golgi apparatus", nextId++));
+            data.add(new FlashCard("What rigid layer outside the plasma membrane provides structure to plant cells?", "Cell wall", nextId++));
+            data.add(new FlashCard("Where does photosynthesis take place inside plant cells?", "Chloroplast", nextId++));
         } catch (EmptyPromptException | EmptyAnswerException e) {
             throw new RuntimeException(e);
         }
+
+        this.stubCards.put(deckId, data);
     }
 
     @Override
     public List<FlashCard> getCardsFromDeck(int deckID) {
-        return data;
+        return this.stubCards.get(deckID);
     }
 
     @Override
     public void deleteFlashCard(FlashCard fc) {
-        data.remove(fc);
+        for (List<FlashCard> cards : this.stubCards.values()) {
+                cards.remove(fc);
+        }
     }
 
     @Override
     public void updateFlashCard(FlashCard fc) throws EmptyAnswerException, EmptyPromptException {
-        int index = data.indexOf(fc);
-        data.get(index).setPrompt(fc.getPrompt());
-        data.get(index).setAnswer(fc.getAnswer());
+        for (List<FlashCard> cards : this.stubCards.values()) {
+            for (FlashCard card : cards) {
+                if (card.getID() == fc.getID()) {
+                    card.setAnswer(fc.getAnswer());
+                    card.setPrompt(fc.getPrompt());
+                }
+            }
+        }
     }
 
     @Override
-    public void saveFlashCard(Deck currDeck, FlashCard fc) {
-        data.add(fc);
+    public int saveFlashCard(Deck currDeck, FlashCard fc) {
+        List<FlashCard> cards = this.stubCards.get(currDeck.getID());
+        fc.setID(nextId);
+        if (cards != null) {
+            cards.add(fc);
+        }
+        else {
+            this.stubCards.put(currDeck.getID(), new ArrayList<>(){ { add(fc);}});
+        }
+        return nextId++;
     }
 }
