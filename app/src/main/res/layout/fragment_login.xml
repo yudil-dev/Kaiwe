@@ -23,19 +23,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/textViewKaIwe"
+    <ImageView
+        android:id="@+id/imageViewKaIwe"
         android:layout_width="200dp"
         android:layout_height="100dp"
+        android:layout_marginTop="72dp"
         android:layout_marginBottom="10dp"
-        android:gravity="center"
-        android:text="@string/app_name"
-        android:textColor="@color/secondaryDark"
-        android:textSize="50sp"
-        android:textStyle="bold"
+
+        android:contentDescription="@string/app_name"
+        app:layout_constraintHorizontal_bias="0.492"
         app:layout_constraintBottom_toTopOf="@+id/textViewLoginBoxContainer"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@drawable/ka_iwe_logo_full"
+        app:tint="@color/primaryDark" />
+
 
     <EditText
         android:id="@+id/editTextUsername"
