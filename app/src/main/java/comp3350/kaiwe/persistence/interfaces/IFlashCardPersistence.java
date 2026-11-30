@@ -37,5 +37,5 @@ public interface IFlashCardPersistence {
      * @param currDeck The deck that the flash card belongs to.
      * @param fc the flash card to add into the table
      */
-    void saveFlashCard(Deck currDeck, FlashCard fc);
+    int saveFlashCard(Deck currDeck, FlashCard fc);
 }

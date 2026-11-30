@@ -21,4 +21,17 @@ public interface IUserPersistence {
      * @param user the user to add into the table.
      */
     void saveUser(User user);
+
+    /**
+     * Updates the current deck selection id
+     * @param deckId the newly selected deck id
+     */
+    void updateSelectedDeck(int deckId, String username);
+
+    /**
+     *
+     * @param username the username for the account to read from
+     * @return the id of the last selected deck
+     */
+    int getLastSelectedDeckId(String username);
 }

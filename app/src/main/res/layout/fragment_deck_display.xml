@@ -4,8 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/deck_display_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#7DA5B3">
+    android:layout_height="match_parent">
 
     <Button
         android:id="@+id/deck_name"
@@ -13,11 +12,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="64dp"
-        android:backgroundTint="#17566F"
+        android:backgroundTint="@color/primaryDark"
         android:fontFamily="@font/quicksand"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/primaryLight"
         android:textSize="20sp"
         android:textStyle="bold"
         app:cornerRadius="20dp"
@@ -32,7 +31,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="@font/quicksand"
-        android:textColor="@color/black"
+        android:textColor="@color/primaryLight"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@+id/previous_button"
@@ -64,7 +63,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/flashcard_container"
         app:srcCompat="@drawable/baseline_arrow_circle_left_24"
-        app:tint="#FFFFFF" />
+        app:tint="@color/primaryDark" />
 
     <ImageButton
         android:id="@+id/next_button"
@@ -77,18 +76,19 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/previous_button"
         app:srcCompat="@drawable/baseline_arrow_circle_right_24"
-        app:tint="#FFFFFF" />
+        app:tint="@color/primaryDark" />
 
 
     <Button
         android:id="@+id/buttonReset"
-        android:visibility="gone"
         android:layout_width="96dp"
         android:layout_height="67dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:text="@string/DeckRestartButton"
-        app:backgroundTint="#17566F"
+        android:visibility="visible"
+        app:backgroundTint="@color/primaryDark"
+        android:textColor="@color/primaryLight"
         app:cornerRadius="40dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />

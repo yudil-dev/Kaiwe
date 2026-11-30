@@ -1,54 +1,53 @@
 package comp3350.kaiwe.persistence.stubs;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
-import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
-import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
 
 /**
  * In-memory stub implementation of {@link IDeckPersistence} providing sample seed data
  * for testing and demonstration purposes without requiring a database connection.
  */
 public class DeckPersistenceStub implements IDeckPersistence {
-    List<Deck> result;
+
+    Map<String, List<Deck>> stubDecks;
+    private static int nextID = 1;
 
     /**
      * Initializes the persistence stub and populates it with a default "Biology" deck.
      *
      */
     public DeckPersistenceStub() {
-        Deck deck = new Deck(1, "Biology");
-        IFlashCardPersistence flashCards= new FlashCardPersistenceStub();
+        Deck deck = new Deck(nextID++, "Biology");
+        FlashCardPersistenceStub flashCards= new FlashCardPersistenceStub();
+        flashCards.createDefaultCards(deck.getID());
 
-        List<FlashCard> cards = null;
-        try {
-            cards = flashCards.getCardsFromDeck(1);
-        } catch (EmptyPromptException | EmptyAnswerException e) {
-            throw new RuntimeException(e);
-        }
+        List<FlashCard> cards = flashCards.getCardsFromDeck(deck.getID());
         for(int i = 0; i < cards.size(); i++) {
             deck.addCard(cards.get(i));
         }
 
-        result = new ArrayList<Deck>();
-
-        result.add(deck);
+        stubDecks = new HashMap<>();
+        stubDecks.put("admin", new ArrayList<>(){ { add(deck);}});
     }
 
     public List<Deck> getDecksForUser(String username) {
-        return result;
+        return stubDecks.get(username);
     }
 
     public int saveDeck(User currUser, Deck deck) {
-        // Stubs should provide a static loaded set of values each time.
         System.out.println("Deck successfully saved!");
+        deck.setID(nextID++);
+        List<Deck> decks = stubDecks.get(currUser.getUsername());
+        if (decks != null) {
+            decks.add(deck);
+        }
         return deck.getID();
     }
 }

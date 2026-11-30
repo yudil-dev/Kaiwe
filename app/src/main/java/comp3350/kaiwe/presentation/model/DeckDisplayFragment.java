@@ -19,17 +19,15 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.logic.DeckPracticeManager;
+import comp3350.kaiwe.presentation.IDeckSelectorV2;
+import comp3350.kaiwe.presentation.controller.PracticeTabDeckSelector;
 import comp3350.kaiwe.utility.observer.Observer;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.logic.FlashCardReader;
-import comp3350.kaiwe.logic.FlashCardWriter;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
-import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
-import comp3350.kaiwe.presentation.controller.DeckSelector;
-import comp3350.kaiwe.presentation.IDeckSelector;
 
 /**
  * DeckDisplayFragment
@@ -39,8 +37,7 @@ import comp3350.kaiwe.presentation.IDeckSelector;
 public class DeckDisplayFragment extends Fragment implements Observer {
 
     private FlashCardReader flashcardReader;
-    private FlashCardWriter flashcardWriter;
-    private DeckWriter deckWriter;
+    private DeckPracticeManager deckPracticeManager;
     private AppManager appManager;
 
     private Button deckNameButton;
@@ -71,9 +68,9 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         }
 
         try {
-            flashcardReader = appManager.getCurrFlashCardReader();
-            flashcardWriter = appManager.getCurrFlashCardWriter();
-            deckWriter = appManager.getCurrDeckWriter();
+            deckPracticeManager = ((AppManager) requireContext().getApplicationContext()).getDeckPracticeManager();
+            deckPracticeManager.registerObserver(this);
+            flashcardReader = deckPracticeManager.getCurrFlashCardReader();
         } catch (UserNotLoggedInException e) {
             //If user somehow gets pasts the login screen and into the app, without logging in, app crashes
 
@@ -85,49 +82,15 @@ public class DeckDisplayFragment extends Fragment implements Observer {
                         throw new RuntimeException("No User Logged In!", e);
                     })
                     .show();
-        } catch (UserDeckNotSelectedException e) {
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Error")
-                    .setMessage("No Deck Selected!")
-                    .setCancelable(false)
-                    .setPositiveButton("OK", (dialog, which) -> {
-                        throw new RuntimeException("No Deck has been selected!", e);
-                    })
-                    .show();
         }
-
-        flashcardReader.getDeck().registerObserver(this);
 
         //Bind the activity elements with xml elements
         deckNameButton = view.findViewById(R.id.deck_name);
         if (deckNameButton != null) {
             deckNameButton.setText(flashcardReader.getDeckName() + " ▾");
             deckNameButton.setOnClickListener(v -> {
-                IDeckSelector deckSelector = new DeckSelector(deckWriter);
-                deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
-
-                    if (flashcardReader != null && flashcardReader.getDeck() != null) {
-                        flashcardReader.getDeck().unregisterObserver(this);
-                    }
-
-                    try {
-                        flashcardReader = appManager.getCurrFlashCardReader();
-                        flashcardWriter = appManager.getCurrFlashCardWriter();
-                    } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
-                        throw new RuntimeException(e);
-                    }
-
-                    flashcardReader.getDeck().registerObserver(this);
-
-                    if (deckNameButton != null) {
-                        deckNameButton.setText(flashcardReader.getDeckName() + " ▾");
-                    }
-
-                    updateCardCounter();
-                    update();
-                    notifyFragmentCardChanged();
-                });
-            });
+                IDeckSelectorV2 deckSelector = new PracticeTabDeckSelector(this.deckPracticeManager);
+                deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager);});
         }
 
         cardCounterTextView = view.findViewById(R.id.card_counter);
@@ -141,16 +104,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
 
         resetDeckButton = view.findViewById(R.id.buttonReset);
 
-        //change this to deckWriter.notifyAll();
-        resetDeckButton.setOnClickListener(v -> flashcardWriter.resetDeck());
-    }
-
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        if (flashcardWriter != null) {
-            flashcardReader.getDeck().unregisterObserver(this);
-        }
+        resetDeckButton.setOnClickListener(v -> resetDeck());
     }
 
     /**
@@ -161,19 +115,8 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
         if (!hidden && appManager != null) {
-            if (flashcardWriter != null) {
-                flashcardReader.getDeck().unregisterObserver(this);
-            }
-            try {
-                flashcardReader = appManager.getCurrFlashCardReader();
-                flashcardWriter = appManager.getCurrFlashCardWriter();
-            } catch (UserNotLoggedInException e) {
-                throw new RuntimeException(e);
-            } catch (UserDeckNotSelectedException e) {
-                throw new RuntimeException(e);
-            }
+                flashcardReader = deckPracticeManager.getCurrFlashCardReader();
 
-            flashcardReader.getDeck().registerObserver(this);
             if (deckNameButton != null) {
                 deckNameButton.setText(flashcardReader.getDeckName() + " ▾");
             }
@@ -187,25 +130,17 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     public void onResume() {
         super.onResume();
         if (appManager != null) {
-            if (flashcardWriter != null) {
-                flashcardReader.getDeck().unregisterObserver(this);
-            }
-            try {
-                flashcardReader = appManager.getCurrFlashCardReader();
-                flashcardWriter = appManager.getCurrFlashCardWriter();
-            } catch (UserNotLoggedInException e) {
-                throw new RuntimeException(e);
-            } catch (UserDeckNotSelectedException e) {
-                throw new RuntimeException(e);
-            }
-
-            flashcardReader.getDeck().registerObserver(this);
+            flashcardReader = deckPracticeManager.getCurrFlashCardReader();
             if (deckNameButton != null) {
                 deckNameButton.setText(flashcardReader.getDeckName() + " ▾");
             }
             updateCardCounter();
             update();
         }
+    }
+
+    public DeckPracticeManager getDeckPracticeManager() {
+        return this.deckPracticeManager;
     }
 
     public void updateDeck() {
@@ -243,6 +178,17 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     private void showButtons() {
         nextButton.setVisibility(VISIBLE);
         previousButton.setVisibility(VISIBLE);
+    }
+
+    // Restart deck session, alerting the user if there are no cards that
+    // can be studied in the deck
+    private void resetDeck() {
+        try {
+            this.deckPracticeManager.resetDeck();
+        } catch (EmptyDeckException e) {
+            String message = "There are no cards in the original deck.";
+            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+        }
     }
 
     /**
@@ -320,7 +266,15 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         cardCounterTextView.setText(counterText);
     }
 
+    /**
+     * Refresh state of screen upon notification that alterations
+     * have been made
+     */
     public void update() {
+        flashcardReader = this.deckPracticeManager.getCurrFlashCardReader();
+        if (deckNameButton != null) {
+            deckNameButton.setText(flashcardReader.getDeckName() + " ▾");
+        }
         if (flashcardReader.getTotalCardCount() == 0) {
             hideButtons();
             notifyFragmentNoCardsRemaining();
@@ -329,5 +283,4 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             updateDeck();
         }
     }
-
 }

@@ -28,8 +28,8 @@ public class FlashCardWriter {
      */
     public void addCard(String prompt, String answer, int id) throws EmptyPromptException, EmptyAnswerException {
         FlashCard newCard = new FlashCard(prompt, answer, id);
-        deck.getCards().add(newCard);
-        persistence.saveFlashCard(deck, newCard);
+        deck.addCard(newCard);
+        newCard.setID(persistence.saveFlashCard(deck, newCard));
     }
 
     /**
@@ -54,16 +54,5 @@ public class FlashCardWriter {
         FlashCard toRemove = deck.getCard(index);
         deck.removeCard(index);
         persistence.deleteFlashCard(toRemove);
-    }
-
-
-    public void markCurrentCardKnown() {
-        if (!deck.getCards().isEmpty()) {
-            deck.getCurrCard().setKnown(true);
-        }
-    }
-
-    public void resetDeck() {
-        deck.reset();
     }
 }

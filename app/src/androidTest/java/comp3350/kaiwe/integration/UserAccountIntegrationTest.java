@@ -62,7 +62,7 @@ public class UserAccountIntegrationTest {
         assertNotNull("User should be persisted in SQLite", retrievedUser);
         assertEquals(username, retrievedUser.getUsername());
         assertEquals("password123", retrievedUser.getPassword());
-        assertNotNull("Default deck should be saved in SQLite for user", retrievedUser.getCurrDeck());
+        assertNotNull("Default deck should be saved in SQLite for user", retrievedUser.getLastSelectedDeck());
     }
 
     @Test
@@ -87,14 +87,19 @@ public class UserAccountIntegrationTest {
         loginManager.loginUser("admin", "admin");
         User admin = loginManager.getUser();
 
-        UserManager userManager = new UserManager(admin);
+        UserManager userManager = new UserManager(admin, userPersistence);
 
         Deck newDeck = new Deck(100, "Physics");
+        Deck secondDeck = new Deck(101, "Physics2");
         userManager.addDeck(newDeck);
+        userManager.addDeck(secondDeck);
 
         assertTrue(userManager.hasDeck(newDeck));
 
-        userManager.setCurrDeck(newDeck);
-        assertEquals("Physics", userManager.getCurrDeck().getName());
+        userManager.setCurrSelectedDeck(secondDeck);
+        assertEquals("Physics2", userManager.getCurrSelectedDeck().getName());
+
+        int retrievedIndex = userPersistence.getLastSelectedDeckId(admin.getUsername());
+        assertEquals(101, retrievedIndex);
     }
 }

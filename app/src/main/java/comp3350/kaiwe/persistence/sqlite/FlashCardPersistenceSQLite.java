@@ -20,7 +20,7 @@ import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
  */
 public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFlashCardPersistence {
     final static String READ_QUERY = "select * from cards where deck_id=?";
-    final static String ADD_QUERY = "insert into cards(prompt, answer, deck_id) values (?, ?, ?)";
+    final static String ADD_QUERY = "insert into cards(prompt, answer, deck_id) values (?, ?, ?) returning id";
     final static String UPDATE_QUERY = "update cards set (prompt, answer) = (?, ?) where id =?";
     final static String DELETE_QUERY = "delete from cards where id=?";
 
@@ -71,12 +71,13 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
     }
 
     @Override
-    public void saveFlashCard(Deck currDeck, FlashCard fc) {
+    public int saveFlashCard(Deck currDeck, FlashCard fc) {
         final String[] parameters = new String[3];
         parameters[0] = fc.getPrompt();
         parameters[1] = fc.getAnswer();
         parameters[2] = Integer.toString(currDeck.getID());
 
-        exec(ADD_QUERY, parameters);
+        fc.setID(exec(ADD_QUERY, parameters));
+        return fc.getID();
     }
 }
