@@ -10,6 +10,7 @@ public class User {
     private final Set<Deck> decks;
     private Deck lastSelectedDeck;
     private Deck currManageDeckSelected;
+    private int streak;
 
     public User(String username, String password) {
         this.username = username;
@@ -17,6 +18,7 @@ public class User {
         decks = new LinkedHashSet<>();
         lastSelectedDeck = null;
         currManageDeckSelected = null;
+        streak = 0;
     }
 
     public String getUsername() {
@@ -98,4 +100,8 @@ public class User {
     public Deck getLastSelectedDeck() {
         return lastSelectedDeck;
     }
+
+    public void incrementStreak() { streak++; }
+
+    public void resetStreak() { streak = 0; }
 }

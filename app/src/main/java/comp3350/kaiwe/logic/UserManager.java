@@ -63,4 +63,8 @@ public class UserManager {
     public ArrayList<Deck> getDecks() {
         return new ArrayList<>(this.user.getDecks());
     }
+
+    public void incrementStreak() { user.incrementStreak(); }
+
+    public void resetStreak() { user.resetStreak(); }
 }
