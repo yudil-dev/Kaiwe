@@ -95,6 +95,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
 
         cardCounterTextView = view.findViewById(R.id.card_counter);
         updateCardCounter();
+        updateStreakDisplay();
 
         nextButton = view.findViewById(R.id.next_button);
         nextButton.setOnClickListener(v -> showNextCard());
@@ -105,6 +106,19 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         resetDeckButton = view.findViewById(R.id.buttonReset);
 
         resetDeckButton.setOnClickListener(v -> resetDeck());
+    }
+
+    /**
+     * updates the UI element displaying the user's current streak number
+     */
+    public void updateStreakDisplay() {
+        if (getView() != null && appManager != null && appManager.getUser() != null) {
+            TextView streakTextView = getView().findViewById(R.id.streak_id);
+            if (streakTextView != null) {
+                int streak = appManager.getUser().getStreak();
+                streakTextView.setText(String.valueOf(streak));
+            }
+        }
     }
 
     /**
@@ -121,6 +135,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
                 deckNameButton.setText(flashcardReader.getDeckName() + " ▾");
             }
             updateCardCounter();
+            updateStreakDisplay();
             update();
             notifyFragmentCardChanged();
         }
@@ -135,6 +150,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
                 deckNameButton.setText(flashcardReader.getDeckName() + " ▾");
             }
             updateCardCounter();
+            updateStreakDisplay();
             update();
         }
     }

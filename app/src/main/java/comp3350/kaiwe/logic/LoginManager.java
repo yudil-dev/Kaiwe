@@ -39,6 +39,11 @@ public class LoginManager {
         }
 
         this.user = foundUser;
+
+        // check + update streak on successful login
+        UserManager userManager = new UserManager(foundUser, persistence);
+        StreakTracker streakTracker = new StreakTracker(userManager);
+        streakTracker.checkStreak();
     }
 
     public User getUser() {

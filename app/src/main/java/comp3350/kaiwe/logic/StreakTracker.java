@@ -1,47 +1,58 @@
 package comp3350.kaiwe.logic;
 
+import android.annotation.SuppressLint;
+
 import java.time.LocalDate;
 
-
 public class StreakTracker {
-    UserManager userManager;
-    LocalDate currInteraction;
-    LocalDate lastInteraction;
+
+    private final UserManager userManager;
 
     public StreakTracker(UserManager userManager) {
         this.userManager = userManager;
-        lastInteraction = LocalDate.now();
-        interact();
-    }
-
-    private void interact() {
-        currInteraction = LocalDate.now();
     }
 
     /**
-     * This method is called to see if we've interacted with the app today.
-     * @return haveInteracted
+     * checks and updates the user's login streak based on the current date
+     * versus the user's last recorded login date.
      */
-    public boolean interactedToday() {
-        return currInteraction.isEqual(lastInteraction);
-    }
-
-    /**
-     * This method is called when we're interacting with the app for the first time today.
-     */
+    @SuppressLint("NewApi")
     public void checkStreak() {
-        interact(); // we are interacting with the app
-
-        // current interaction is before one day ago and after two days ago
-        boolean lastInteractionYesterday = currInteraction.isBefore(lastInteraction.plusDays(1)) && currInteraction.isAfter(lastInteraction.minusDays(2));
-        if (lastInteractionYesterday) {
-            userManager.incrementStreak();
+        if (userManager == null) {
+            return;
         }
 
-        // last interaction is before two days ago
-        boolean lastInteractionTooOld = currInteraction.isBefore(lastInteraction.minusDays(2));
-        if(lastInteractionTooOld) {
-            userManager.resetStreak();
+        LocalDate today = LocalDate.now();
+        String lastLoginStr = userManager.getLastLogin();
+
+        // first login
+        if (lastLoginStr == null || lastLoginStr.trim().isEmpty()) {
+            userManager.setStreak(1);
+            userManager.setLastLogin(today.toString());
+            return;
+        }
+
+        try {
+            LocalDate lastLoginDate = LocalDate.parse(lastLoginStr.trim());
+
+            if (lastLoginDate.equals(today)) {
+                // already logged in today -> maintain current streak
+                if (userManager.getStreak() <= 0) {
+                    userManager.setStreak(1);
+                }
+            } else if (lastLoginDate.equals(today.minusDays(1))) {
+                // logged in yesterday -> consecutive day, increment streak
+                userManager.incrementStreak();
+                userManager.setLastLogin(today.toString());
+            } else {
+                // logged in two or more days ago -> reset to 1
+                userManager.setStreak(1);
+                userManager.setLastLogin(today.toString());
+            }
+        } catch (Exception e) {
+            // reset to one if the date is invalid
+            userManager.setStreak(1);
+            userManager.setLastLogin(today.toString());
         }
     }
 }

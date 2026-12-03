@@ -11,6 +11,7 @@ public class User {
     private Deck lastSelectedDeck;
     private Deck currManageDeckSelected;
     private int streak;
+    private String lastLogin;
 
     public User(String username, String password) {
         this.username = username;
@@ -102,6 +103,11 @@ public class User {
     }
 
     public void incrementStreak() { streak++; }
+    public void setStreak(int streak) { this.streak = streak; }
 
-    public void resetStreak() { streak = 0; }
+    public int getStreak() { return streak; }
+
+    public String getLastLogin() { return lastLogin; }
+
+    public void setLastLogin(String lastLogin) { this.lastLogin = lastLogin; }
 }

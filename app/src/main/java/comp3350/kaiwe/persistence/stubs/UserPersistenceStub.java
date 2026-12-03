@@ -79,4 +79,11 @@ public class UserPersistenceStub implements IUserPersistence{
 
         return user;
     }
+
+    @Override
+    public void updateUserStreak(User user) {
+        if (user != null && user.getUsername() != null) {
+            stubUsers.put(user.getUsername().toLowerCase(), user);
+        }
+    }
 }
