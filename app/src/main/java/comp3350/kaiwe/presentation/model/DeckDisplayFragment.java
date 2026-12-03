@@ -155,6 +155,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
      */
     private void showNextCard() {
         try {
+            flashcardReader = this.deckPracticeManager.getCurrFlashCardReader();
             flashcardReader.getNextCard();
             notifyFragmentCardChanged();
             updateCardCounter();
@@ -209,6 +210,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
      */
     private void showPreviousCard() {
         try {
+            flashcardReader = this.deckPracticeManager.getCurrFlashCardReader();
             flashcardReader.getPreviousCard();
             notifyFragmentCardChanged();
             updateCardCounter();
@@ -261,6 +263,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     }
 
     public void updateCardCounter() {
+        flashcardReader = this.deckPracticeManager.getCurrFlashCardReader();
         // +1: Internal object is 0-indexed
         String counterText = (flashcardReader.getCurrCardIndex() + 1) + " / " + flashcardReader.getTotalCardCount();
         cardCounterTextView.setText(counterText);
