@@ -29,9 +29,14 @@ public interface IUserPersistence {
     void updateSelectedDeck(int deckId, String username);
 
     /**
-     *
      * @param username the username for the account to read from
      * @return the id of the last selected deck
      */
     int getLastSelectedDeckId(String username);
+
+    /**
+     * @param username the username for the account to read from
+     * @param newPassword the updated password
+     */
+    void updatePassword(String username, String newPassword);
 }

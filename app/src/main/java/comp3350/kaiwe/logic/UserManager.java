@@ -3,7 +3,10 @@ package comp3350.kaiwe.logic;
 import java.util.ArrayList;
 
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
+import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
+import comp3350.kaiwe.logic.exceptions.PasswordMismatchException;
+import comp3350.kaiwe.logic.exceptions.ReusedPasswordException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
@@ -62,5 +65,31 @@ public class UserManager {
 
     public ArrayList<Deck> getDecks() {
         return new ArrayList<>(this.user.getDecks());
+    }
+
+    /**
+     *
+     * @param oldPassword verification
+     * @param newPassword
+     * @throws EmptyFieldsException
+     * @throws PasswordMismatchException
+     * @throws ReusedPasswordException
+     */
+    public void updatePassword(String oldPassword, String newPassword) throws EmptyFieldsException,
+                                                PasswordMismatchException, ReusedPasswordException {
+        if (!oldPassword.equals(this.user.getPassword())) {
+            throw new PasswordMismatchException();
+        }
+
+        if (newPassword.trim().isEmpty()) {
+            throw new EmptyFieldsException();
+        }
+
+        if (newPassword.equals(oldPassword)) {
+            throw new ReusedPasswordException();
+        }
+
+        this.userPersistence.updatePassword(this.user.getUsername(), newPassword);
+        this.user.setPassword(newPassword);
     }
 }

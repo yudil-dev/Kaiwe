@@ -1,5 +1,6 @@
 package comp3350.kaiwe.presentation.model;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -96,5 +97,10 @@ public class MainActivity extends AppCompatActivity {
             activeFragment = selected;
             return true;
         });
+    }
+
+    public void transferToLogin() {
+        Intent intent = new Intent(this, AccountLoginActivity.class);
+        startActivity(intent);
     }
 }
