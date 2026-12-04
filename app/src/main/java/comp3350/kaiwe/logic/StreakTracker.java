@@ -1,7 +1,5 @@
 package comp3350.kaiwe.logic;
 
-import android.annotation.SuppressLint;
-
 import java.time.LocalDate;
 
 public class StreakTracker {
@@ -16,7 +14,6 @@ public class StreakTracker {
      * checks and updates the user's login streak based on the current date
      * versus the user's last recorded login date.
      */
-    @SuppressLint("NewApi")
     public void checkStreak() {
         if (userManager == null) {
             return;

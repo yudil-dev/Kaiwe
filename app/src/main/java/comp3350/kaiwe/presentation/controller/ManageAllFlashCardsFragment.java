@@ -1,6 +1,5 @@
 package comp3350.kaiwe.presentation.controller;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -39,7 +38,6 @@ public class ManageAllFlashCardsFragment extends Fragment {
         return inflater.inflate(R.layout.fragment_flashcard_manager, container, false);
     }
 
-    @SuppressLint("SetTextI18n")
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -70,13 +68,14 @@ public class ManageAllFlashCardsFragment extends Fragment {
 
         deckTitleButton = view.findViewById(R.id.textView2);
         if (deckTitleButton != null && deck != null) {
-            deckTitleButton.setText(deck.getName() + " ▾");
+            String deckName = deck.getName() + " ▾";
+            deckTitleButton.setText(deckName);
             deckTitleButton.setOnClickListener(v -> {
                 IDeckSelector deckSelector = new DeckSelector(deckWriter);
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
                     this.deck = appManager.getCurrFlashCardReader().getDeck();
                     if (deckTitleButton != null && deck != null) {
-                        deckTitleButton.setText(deck.getName() + " ▾");
+                        deckTitleButton.setText(deckName);
                     }
                     if (adapter != null && deck != null) {
                         adapter.setCards(deck.getCards());
@@ -124,7 +123,8 @@ public class ManageAllFlashCardsFragment extends Fragment {
                 throw new RuntimeException(e);
             }
             if (deckTitleButton != null && deck != null) {
-                deckTitleButton.setText(deck.getName() + " ▾");
+                String deckName = deck.getName() + " ▾";
+                deckTitleButton.setText(deckName);
             }
             if (adapter != null && deck != null) {
                 adapter.setCards(deck.getCards());
@@ -142,7 +142,8 @@ public class ManageAllFlashCardsFragment extends Fragment {
                 throw new RuntimeException(e);
             }
             if (deckTitleButton != null && deck != null) {
-                deckTitleButton.setText(deck.getName() + " ▾");
+                String deckName = deck.getName() + " ▾";
+                deckTitleButton.setText(deckName);
             }
             if (adapter != null && deck != null) {
                 adapter.setCards(deck.getCards());
