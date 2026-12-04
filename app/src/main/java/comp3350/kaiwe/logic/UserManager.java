@@ -92,4 +92,33 @@ public class UserManager {
         this.userPersistence.updatePassword(this.user.getUsername(), newPassword);
         this.user.setPassword(newPassword);
     }
+
+    public void incrementStreak() {
+        user.incrementStreak();
+        if (userPersistence != null) {
+            userPersistence.updateUserStreak(user);
+        }
+    }
+
+    public void setStreak(int streak) {
+        user.setStreak(streak);
+        if (userPersistence != null) {
+            userPersistence.updateUserStreak(user);
+        }
+    }
+
+    public int getStreak() {
+        return user.getStreak();
+    }
+
+    public String getLastLogin() {
+        return user.getLastLogin();
+    }
+
+    public void setLastLogin(String date) {
+        user.setLastLogin(date);
+        if (userPersistence != null) {
+            userPersistence.updateUserStreak(user);
+        }
+    }
 }

@@ -15,14 +15,16 @@ import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory;
  */
 public abstract class PersistenceSQLite {
     private static final String DB_NAME = "kaiwe.db";
-    private static final int DB_REV = 3;
+    private static final int DB_REV = 4;
 
     private static final String CREATE_USERS_TABLE=
     "create table if not exists users(" +
-        "username varchar(255) not null unique," +
-        "password varchar(255) not null," +
-        "currSelectedDeckIndex integer," +
-        "foreign key (currSelectedDeckIndex) references decks(id)" +
+            "username varchar(255) not null unique," +
+            "password varchar(255) not null," +
+            "lastlogin varchar(255) default ''," +
+            "streak integer not null default 0," +
+            "currSelectedDeckIndex integer," +
+            "foreign key (currSelectedDeckIndex) references decks(id)" +
     ");";
     private static final String CREATE_DECKS_TABLE=
     "create table if not exists decks(" +
@@ -47,7 +49,7 @@ public abstract class PersistenceSQLite {
     public PersistenceSQLite(Context ctx) {
         Factory factory = new FrameworkSQLiteOpenHelperFactory();
 
-        // Database creation statements, passed into the helper creation.
+        // database creation statements, passed into the helper creation.
         final SupportSQLiteOpenHelper.Callback DB_CALLBACK = new SupportSQLiteOpenHelper.Callback(DB_REV) {
             @Override
             public void onCreate(@NonNull SupportSQLiteDatabase db) {
@@ -88,12 +90,15 @@ public abstract class PersistenceSQLite {
     public int exec(String query, String[] parameters) {
         int id = -1;
         SupportSQLiteDatabase db = getWritableDatabase();
-        Cursor cursor = db.query(query, parameters);
-
-        if(cursor.moveToNext()) {
-            id = cursor.getInt(0);
+        if (query != null && query.toLowerCase().contains("returning")) {
+            Cursor cursor = db.query(query, parameters);
+            if (cursor.moveToNext()) {
+                id = cursor.getInt(0);
+            }
+            cursor.close();
+        } else {
+            db.execSQL(query, parameters);
         }
-        cursor.close();
         return id;
     }
 
@@ -102,7 +107,7 @@ public abstract class PersistenceSQLite {
      * @param db
      */
     private void addDefaultAdmin(SupportSQLiteDatabase db) {
-        db.execSQL("INSERT INTO users (username, password) VALUES (?, ?);", new String[]{"admin", "admin"});
+        db.execSQL("INSERT INTO users (username, password, lastlogin, streak) VALUES (?, ?, ?, ?);", new String[]{"admin", "admin", "", "0"});
         db.execSQL("INSERT INTO decks (name, owner) VALUES (?, ?);", new String[]{"Biology", "admin"});
 
         String deckId = "1";

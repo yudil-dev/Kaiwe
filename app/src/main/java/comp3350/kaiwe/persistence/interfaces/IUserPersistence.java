@@ -39,4 +39,10 @@ public interface IUserPersistence {
      * @param newPassword the updated password
      */
     void updatePassword(String username, String newPassword);
+
+    /**
+     * updates the user's streak and last login date in persistence.
+     * @param user the user whose streak is being updated
+     */
+    void updateUserStreak(User user);
 }
