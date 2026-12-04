@@ -1,6 +1,6 @@
 package comp3350.kaiwe.presentation.model;
 
-import static android.view.View.INVISIBLE;
+import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 
 import android.os.Bundle;
@@ -111,8 +111,8 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
     Ensure screen represents correct state of no cards
      */
     public void displayNoCards() {
-        toggleAnswerButton.setVisibility(INVISIBLE);
+        toggleAnswerButton.setVisibility(GONE);
         promptTextView.setText(R.string.NoCardsRemaining);
-        markKnownButton.setVisibility(INVISIBLE);
+        markKnownButton.setVisibility(GONE);
     }
 }

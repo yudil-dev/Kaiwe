@@ -75,7 +75,8 @@ public class ManageAllFlashCardsFragment extends Fragment {
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
                     this.deck = appManager.getCurrFlashCardReader().getDeck();
                     if (deckTitleButton != null && deck != null) {
-                        deckTitleButton.setText(deckName);
+                        String newDeckName = deck.getName() + " ▾";
+                        deckTitleButton.setText(newDeckName);
                     }
                     if (adapter != null && deck != null) {
                         adapter.setCards(deck.getCards());

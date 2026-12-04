@@ -1,6 +1,6 @@
 package comp3350.kaiwe.presentation.model;
 
-import static android.view.View.INVISIBLE;
+import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 
 import android.os.Bundle;
@@ -190,8 +190,8 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     Removes practice buttons from user view
      */
     private void hideButtons() {
-        nextButton.setVisibility(INVISIBLE);
-        previousButton.setVisibility(INVISIBLE);
+        nextButton.setVisibility(GONE);
+        previousButton.setVisibility(GONE);
     }
 
     private void showButtons() {
