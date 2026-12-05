@@ -53,6 +53,18 @@
         app:layout_constraintBottom_toTopOf="@id/lineDivider1"/>
 
     <TextView
+        android:id="@+id/textViewChangePassword"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="22dp"
+        android:gravity="center"
+        android:text="@string/change_password"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/lineDividerChangePassword"/>
+
+    <TextView
         android:id="@+id/textViewCurrentUsername"
         android:layout_width="89dp"
         android:layout_height="38dp"
@@ -194,7 +206,7 @@
         app:layout_constraintTop_toTopOf="@id/textViewAccountManagementContainer" />
 
     <View
-        android:id="@+id/lineDivider2"
+        android:id="@+id/lineDividerChangePassword"
         android:layout_width="375dp"
         android:layout_height="1dp"
         android:background="#CCCCCC"
@@ -205,11 +217,22 @@
         />
 
     <View
+        android:id="@+id/lineDivider2"
+        android:layout_width="375dp"
+        android:layout_height="1dp"
+        android:background="#CCCCCC"
+        android:layout_marginTop="270dp"
+        android:layout_marginStart="20dp"
+        app:layout_constraintTop_toTopOf="@id/textViewAccountManagementContainer"
+        app:layout_constraintStart_toStartOf="@id/textViewAccountManagementContainer"
+        />
+
+    <View
         android:id="@+id/lineDivider3"
         android:layout_width="375dp"
         android:layout_height="1dp"
         android:background="#CCCCCC"
-        android:layout_marginTop="280dp"
+        android:layout_marginTop="330dp"
         android:layout_marginStart="20dp"
         app:layout_constraintTop_toTopOf="@id/textViewAccountManagementContainer"
         app:layout_constraintStart_toStartOf="@id/textViewAccountManagementContainer"
@@ -220,7 +243,7 @@
         android:layout_width="375dp"
         android:layout_height="1dp"
         android:background="#CCCCCC"
-        android:layout_marginTop="350dp"
+        android:layout_marginTop="390dp"
         android:layout_marginStart="20dp"
         app:layout_constraintTop_toTopOf="@id/textViewAccountManagementContainer"
         app:layout_constraintStart_toStartOf="@id/textViewAccountManagementContainer"
