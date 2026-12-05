@@ -116,7 +116,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
         adapter = new FlashCardAdapter(flashCardReader.getDeck().getCards(), position -> {
             FlashCard clickedCard = adapter.getCard(position);
-            int originalIndex = deck.getCards().indexOf(clickedCard);
+            int originalIndex = flashCardReader.getDeck().getCards().indexOf(clickedCard);
             if (originalIndex != -1) {
                 ModifyFlashCardFragment fragment = new ModifyFlashCardFragment();
                 Bundle args = new Bundle();
@@ -131,6 +131,13 @@ public class ManageAllFlashCardsFragment extends Fragment {
             }
         });
         recyclerView.setAdapter(adapter);
+
+        EditText searchEditText = view.findViewById(R.id.searchEditText);
+        SearchHelper.setupSearch(searchEditText, query -> {
+            if (adapter != null) {
+                adapter.filter(query);
+            }
+        });
 
         Button addCard = view.findViewById(R.id.addCard);
         if (addCard != null) {
