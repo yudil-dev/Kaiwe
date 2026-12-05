@@ -34,4 +34,10 @@ public interface IUserPersistence {
      * @return the id of the last selected deck
      */
     int getLastSelectedDeckId(String username);
+
+    /**
+     * updates the user's streak and last login date in persistence.
+     * @param user the user whose streak is being updated
+     */
+    void updateUserStreak(User user);
 }

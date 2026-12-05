@@ -40,6 +40,26 @@
         app:layout_constraintTop_toTopOf="@+id/previous_button"
         tools:text="@string/card_counter_placeholder" />
 
+    <TextView
+        android:id="@+id/streak_id"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="179dp"
+        android:layout_marginBottom="40dp"
+        android:fontFamily="@font/quicksand"
+        android:textColor="@color/primaryLight"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/buttonReset"
+        app:layout_constraintHorizontal_bias="0.526"
+        app:layout_constraintStart_toEndOf="@+id/imageView"
+        app:layout_constraintTop_toBottomOf="@+id/previous_button"
+        app:layout_constraintVertical_bias="1.0"
+        tools:text="@string/streak_placeholder" />
+
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/flashcard_container"
         android:name="comp3350.kaiwe.presentation.model.FlashCardFragment"
@@ -92,5 +112,21 @@
         app:cornerRadius="40dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="57dp"
+        android:layout_height="58dp"
+        android:layout_marginStart="35dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="228dp"
+        android:layout_marginBottom="30dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/buttonReset"
+        app:layout_constraintHorizontal_bias="0.48"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/previous_button"
+        app:layout_constraintVertical_bias="0.961"
+        app:srcCompat="@drawable/fire_icon" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
