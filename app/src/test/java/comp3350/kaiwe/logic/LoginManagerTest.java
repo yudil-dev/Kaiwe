@@ -1,6 +1,7 @@
 package comp3350.kaiwe.logic;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
@@ -87,7 +88,19 @@ public class LoginManagerTest {
                 EmptyFieldsException.class,
                 ()-> manager.loginUser("   ", "    ")
         );
-
     }
 
+    @Test
+    @DisplayName("Ensures no user is returned after it's account has been logged out")
+    public void testLogout() throws InvalidCredentialsException, EmptyPromptException, EmptyFieldsException, EmptyAnswerException {
+
+        User expectedUser = new User("default", "default");
+        when(mockPersistence.getOneUser("default")).thenReturn(expectedUser);
+
+        manager.loginUser("default", "default");
+        assertEquals(expectedUser, manager.getUser());
+
+        manager.logout();
+        assertNull(manager.getUser());
+    }
 }

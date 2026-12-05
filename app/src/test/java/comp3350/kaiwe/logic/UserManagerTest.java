@@ -11,7 +11,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
+import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
+import comp3350.kaiwe.logic.exceptions.PasswordMismatchException;
+import comp3350.kaiwe.logic.exceptions.PasswordsConfirmationDifferException;
+import comp3350.kaiwe.logic.exceptions.ReusedPasswordException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
@@ -74,5 +78,40 @@ public class UserManagerTest {
         manager.setCurrManagedDeck(d);
 
         assertEquals(d, manager.getCurrManagedDeck());
+    }
+
+    @Test
+    @DisplayName("Ensure all invalid password change requests fail appropriately")
+    public void testInvalidUserChangePassword() {
+
+        assertThrows(PasswordMismatchException.class,
+                () -> manager.updatePassword("defau", "123", "123"));
+
+        assertThrows(EmptyFieldsException.class,
+                () -> manager.updatePassword("default", "   ", "   "));
+
+        assertThrows(ReusedPasswordException.class,
+                () -> manager.updatePassword("default", "default", "default"));
+
+        assertThrows(PasswordsConfirmationDifferException.class,
+                () -> manager.updatePassword("default", "123", "1234"));
+    }
+
+    @Test
+    @DisplayName("Ensure changing the password updates correctly")
+    public void testUserChangePassword() throws EmptyFieldsException {
+
+        manager.updatePassword("default", "123", "123");
+        assertEquals("123", user.getPassword());
+    }
+
+    @Test
+    @DisplayName("Ensure incrementing the streak reflects in the object")
+    public void testIncrementStreak() {
+
+        user.setStreak(2);
+        manager.incrementStreak();
+
+        assertEquals(3, user.getStreak());
     }
 }
