@@ -2,7 +2,13 @@ package comp3350.kaiwe.logic;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
@@ -11,6 +17,7 @@ import org.junit.jupiter.api.DisplayName;
 
 import java.util.Objects;
 
+import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
@@ -48,5 +55,83 @@ public class DeckWriterTest {
     @DisplayName("DeckWriter successfully fails to add a deck with an empty name")
     public void deckAddedFail() {
 
+    }
+
+    @Test
+    @DisplayName("renameDeck changes the deck's name and persists the change")
+    public void renameDeckSuccessful() throws EmptyDeckNameException {
+        Deck deck = new Deck(1, "Old Name");
+        user.addDeck(deck);
+
+        writer.renameDeck(deck, "New Name");
+
+        assertEquals("New Name", deck.getName());
+        verify(persistence).updateDeck(deck);
+    }
+
+    @Test
+    @DisplayName("renameDeck trims surrounding whitespace from the new name")
+    public void renameDeckTrimsName() throws EmptyDeckNameException {
+        Deck deck = new Deck(1, "Old Name");
+
+        writer.renameDeck(deck, "  Trimmed  ");
+
+        assertEquals("Trimmed", deck.getName());
+    }
+
+    @Test
+    @DisplayName("renameDeck rejects an empty, blank or null name and leaves the deck untouched")
+    public void renameDeckInvalidName() {
+        Deck deck = new Deck(1, "Old Name");
+
+        assertThrows(EmptyDeckNameException.class, () -> writer.renameDeck(deck, ""));
+        assertThrows(EmptyDeckNameException.class, () -> writer.renameDeck(deck, "   "));
+        assertThrows(EmptyDeckNameException.class, () -> writer.renameDeck(deck, null));
+
+        assertEquals("Old Name", deck.getName());
+        verify(persistence, never()).updateDeck(any(Deck.class));
+    }
+
+    @Test
+    @DisplayName("deleteDeck removes the deck from the user and from persistence")
+    public void deleteDeckSuccessful() {
+        Deck deck1 = new Deck(1, "First");
+        Deck deck2 = new Deck(2, "Second");
+        user.addDeck(deck1);
+        user.addDeck(deck2);
+
+        writer.deleteDeck(deck1);
+
+        assertFalse(user.getDecks().contains(deck1));
+        assertTrue(user.getDecks().contains(deck2));
+        verify(persistence).deleteDeck(deck1);
+    }
+
+    @Test
+    @DisplayName("deleteDeck moves the last selected deck to a remaining deck when it was deleted")
+    public void deleteDeckReselectsLastSelectedDeck() {
+        Deck deck1 = new Deck(1, "First");
+        Deck deck2 = new Deck(2, "Second");
+        user.addDeck(deck1);
+        user.addDeck(deck2);
+        user.setLastSelectedDeck(deck1);
+
+        writer.deleteDeck(deck1);
+
+        assertSame(deck2, user.getLastSelectedDeck());
+    }
+
+    @Test
+    @DisplayName("deleteDeck leaves the last selected deck alone when a different deck was deleted")
+    public void deleteDeckKeepsOtherSelection() {
+        Deck deck1 = new Deck(1, "First");
+        Deck deck2 = new Deck(2, "Second");
+        user.addDeck(deck1);
+        user.addDeck(deck2);
+        user.setLastSelectedDeck(deck2);
+
+        writer.deleteDeck(deck1);
+
+        assertSame(deck2, user.getLastSelectedDeck());
     }
 }

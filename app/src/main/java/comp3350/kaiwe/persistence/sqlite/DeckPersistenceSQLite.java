@@ -24,6 +24,15 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
     final static String DELETE_QUERY =
             "DELETE FROM decks WHERE id=?";
 
+    // Point any user whose selected deck is being deleted at their first remaining deck
+    final static String RESELECT_QUERY =
+            "UPDATE users SET currSelectedDeckIndex = " +
+                    "(SELECT id FROM decks WHERE owner = users.username AND id <> ? ORDER BY id LIMIT 1) " +
+                    "WHERE currSelectedDeckIndex = ?";
+
+    final static String DELETE_CARDS_QUERY =
+            "DELETE FROM cards WHERE deck_id=?";
+
     final private FlashCardPersistenceSQLite getCards;
 
     public DeckPersistenceSQLite(Context ctx) {
@@ -87,6 +96,10 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
                 String.valueOf(deck.getID())
         };
 
+        // Keep the saved deck selection valid and don't leave orphaned cards behind
+        // (SQLite foreign keys aren't enforced here, so don't rely on ON DELETE CASCADE)
+        db.execSQL(RESELECT_QUERY, new Object[]{deck.getID(), deck.getID()});
+        db.execSQL(DELETE_CARDS_QUERY, parameters);
         db.execSQL(DELETE_QUERY, parameters);
     }
 }

@@ -84,6 +84,20 @@ public class DeckPracticeManager implements Observer, Observable {
         }
     }
 
+    /**
+     * Re-syncs with the user's currently selected deck, e.g. after the deck
+     * being practiced was deleted and the selection moved to another deck.
+     */
+    public void syncSelectedDeck() {
+        Deck selected = this.userManager.getCurrSelectedDeck();
+        if (selected != null && selected != this.originalDeck) {
+            this.originalDeck.unregisterObserver(this);
+            this.originalDeck = selected;
+            this.originalDeck.registerObserver(this);
+            this.currDeck = this.originalDeck.copy();
+        }
+    }
+
     // Update the current card to being known
     public void currCardMarkedAsKnown() {
         FlashCard currCard = getCurrFlashCardReader().getCurrentCard();
@@ -97,7 +111,7 @@ public class DeckPracticeManager implements Observer, Observable {
     public void update() {
         int prevIndex = this.currDeck.getCurrCardIndex();
         // Update current deck when the original deck has been updated
-        this.currDeck = new Deck(this.currDeck.getID(), this.currDeck.getName());
+        this.currDeck = new Deck(this.originalDeck.getID(), this.originalDeck.getName());
         for (FlashCard card : this.originalDeck.getCards()) {
             if (!card.isKnown()) {
                 this.currDeck.addCard(card);

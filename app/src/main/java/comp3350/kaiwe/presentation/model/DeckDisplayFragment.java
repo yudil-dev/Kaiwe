@@ -111,7 +111,8 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
         if (!hidden && appManager != null) {
-                flashcardReader = deckPracticeManager.getCurrFlashCardReader();
+            deckPracticeManager.syncSelectedDeck();
+            flashcardReader = deckPracticeManager.getCurrFlashCardReader();
 
             if (deckNameButton != null) {
                 deckNameButton.setText(flashcardReader.getDeckName() + " ▾");
@@ -126,6 +127,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     public void onResume() {
         super.onResume();
         if (appManager != null) {
+            deckPracticeManager.syncSelectedDeck();
             flashcardReader = deckPracticeManager.getCurrFlashCardReader();
             if (deckNameButton != null) {
                 deckNameButton.setText(flashcardReader.getDeckName() + " ▾");

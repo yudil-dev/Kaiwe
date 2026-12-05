@@ -7,9 +7,15 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -19,6 +25,9 @@ import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.logic.FlashCardReader;
+import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
+import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
+import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.IDeckSelector;
 
@@ -29,6 +38,10 @@ public class ManageAllFlashCardsFragment extends Fragment {
     private DeckWriter deckWriter;
     private FlashCardAdapter adapter;
     private Button deckTitleButton;
+    private EditText deckNameEdit;
+    private ImageButton editDeckButton;
+    private ImageButton deleteDeckButton;
+    private boolean isEditingName = false;
 
     public ManageAllFlashCardsFragment() {}
 
@@ -78,6 +91,27 @@ public class ManageAllFlashCardsFragment extends Fragment {
                 });
             });
         }
+
+        // Keep the top row below the status bar / camera cutout so its buttons can be tapped
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            Insets bars = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(0, bars.top, 0, 0);
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(view);
+
+        deckNameEdit = view.findViewById(R.id.deckNameEdit);
+        editDeckButton = view.findViewById(R.id.editDeck);
+        deleteDeckButton = view.findViewById(R.id.deleteDeck);
+        editDeckButton.setOnClickListener(v -> {
+            if (isEditingName) {
+                saveDeckName();
+            } else {
+                setEditingName(true);
+            }
+        });
+        deleteDeckButton.setOnClickListener(v -> confirmDeleteDeck());
 
         RecyclerView recyclerView = view.findViewById(R.id.cardRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
@@ -138,5 +172,58 @@ public class ManageAllFlashCardsFragment extends Fragment {
         if (adapter != null && flashCardReader != null) {
             adapter.setCards(flashCardReader.getDeck().getCards());
         }
+    }
+
+    /** Swaps between the deck title button and the name text field. */
+    private void setEditingName(boolean editing) {
+        isEditingName = editing;
+        deckTitleButton.setVisibility(editing ? View.INVISIBLE : View.VISIBLE);
+        deckNameEdit.setVisibility(editing ? View.VISIBLE : View.GONE);
+        deleteDeckButton.setVisibility(editing ? View.GONE : View.VISIBLE);
+        editDeckButton.setImageResource(editing ? R.drawable.check_icon : android.R.drawable.ic_menu_edit);
+        editDeckButton.setContentDescription(getString(editing ? R.string.confirm_deck_name : R.string.edit_deck));
+        if (editing) {
+            deckNameEdit.setText(flashCardReader.getDeckName());
+            deckNameEdit.setError(null);
+            deckNameEdit.requestFocus();
+            deckNameEdit.setSelection(deckNameEdit.getText().length());
+        }
+    }
+
+    private void saveDeckName() {
+        try {
+            deckWriter.renameDeck(flashCardReader.getDeck(), deckNameEdit.getText().toString());
+            refreshSelectedDeck();
+            setEditingName(false);
+            Toast.makeText(requireContext(), "Deck renamed", Toast.LENGTH_SHORT).show();
+        } catch (EmptyDeckNameException e) {
+            deckNameEdit.setError("Deck name cannot be empty");
+        }
+    }
+
+    private void confirmDeleteDeck() {
+        if (appManager.getDecks().size() <= 1) {
+            Toast.makeText(requireContext(), "You must keep at least one deck", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                .setTitle("Delete Deck")
+                .setMessage("Delete \"" + flashCardReader.getDeckName() + "\" and all of its cards?")
+                .setPositiveButton("Delete", (dialog, which) -> deleteCurrentDeck())
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void deleteCurrentDeck() {
+        Deck deleted = flashCardReader.getDeck();
+        deckWriter.deleteDeck(deleted);
+        try {
+            // Switch to a remaining deck so the manager never points at a deleted one
+            appManager.selectDeck(appManager.getDecks().iterator().next());
+        } catch (DeckNotInUserException e) {
+            throw new RuntimeException(e);
+        }
+        refreshSelectedDeck();
+        Toast.makeText(requireContext(), "Deck deleted", Toast.LENGTH_SHORT).show();
     }
 }
