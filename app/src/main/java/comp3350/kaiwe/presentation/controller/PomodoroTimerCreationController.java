@@ -1,7 +1,6 @@
 package comp3350.kaiwe.presentation.controller;
 
 import android.widget.ImageButton;
-import android.widget.NumberPicker;
 
 import comp3350.kaiwe.logic.PomodoroTimerManager;
 import comp3350.kaiwe.presentation.model.PomodoroTimerCreationFragment;
@@ -32,17 +31,6 @@ public class PomodoroTimerCreationController {
                     pomodoroTimerCreationFragment.getWorkSessionMinutes(),
                     pomodoroTimerCreationFragment.getBreakSessionMinutes(),
                     pomodoroTimerCreationFragment.getNumSessions()));
-
-        NumberPicker numWorkSessions = this.pomodoroTimerCreationFragment.getWorkSessionsNumberPicker();
-        NumberPicker numBreakSessions = this.pomodoroTimerCreationFragment.getBreakSessionsNumberPicker();
-        NumberPicker numSessions = this.pomodoroTimerCreationFragment.getNumSessionsNumberPicker();
-
-        numWorkSessions.setOnValueChangedListener((n,n1,n3) ->
-                pomodoroTimerCreationFragment.updateNumberPickerColours());
-        numBreakSessions.setOnValueChangedListener((n,n1,n3) ->
-                pomodoroTimerCreationFragment.updateNumberPickerColours());
-        numSessions.setOnValueChangedListener((n,n1,n3) ->
-                pomodoroTimerCreationFragment.updateNumberPickerColours());
     }
 
     public int getMaxPeriodMinutes() {

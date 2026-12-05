@@ -49,6 +49,7 @@
         android:layout_marginBottom="8dp"
         android:text="@string/ButtonKnownText"
         android:textColor="@color/secondaryDark"
+        android:textStyle="bold"
         app:backgroundTint="@color/secondaryMain"
         app:cornerRadius="15dp"
         app:layout_constraintBottom_toBottomOf="parent"

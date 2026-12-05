@@ -1,9 +1,7 @@
 package comp3350.kaiwe.presentation.model;
 
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.NumberPicker;
 
@@ -41,8 +39,6 @@ public class PomodoroTimerCreationFragment extends Fragment {
         this.numberPickerBreakSessionInput = view.findViewById(R.id.numberPickerBreakSessionInput);
         this.numberPickerNumberSessionsInput = view.findViewById(R.id.numberPickerNumberSessionsInput);
 
-        updateNumberPickerColours();
-
         this.pomodoroTimerCreationController = new PomodoroTimerCreationController(
                 ((AppManager) requireActivity().getApplicationContext()).getPomodoroTimerManager(),
                 this);
@@ -67,44 +63,8 @@ public class PomodoroTimerCreationFragment extends Fragment {
         numberPickerNumberSessionsInput.setValue((maxNumSessions + 1) / 2);
     }
 
-    public void updateNumberPickerColours() {
-        for (int i = 0; i < this.numberPickerWorkSessionInput.getChildCount(); i++) {
-            View child = numberPickerWorkSessionInput.getChildAt(i);
-
-            if (child instanceof EditText) {
-                ((EditText) child).setTextColor(Color.WHITE);
-            }
-        }
-        for (int i = 0; i < this.numberPickerBreakSessionInput.getChildCount(); i++) {
-            View child = numberPickerBreakSessionInput.getChildAt(i);
-
-            if (child instanceof EditText) {
-                ((EditText) child).setTextColor(Color.WHITE);
-            }
-        }
-        for (int i = 0; i < this.numberPickerNumberSessionsInput.getChildCount(); i++) {
-            View child = numberPickerNumberSessionsInput.getChildAt(i);
-
-            if (child instanceof EditText) {
-                ((EditText) child).setTextColor(Color.WHITE);
-            }
-        }
-    }
-
     public ImageButton getCreateTimerButton() {
         return this.imageButtonCreateTimer;
-    }
-
-    public NumberPicker getWorkSessionsNumberPicker() {
-        return this.numberPickerWorkSessionInput;
-    }
-
-    public NumberPicker getBreakSessionsNumberPicker() {
-        return this.numberPickerBreakSessionInput;
-    }
-
-    public NumberPicker getNumSessionsNumberPicker() {
-        return this.numberPickerNumberSessionsInput;
     }
 
     public int getWorkSessionMinutes() {
