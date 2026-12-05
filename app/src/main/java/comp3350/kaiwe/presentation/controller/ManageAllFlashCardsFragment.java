@@ -1,6 +1,5 @@
 package comp3350.kaiwe.presentation.controller;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -39,7 +38,6 @@ public class ManageAllFlashCardsFragment extends Fragment {
         return inflater.inflate(R.layout.fragment_flashcard_manager, container, false);
     }
 
-    @SuppressLint("SetTextI18n")
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);

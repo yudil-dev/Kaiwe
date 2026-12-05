@@ -151,6 +151,10 @@ public class AppManager extends Application {
         return loginManager.getUser().getDecks();
     }
 
+    public User getUser() {
+        return loginManager != null ? loginManager.getUser() : null;
+    }
+
     public DeckPracticeManager getDeckPracticeManager() throws UserNotLoggedInException{
 
         if (loginManager.getUser() == null) {
