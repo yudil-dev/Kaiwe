@@ -39,8 +39,9 @@
     <string name="back_to_login">Back to Login</string>
     <string name="streak_icon">Streak</string>
     <string name="back_to_app">Back To App</string>
-    <string name="update_account_details">Update Account Details</string>
+    <string name="update_account_details">Update Password</string>
     <string name="current_streak">Current Streak: </string>
     <string name="mark_known">Mark Known</string>
     <string name="mark_unknown">Mark Unknown</string>
+    <string name="account_text">Account</string>
 </resources>

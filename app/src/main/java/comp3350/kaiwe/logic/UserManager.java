@@ -6,6 +6,7 @@ import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.logic.exceptions.PasswordMismatchException;
+import comp3350.kaiwe.logic.exceptions.PasswordsConfirmationDifferException;
 import comp3350.kaiwe.logic.exceptions.ReusedPasswordException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
@@ -75,16 +76,17 @@ public class UserManager {
      * @throws PasswordMismatchException
      * @throws ReusedPasswordException
      */
-    public void updatePassword(String oldPassword, String newPassword) throws EmptyFieldsException,
-                                                PasswordMismatchException, ReusedPasswordException {
+    public void updatePassword(String oldPassword, String newPassword, String newPasswordConfirmation)
+            throws EmptyFieldsException, PasswordMismatchException, ReusedPasswordException, PasswordsConfirmationDifferException {
         if (!oldPassword.equals(this.user.getPassword())) {
             throw new PasswordMismatchException();
         }
-
         if (newPassword.trim().isEmpty()) {
             throw new EmptyFieldsException();
         }
-
+        if (!newPassword.equals(newPasswordConfirmation)) {
+            throw new PasswordsConfirmationDifferException();
+        }
         if (newPassword.equals(oldPassword)) {
             throw new ReusedPasswordException();
         }

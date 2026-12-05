@@ -17,6 +17,7 @@ public class MainActivity extends AppCompatActivity {
     private Fragment practiceFragment;
     private Fragment createCardFragment;
     private Fragment pomodoroTimerFragment;
+    private Fragment accountManagementFragment;
     private Fragment activeFragment;
 
     @Override
@@ -29,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
         // Set up navigation bar and different tabs
         createCardFragment = new ManageAllFlashCardsFragment();
         practiceFragment = deckDisplayFragment;
+        accountManagementFragment = new AccountManagementFragment();
 
         PomodoroTimerFragment timerFragment = new PomodoroTimerFragment();
         pomodoroTimerFragment = timerFragment;
@@ -44,6 +46,9 @@ public class MainActivity extends AppCompatActivity {
                 .hide(pomodoroTimerFragment)
                 .add(R.id.fragment_container,
                         practiceFragment, "practice")
+                .add(R.id.fragment_container,
+                        accountManagementFragment, "accountManagement")
+                .hide(accountManagementFragment)
                 .commit();
 
         activeFragment = practiceFragment;
@@ -75,7 +80,10 @@ public class MainActivity extends AppCompatActivity {
                 selected = practiceFragment;
             } else if (id == R.id.nav_pomodoro_timer) {
                 selected = pomodoroTimerFragment;
-            } else {
+            } else if (id == R.id.nav_account_management) {
+                selected = accountManagementFragment;
+            }
+            else {
                 return false;
             }
 
@@ -102,5 +110,6 @@ public class MainActivity extends AppCompatActivity {
     public void transferToLogin() {
         Intent intent = new Intent(this, AccountLoginActivity.class);
         startActivity(intent);
+        finish();
     }
 }
