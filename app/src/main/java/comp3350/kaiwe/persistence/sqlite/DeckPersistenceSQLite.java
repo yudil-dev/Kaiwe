@@ -18,6 +18,11 @@ import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPersistence {
     final static String READ_QUERY = "select * from decks where owner=?";
     final static String ADD_QUERY = "insert into decks(name, owner) values (?, ?) returning id";
+    final static String UPDATE_QUERY =
+            "UPDATE decks SET name=? WHERE id=?";
+
+    final static String DELETE_QUERY =
+            "DELETE FROM decks WHERE id=?";
 
     final private FlashCardPersistenceSQLite getCards;
 
@@ -60,5 +65,28 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
         // Ensures there are no ID "Collisions" with live DMO objects.
         deck.setID(exec(ADD_QUERY, parameters));
         return deck.getID();
+    }
+
+    @Override
+    public void updateDeck(Deck deck) {
+        SupportSQLiteDatabase db = getWritableDatabase();
+
+        String[] parameters = {
+                deck.getName(),
+                String.valueOf(deck.getID())
+        };
+
+        db.execSQL(UPDATE_QUERY, parameters);
+    }
+
+    @Override
+    public void deleteDeck(Deck deck) {
+        SupportSQLiteDatabase db = getWritableDatabase();
+
+        String[] parameters = {
+                String.valueOf(deck.getID())
+        };
+
+        db.execSQL(DELETE_QUERY, parameters);
     }
 }
