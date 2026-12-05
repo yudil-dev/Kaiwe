@@ -12,6 +12,11 @@ import androidx.fragment.app.Fragment;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 
+
+/**
+ * AccountManagementFragment
+ * Responsible for the current state of the view of account management
+ */
 public class AccountManagementFragment extends Fragment {
 
     private Button buttonLogout;
