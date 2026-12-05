@@ -50,4 +50,12 @@ public class DeckPersistenceStub implements IDeckPersistence {
         }
         return deck.getID();
     }
+
+    @Override
+    public void updateDeck(Deck deck) {
+    }
+
+    @Override
+    public void deleteDeck(Deck deck) {
+    }
 }

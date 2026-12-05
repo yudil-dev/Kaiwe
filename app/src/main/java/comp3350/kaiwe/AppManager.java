@@ -48,7 +48,6 @@ public class AppManager extends Application {
     private IFlashCardPersistence flashcardPersistence;
     private LoginManager loginManager;
     private AccountManager accountManager;
-    private InvalidAppManagerException initException;
     private PomodoroTimerManager pomodoroTimerManager;
 
     /**
@@ -77,15 +76,6 @@ public class AppManager extends Application {
             UserManager um = new UserManager(u, userPersistence);
             um.setCurrManagedDeck(deck); // Or u.setCurrDeck(deck) depending on your UserManager API
         }
-    }
-
-    /**
-     * Checks whether an initialization error occurred during application startup.
-     *
-     * @return true if initialization failed; false otherwise
-     */
-    public boolean hasInitError() {
-        return initException != null;
     }
 
     public void setPomodoroTimerManager(IPomodoroTimerNotifier timerNotifier) {

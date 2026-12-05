@@ -18,6 +18,20 @@ import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPersistence {
     final static String READ_QUERY = "select * from decks where owner=?";
     final static String ADD_QUERY = "insert into decks(name, owner) values (?, ?) returning id";
+    final static String UPDATE_QUERY =
+            "UPDATE decks SET name=? WHERE id=?";
+
+    final static String DELETE_QUERY =
+            "DELETE FROM decks WHERE id=?";
+
+    // Point any user whose selected deck is being deleted at their first remaining deck
+    final static String RESELECT_QUERY =
+            "UPDATE users SET currSelectedDeckIndex = " +
+                    "(SELECT id FROM decks WHERE owner = users.username AND id <> ? ORDER BY id LIMIT 1) " +
+                    "WHERE currSelectedDeckIndex = ?";
+
+    final static String DELETE_CARDS_QUERY =
+            "DELETE FROM cards WHERE deck_id=?";
 
     final private FlashCardPersistenceSQLite getCards;
 
@@ -60,5 +74,32 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
         // Ensures there are no ID "Collisions" with live DMO objects.
         deck.setID(exec(ADD_QUERY, parameters));
         return deck.getID();
+    }
+
+    @Override
+    public void updateDeck(Deck deck) {
+        SupportSQLiteDatabase db = getWritableDatabase();
+
+        String[] parameters = {
+                deck.getName(),
+                String.valueOf(deck.getID())
+        };
+
+        db.execSQL(UPDATE_QUERY, parameters);
+    }
+
+    @Override
+    public void deleteDeck(Deck deck) {
+        SupportSQLiteDatabase db = getWritableDatabase();
+
+        String[] parameters = {
+                String.valueOf(deck.getID())
+        };
+
+        // Keep the saved deck selection valid and don't leave orphaned cards behind
+        // (SQLite foreign keys aren't enforced here, so don't rely on ON DELETE CASCADE)
+        db.execSQL(RESELECT_QUERY, new Object[]{deck.getID(), deck.getID()});
+        db.execSQL(DELETE_CARDS_QUERY, parameters);
+        db.execSQL(DELETE_QUERY, parameters);
     }
 }
