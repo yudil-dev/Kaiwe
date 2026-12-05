@@ -16,6 +16,21 @@
         android:textSize="18sp"
         android:textStyle="bold" />
 
+    <EditText
+        android:id="@+id/searchEditText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:autofillHints=""
+        android:background="@color/primaryDark"
+        android:fontFamily="@font/quicksand"
+        android:hint="@string/search_decks_hint"
+        android:inputType="text"
+        android:padding="10dp"
+        android:textColor="@color/primaryLight"
+        android:textColorHint="@color/primaryLight"
+        android:textSize="16sp" />
+
     <ListView
         android:id="@+id/deckListView"
         android:layout_width="match_parent"

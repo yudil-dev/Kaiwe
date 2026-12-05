@@ -7,10 +7,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Toast;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+
+import java.util.ArrayList;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
@@ -41,25 +44,34 @@ public class PracticeTabDeckSelector implements IDeckSelectorV2 {
 
         ListView deckListView = sheetView.findViewById(R.id.deckListView);
         Button createDeckButton = sheetView.findViewById(R.id.createDeckButton);
+        EditText searchEditText = sheetView.findViewById(R.id.searchEditText);
 
         // Hide create deck button as it isn't relevant for the practice tab
         createDeckButton.setVisibility(INVISIBLE);
+
+        ArrayList<String> allDeckNames = this.deckPracticeManager.getAllDeckNames();
 
         // Show list of decks
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 context,
                 android.R.layout.simple_list_item_1,
-                this.deckPracticeManager.getAllDeckNames()
+                allDeckNames
         );
         deckListView.setAdapter(adapter);
 
+        SearchHelper.setupSearch(searchEditText, query -> adapter.getFilter().filter(query));
+
         // Set up listener for when a deck is selected
         deckListView.setOnItemClickListener((parent, view1, position, id) -> {
-            try {
-                this.deckPracticeManager.selectNewDeck(position);
-            }
-            catch (DeckNotInUserException e) {
-                Toast.makeText(adapter.getContext(), "Deck selection did not work.", Toast.LENGTH_SHORT).show();
+            String selectedDeckName = (String) parent.getItemAtPosition(position);
+            int originalIndex = allDeckNames.indexOf(selectedDeckName);
+            if (originalIndex != -1) {
+                try {
+                    this.deckPracticeManager.selectNewDeck(originalIndex);
+                }
+                catch (DeckNotInUserException e) {
+                    Toast.makeText(adapter.getContext(), "Deck selection did not work.", Toast.LENGTH_SHORT).show();
+                }
             }
 
             bottomSheetDialog.dismiss();

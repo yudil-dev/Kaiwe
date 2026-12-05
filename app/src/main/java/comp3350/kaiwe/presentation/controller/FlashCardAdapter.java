@@ -20,11 +20,14 @@ public class FlashCardAdapter extends RecyclerView.Adapter<FlashCardAdapter.Card
         void onCardClick(int position);
     }
 
+    private final List<FlashCard> originalCards;
     private final List<FlashCard> cards;
     private final OnCardClickListener listener;
+    private String currentQuery = "";
 
     public FlashCardAdapter(List<FlashCard> cards, OnCardClickListener listener) {
-        this.cards = new ArrayList<>(cards); // mutable copy
+        this.originalCards = new ArrayList<>(cards);
+        this.cards = new ArrayList<>(cards);
         this.listener = listener;
     }
 
@@ -53,7 +56,7 @@ public class FlashCardAdapter extends RecyclerView.Adapter<FlashCardAdapter.Card
         holder.prompt.setText(card.getPrompt());
         holder.answer.setText(card.getAnswer());
         holder.itemView.setOnClickListener(v ->
-                listener.onCardClick(holder.getAdapterPosition()));
+                listener.onCardClick(position));
     }
 
     @Override
@@ -61,9 +64,30 @@ public class FlashCardAdapter extends RecyclerView.Adapter<FlashCardAdapter.Card
         return cards.size();
     }
 
-    public void setCards(List<FlashCard> newCards) {
+    public FlashCard getCard(int position) {
+        return cards.get(position);
+    }
+
+    public void filter(String query) {
+        this.currentQuery = query != null ? query : "";
         cards.clear();
-        cards.addAll(newCards);
+        if (currentQuery.trim().isEmpty()) {
+            cards.addAll(originalCards);
+        } else {
+            String lowerQuery = currentQuery.toLowerCase().trim();
+            for (FlashCard card : originalCards) {
+                if ((card.getPrompt() != null && card.getPrompt().toLowerCase().contains(lowerQuery)) ||
+                    (card.getAnswer() != null && card.getAnswer().toLowerCase().contains(lowerQuery))) {
+                    cards.add(card);
+                }
+            }
+        }
         notifyDataSetChanged();
+    }
+
+    public void setCards(List<FlashCard> newCards) {
+        originalCards.clear();
+        originalCards.addAll(newCards);
+        filter(currentQuery);
     }
 }
