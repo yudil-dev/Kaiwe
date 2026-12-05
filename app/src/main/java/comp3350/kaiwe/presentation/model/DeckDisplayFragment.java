@@ -63,10 +63,6 @@ public class DeckDisplayFragment extends Fragment implements Observer {
 
         appManager = (AppManager) requireContext().getApplicationContext();
 
-        if (handleInitError()) {
-            return;
-        }
-
         try {
             deckPracticeManager = ((AppManager) requireContext().getApplicationContext()).getDeckPracticeManager();
             deckPracticeManager.registerObserver(this);
@@ -236,28 +232,6 @@ public class DeckDisplayFragment extends Fragment implements Observer {
 
     private void showWarning(String message) {
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
-    }
-
-    /**
-     * Checks if the application encountered an initialization failure.
-     * Displays a blocking alert dialog and exits the activity if an error exists.
-     *
-     * @return true if an initialization error occurred, false otherwise
-     */
-    private boolean handleInitError() {
-
-        boolean hasError = appManager.hasInitError();
-
-        if (hasError) {
-            new AlertDialog.Builder(requireContext())
-                    .setTitle("Initialization Error")
-                    .setMessage("Failed to Initialize App")
-                    .setPositiveButton("Exit", (dialog, which) -> requireActivity().finish())
-                    .setCancelable(false)
-                    .show();
-        }
-
-        return hasError;
     }
 
     public void updateCardCounter() {
