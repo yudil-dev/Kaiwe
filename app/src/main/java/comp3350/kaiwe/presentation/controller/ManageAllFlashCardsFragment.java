@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import android.widget.Button;
+import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -18,6 +19,7 @@ import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.IDeckSelector;
 
@@ -74,29 +76,41 @@ public class ManageAllFlashCardsFragment extends Fragment {
                 IDeckSelector deckSelector = new DeckSelector(deckWriter);
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
                     this.deck = appManager.getCurrFlashCardReader().getDeck();
-                    if (deckTitleButton != null && deck != null) {
-                        deckTitleButton.setText(deckName);
+                    if (deckTitleButton != null && this.deck != null) {
+                        String newDeckName = this.deck.getName() + " ▾";
+                        deckTitleButton.setText(newDeckName);
                     }
-                    if (adapter != null && deck != null) {
-                        adapter.setCards(deck.getCards());
+                    if (adapter != null && this.deck != null) {
+                        adapter.setCards(this.deck.getCards());
                     }
                 });
             });
         }
 
+        EditText searchEditText = view.findViewById(R.id.searchEditText);
+        SearchHelper.setupSearch(searchEditText, query -> {
+            if (adapter != null) {
+                adapter.filter(query);
+            }
+        });
+
         RecyclerView recyclerView = view.findViewById(R.id.cardRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
         adapter = new FlashCardAdapter(deck.getCards(), position -> {
-            ModifyFlashCardFragment fragment = new ModifyFlashCardFragment();
-            Bundle args = new Bundle();
-            args.putInt(ModifyFlashCardFragment.EXTRA_CARD_INDEX, position);
-            fragment.setArguments(args);
+            FlashCard clickedCard = adapter.getCard(position);
+            int originalIndex = deck.getCards().indexOf(clickedCard);
+            if (originalIndex != -1) {
+                ModifyFlashCardFragment fragment = new ModifyFlashCardFragment();
+                Bundle args = new Bundle();
+                args.putInt(ModifyFlashCardFragment.EXTRA_CARD_INDEX, originalIndex);
+                fragment.setArguments(args);
 
-            getParentFragmentManager().beginTransaction()
-                    .add(R.id.fragment_container, fragment, "modifyCard")
-                    .hide(this)
-                    .addToBackStack(null)
-                    .commit();
+                getParentFragmentManager().beginTransaction()
+                        .add(R.id.fragment_container, fragment, "modifyCard")
+                        .hide(this)
+                        .addToBackStack(null)
+                        .commit();
+            }
         });
         recyclerView.setAdapter(adapter);
 

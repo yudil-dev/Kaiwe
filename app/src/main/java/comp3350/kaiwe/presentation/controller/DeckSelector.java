@@ -47,6 +47,7 @@ public class DeckSelector implements IDeckSelector {
 
         ListView deckListView = sheetView.findViewById(R.id.deckListView);
         Button createDeckButton = sheetView.findViewById(R.id.createDeckButton);
+        EditText searchEditText = sheetView.findViewById(R.id.searchEditText);
 
         List<Deck> decks = new ArrayList<>(appManager.getDecks());
         List<String> deckNames = new ArrayList<>();
@@ -61,20 +62,31 @@ public class DeckSelector implements IDeckSelector {
         );
         deckListView.setAdapter(adapter);
 
+        SearchHelper.setupSearch(searchEditText, query -> adapter.getFilter().filter(query));
+
         deckListView.setOnItemClickListener((parent, view1, position, id) -> {
-            Deck selectedDeck = decks.get(position);
-            try {
-                appManager.selectDeck(selectedDeck);
-            } catch (DeckNotInUserException e) {
-                throw new RuntimeException(e);
+            String selectedDeckName = (String) parent.getItemAtPosition(position);
+            Deck foundDeck = null;
+            for (Deck d : decks) {
+                if (d.getName().equals(selectedDeckName)) {
+                    foundDeck = d;
+                    break;
+                }
             }
-            if (listener != null) {
+            if (foundDeck != null) {
                 try {
-                    listener.onDeckSelected(selectedDeck);
-                } catch (UserDeckNotSelectedException e) {
+                    appManager.selectDeck(foundDeck);
+                } catch (DeckNotInUserException e) {
                     throw new RuntimeException(e);
-                } catch (UserNotLoggedInException e) {
-                    throw new RuntimeException(e);
+                }
+                if (listener != null) {
+                    try {
+                        listener.onDeckSelected(foundDeck);
+                    } catch (UserDeckNotSelectedException e) {
+                        throw new RuntimeException(e);
+                    } catch (UserNotLoggedInException e) {
+                        throw new RuntimeException(e);
+                    }
                 }
             }
             bottomSheetDialog.dismiss();
