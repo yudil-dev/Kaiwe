@@ -1,5 +1,6 @@
 package comp3350.kaiwe.logic;
 
+import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
@@ -28,5 +29,31 @@ public class DeckWriter {
         user.addDeck(newDeck);
 
         return newDeck;
+    }
+
+    /**
+     * Renames a deck and persists the change.
+     * @param deck Deck to rename.
+     * @param name New name of the deck.
+     * @throws EmptyDeckNameException if the name is null or blank.
+     */
+    public void renameDeck(Deck deck, String name) throws EmptyDeckNameException {
+        if (name == null || name.trim().isEmpty()) {
+            throw new EmptyDeckNameException();
+        }
+        deck.setName(name.trim());
+        persistence.updateDeck(deck);
+    }
+
+    /**
+     * Deletes a deck from the user and the database.
+     * @param deck Deck to delete.
+     */
+    public void deleteDeck(Deck deck) {
+        persistence.deleteDeck(deck);
+        user.removeDeck(deck);
+        if (deck.equals(user.getLastSelectedDeck())) {
+            user.setLastSelectedDeck(user.getDecks().isEmpty() ? null : user.getDecks().iterator().next());
+        }
     }
 }

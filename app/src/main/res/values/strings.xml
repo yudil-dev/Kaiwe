@@ -33,4 +33,8 @@
     <string name="back_to_login">Back to Login</string>
     <string name="mark_known">Mark Known</string>
     <string name="mark_unknown">Mark Unknown</string>
+    <string name="edit_deck">Edit deck name</string>
+    <string name="delete_deck">Delete deck</string>
+    <string name="confirm_deck_name">Confirm deck name</string>
+    <string name="deck_name_hint">Deck name</string>
 </resources>

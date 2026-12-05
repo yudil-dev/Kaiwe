@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
@@ -22,16 +23,13 @@ public class FlashCardWriterTest {
     private FlashCardWriter writer;
 
     @BeforeEach
-    public void setup() {
+    public void setup() throws Exception{
         this.deck = new Deck(1, "Testing Deck");
 
-        try {
-            this.deck.addCard(new FlashCard("Prompt 1", "Answer 1", 1));
-            this.deck.addCard(new FlashCard("Prompt 2", "Answer 2", 2));
-            this.deck.addCard(new FlashCard("Prompt 3", "Answer 3", 3));
-        } catch (Exception e) {
+        this.deck.addCard(new FlashCard("Prompt 1", "Answer 1", 1));
+        this.deck.addCard(new FlashCard("Prompt 2", "Answer 2", 2));
+        this.deck.addCard(new FlashCard("Prompt 3", "Answer 3", 3));
 
-        }
 
         this.writer = new FlashCardWriter(this.deck, mock(IFlashCardPersistence.class));
     }
@@ -84,5 +82,21 @@ public class FlashCardWriterTest {
         
         this.writer.removeCard(0);
         Assertions.assertFalse(this.deck.getCards().contains(card));
+    }
+
+    @Test
+    @DisplayName("Changing Deck Name to Invalid Name")
+    public void testSetInvalidDeckNameThrowsException() {
+        assertThrows(EmptyDeckNameException.class,() -> writer.updateDeckName(""));
+        assertThrows(EmptyDeckNameException.class,() -> writer.updateDeckName(null));
+    }
+
+    @Test
+    @DisplayName("Change Deck Name to Valid Name, Verify deckname gets changed")
+    public void testSetDeckName() throws EmptyDeckNameException{
+        final String UPDATED_NAME = "New Name";
+        writer.updateDeckName(UPDATED_NAME);
+        assertEquals(UPDATED_NAME, deck.getName());
+
     }
 }
