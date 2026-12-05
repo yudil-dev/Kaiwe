@@ -18,14 +18,14 @@ import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.DeckWriter;
-import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.logic.FlashCardReader;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.IDeckSelector;
 
 
 public class ManageAllFlashCardsFragment extends Fragment {
     private AppManager appManager;
-    private Deck deck;
+    private FlashCardReader flashCardReader;
     private DeckWriter deckWriter;
     private FlashCardAdapter adapter;
     private Button deckTitleButton;
@@ -46,7 +46,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
 
         this.appManager = (AppManager) requireContext().getApplicationContext();
         try {
-            this.deck = appManager.getCurrFlashCardReader().getDeck();
+            this.flashCardReader = appManager.getCurrFlashCardReader();
             this.deckWriter = appManager.getCurrDeckWriter();
         } catch (UserNotLoggedInException e) {
             new androidx.appcompat.app.AlertDialog.Builder(requireContext())
@@ -69,25 +69,19 @@ public class ManageAllFlashCardsFragment extends Fragment {
         }
 
         deckTitleButton = view.findViewById(R.id.textView2);
-        if (deckTitleButton != null && deck != null) {
-            deckTitleButton.setText(deck.getName() + " ▾");
+        if (deckTitleButton != null && flashCardReader != null) {
+            deckTitleButton.setText(flashCardReader.getDeckName() + " ▾");
             deckTitleButton.setOnClickListener(v -> {
                 IDeckSelector deckSelector = new DeckSelector(deckWriter);
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
-                    this.deck = appManager.getCurrFlashCardReader().getDeck();
-                    if (deckTitleButton != null && deck != null) {
-                        deckTitleButton.setText(deck.getName() + " ▾");
-                    }
-                    if (adapter != null && deck != null) {
-                        adapter.setCards(deck.getCards());
-                    }
+                    refreshSelectedDeck();
                 });
             });
         }
 
         RecyclerView recyclerView = view.findViewById(R.id.cardRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
-        adapter = new FlashCardAdapter(deck.getCards(), position -> {
+        adapter = new FlashCardAdapter(flashCardReader.getDeck().getCards(), position -> {
             ModifyFlashCardFragment fragment = new ModifyFlashCardFragment();
             Bundle args = new Bundle();
             args.putInt(ModifyFlashCardFragment.EXTRA_CARD_INDEX, position);
@@ -118,17 +112,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
         if (!hidden && appManager != null) {
-            try {
-                this.deck = appManager.getCurrFlashCardReader().getDeck();
-            } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
-                throw new RuntimeException(e);
-            }
-            if (deckTitleButton != null && deck != null) {
-                deckTitleButton.setText(deck.getName() + " ▾");
-            }
-            if (adapter != null && deck != null) {
-                adapter.setCards(deck.getCards());
-            }
+            refreshSelectedDeck();
         }
     }
 
@@ -136,17 +120,23 @@ public class ManageAllFlashCardsFragment extends Fragment {
     public void onResume() {
         super.onResume();
         if (appManager != null) {
-            try {
-                this.deck = appManager.getCurrFlashCardReader().getDeck();
-            } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
-                throw new RuntimeException(e);
-            }
-            if (deckTitleButton != null && deck != null) {
-                deckTitleButton.setText(deck.getName() + " ▾");
-            }
-            if (adapter != null && deck != null) {
-                adapter.setCards(deck.getCards());
-            }
+            refreshSelectedDeck();
+        }
+    }
+
+    private void refreshSelectedDeck() {
+        try {
+            this.flashCardReader = appManager.getCurrFlashCardReader();
+        } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
+            throw new RuntimeException(e);
+        }
+
+        if (deckTitleButton != null && flashCardReader != null) {
+            deckTitleButton.setText(flashCardReader.getDeckName() + " ▾");
+        }
+
+        if (adapter != null && flashCardReader != null) {
+            adapter.setCards(flashCardReader.getDeck().getCards());
         }
     }
 }
