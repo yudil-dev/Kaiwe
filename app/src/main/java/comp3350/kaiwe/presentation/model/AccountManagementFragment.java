@@ -83,6 +83,9 @@ public class AccountManagementFragment extends Fragment {
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
     }
 
+    /*
+    Reset all fields relating to passwords
+     */
     public void clearPasswordFields() {
         this.editTextConfirmNewPassword.setText("");
         this.editTextCurrentPassword.setText("");

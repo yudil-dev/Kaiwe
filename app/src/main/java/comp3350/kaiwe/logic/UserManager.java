@@ -12,6 +12,11 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
+/**
+ * UserManager
+ * Manages the properties of a user
+ */
+
 public class UserManager {
 
     User user;
@@ -69,12 +74,12 @@ public class UserManager {
     }
 
     /**
-     *
-     * @param oldPassword verification
-     * @param newPassword
-     * @throws EmptyFieldsException
-     * @throws PasswordMismatchException
-     * @throws ReusedPasswordException
+     * @param oldPassword verification of the user's authority
+     * @param newPassword the new password the user desires
+     * @param newPasswordConfirmation a confirmation so the user can be sure they typed the password correctly
+     * @throws EmptyFieldsException if the new password doesn't have anything
+     * @throws PasswordMismatchException if the old password isn't accurate to the account password
+     * @throws ReusedPasswordException if the user inputs the same password that is currently used
      */
     public void updatePassword(String oldPassword, String newPassword, String newPasswordConfirmation)
             throws EmptyFieldsException, PasswordMismatchException, ReusedPasswordException, PasswordsConfirmationDifferException {
@@ -94,6 +99,8 @@ public class UserManager {
         this.userPersistence.updatePassword(this.user.getUsername(), newPassword);
         this.user.setPassword(newPassword);
     }
+
+    // Methods for updating streak information
 
     public void incrementStreak() {
         user.incrementStreak();

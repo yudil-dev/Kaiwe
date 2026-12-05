@@ -38,11 +38,16 @@ public class AccountManagementController {
         changePasswordButton.setOnClickListener(l -> changePassword());
     }
 
+    // Logout the current user
     public void logout(MainActivity activity) {
         this.loginManager.logout();
         activity.transferToLogin();
     }
 
+    /**
+     * Passes responsibility for password changing to a logic class, and alerts the model
+     * of any validity issues
+     */
     public void changePassword() {
         try {
             this.userManager.updatePassword(this.accountManagementFragment.getEditTextCurrentPassword().getText().toString()
