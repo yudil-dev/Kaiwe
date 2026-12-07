@@ -47,6 +47,8 @@
         android:ems="10"
         android:inputType="text"
         android:textColor="@color/black"
+        android:maxLength="20"
+        android:hint="@string/username_password_hint"
         app:layout_constraintStart_toEndOf="@id/textViewUsername"
         app:layout_constraintTop_toTopOf="@id/textViewUsername" />
 
@@ -58,6 +60,8 @@
         android:ems="10"
         android:inputType="textPassword"
         android:textColor="@color/black"
+        android:maxLength="20"
+        android:hint="@string/username_password_hint"
         app:layout_constraintBottom_toBottomOf="@+id/textViewPassword"
         app:layout_constraintStart_toEndOf="@+id/textViewPassword"
         app:layout_constraintTop_toTopOf="@id/textViewPassword" />
