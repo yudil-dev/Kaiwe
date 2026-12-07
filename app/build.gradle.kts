@@ -50,6 +50,7 @@ dependencies {
     testImplementation(libs.junit.jupiter)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    androidTestImplementation("org.junit.jupiter:junit-jupiter-api:5.10.2")
 
     //Junit
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.2")
