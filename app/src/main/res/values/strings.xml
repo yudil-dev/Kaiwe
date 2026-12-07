@@ -25,6 +25,8 @@
     <string name="NoCardsRemaining">No Cards in Deck!</string>
     <string name="DeckRestartButton">Restart\nDeck</string>
     <string name="select_deck">Select Deck</string>
+    <string name="search_decks_hint">Search decks…</string>
+    <string name="search_cards_hint">Search cards…</string>
     <string name="create_new_deck">+ Create New Deck</string>
     <string name="login">Login</string>
     <string name="username">Username</string>

@@ -27,6 +27,7 @@ import comp3350.kaiwe.logic.FlashCardReader;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
+import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.IDeckSelector;
 
@@ -114,18 +115,29 @@ public class ManageAllFlashCardsFragment extends Fragment {
         RecyclerView recyclerView = view.findViewById(R.id.cardRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
         adapter = new FlashCardAdapter(flashCardReader.getDeck().getCards(), position -> {
-            ModifyFlashCardFragment fragment = new ModifyFlashCardFragment();
-            Bundle args = new Bundle();
-            args.putInt(ModifyFlashCardFragment.EXTRA_CARD_INDEX, position);
-            fragment.setArguments(args);
+            FlashCard clickedCard = adapter.getCard(position);
+            int originalIndex = flashCardReader.getDeck().getCards().indexOf(clickedCard);
+            if (originalIndex != -1) {
+                ModifyFlashCardFragment fragment = new ModifyFlashCardFragment();
+                Bundle args = new Bundle();
+                args.putInt(ModifyFlashCardFragment.EXTRA_CARD_INDEX, originalIndex);
+                fragment.setArguments(args);
 
-            getParentFragmentManager().beginTransaction()
-                    .add(R.id.fragment_container, fragment, "modifyCard")
-                    .hide(this)
-                    .addToBackStack(null)
-                    .commit();
+                getParentFragmentManager().beginTransaction()
+                        .add(R.id.fragment_container, fragment, "modifyCard")
+                        .hide(this)
+                        .addToBackStack(null)
+                        .commit();
+            }
         });
         recyclerView.setAdapter(adapter);
+
+        EditText searchEditText = view.findViewById(R.id.searchEditText);
+        SearchHelper.setupSearch(searchEditText, query -> {
+            if (adapter != null) {
+                adapter.filter(query);
+            }
+        });
 
         Button addCard = view.findViewById(R.id.addCard);
         if (addCard != null) {
