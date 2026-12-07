@@ -103,6 +103,14 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         resetDeckButton.setOnClickListener(v -> resetDeck());
     }
 
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (deckPracticeManager != null) {
+            deckPracticeManager.unregisterObserver(this);
+        }
+    }
+
     /**
      * updates the UI element displaying the user's current streak number
      */
@@ -211,11 +219,13 @@ public class DeckDisplayFragment extends Fragment implements Observer {
      * Alerts the flash card fragment that no cards remain to be studied
      */
     private void notifyFragmentNoCardsRemaining() {
-        FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
-                .findFragmentById(R.id.flashcard_container);
+        if (isAdded()) {
+            FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
+                    .findFragmentById(R.id.flashcard_container);
 
-        if (fragment != null && fragment.isAdded()) {
-            fragment.displayNoCards();
+            if (fragment != null && fragment.isAdded()) {
+                fragment.displayNoCards();
+            }
         }
     }
 
@@ -242,12 +252,13 @@ public class DeckDisplayFragment extends Fragment implements Observer {
      * and instructs it to reload its view model and state for the newly selected card.
      */
     private void notifyFragmentCardChanged() {
+        if (isAdded()) {
+            FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
+                    .findFragmentById(R.id.flashcard_container);
 
-        FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
-                .findFragmentById(R.id.flashcard_container);
-
-        if (fragment != null && fragment.isAdded()) {
-            fragment.refreshCurrentCard();
+            if (fragment != null && fragment.isAdded()) {
+                fragment.refreshCurrentCard();
+            }
         }
     }
 
@@ -267,6 +278,9 @@ public class DeckDisplayFragment extends Fragment implements Observer {
      * have been made
      */
     public void update() {
+        if (!isAdded() || deckPracticeManager == null) {
+            return;
+        }
         flashcardReader = this.deckPracticeManager.getCurrFlashCardReader();
         if (deckNameButton != null) {
             String deckName = flashcardReader.getDeckName() + " ▾";
