@@ -8,46 +8,37 @@ import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
-import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Rule;
+import org.junit.Test;
 
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.presentation.model.MainActivity;
 
 /**
- * Espresso UI integration test for Deck and FlashCard management tab using JUnit 5.
+ * Espresso UI integration test for Deck and FlashCard management tab.
  */
 public class ManageCardsEspressoTest {
 
-    private ActivityScenario<MainActivity> scenario;
+    @Rule
+    public ActivityScenarioRule<MainActivity> activityRule =
+            new ActivityScenarioRule<>(MainActivity.class);
 
-    @BeforeEach
+    @Before
     public void setUp() {
-        scenario = ActivityScenario.launch(MainActivity.class);
-        // Navigate to Manage Cards tab
+        // to manage cards tab
         onView(withId(R.id.nav_manage_cards)).perform(click());
     }
 
-    @AfterEach
-    public void tearDown() {
-        if (scenario != null) {
-            scenario.close();
-        }
-    }
-
     @Test
-    @DisplayName("UI: Manage cards view displays header controls and cards list")
     public void testManageCardsViewDisplayed() {
         onView(withId(R.id.addCard)).check(matches(isDisplayed()));
         onView(withId(R.id.cardRecyclerView)).check(matches(isDisplayed()));
     }
 
     @Test
-    @DisplayName("UI: Clicking Add Card opens card creation fragment and shows input fields")
     public void testOpenAddCardFragment() {
         onView(withId(R.id.addCard)).perform(click());
 
@@ -58,7 +49,6 @@ public class ManageCardsEspressoTest {
     }
 
     @Test
-    @DisplayName("UI: Entering prompt/answer and clicking Add Card returns to cards list")
     public void testCreateNewCardFlow() {
         onView(withId(R.id.addCard)).perform(click());
 
@@ -66,7 +56,7 @@ public class ManageCardsEspressoTest {
         onView(withId(R.id.editAnswer)).perform(typeText("Espresso Answer"), closeSoftKeyboard());
         onView(withId(R.id.addCardButton)).perform(click());
 
-        // Verify returning to card manager list
+        // verify returning to card manager list
         onView(withId(R.id.cardRecyclerView)).check(matches(isDisplayed()));
     }
 }

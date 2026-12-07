@@ -6,39 +6,31 @@ import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
-import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Rule;
+import org.junit.Test;
 
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.presentation.model.MainActivity;
 
 /**
- * Espresso UI integration test for Pomodoro Timer creation and running views using JUnit 5.
+ * Espresso UI integration test for Pomodoro Timer creation and running views.
  */
 public class PomodoroTimerEspressoTest {
 
-    private ActivityScenario<MainActivity> scenario;
+    @Rule
+    public ActivityScenarioRule<MainActivity> activityRule =
+            new ActivityScenarioRule<>(MainActivity.class);
 
-    @BeforeEach
+    @Before
     public void setUp() {
-        scenario = ActivityScenario.launch(MainActivity.class);
-        // Switch to Pomodoro Timer tab
+        // switch to pomodoro tab
         onView(withId(R.id.nav_pomodoro_timer)).perform(click());
     }
 
-    @AfterEach
-    public void tearDown() {
-        if (scenario != null) {
-            scenario.close();
-        }
-    }
-
     @Test
-    @DisplayName("UI: Pomodoro timer creation screen elements are displayed")
     public void testTimerCreationScreenDisplayed() {
         onView(withId(R.id.textViewCreateTimerHeader)).check(matches(isDisplayed()));
         onView(withId(R.id.textViewTimerWorkSession)).check(matches(isDisplayed()));
@@ -48,19 +40,18 @@ public class PomodoroTimerEspressoTest {
     }
 
     @Test
-    @DisplayName("UI: Starting and stopping pomodoro timer toggles between creation and running screens")
     public void testStartAndStopPomodoroTimer() {
-        // Start the timer
+        // start the timer
         onView(withId(R.id.imageButtonCreateTimer)).perform(click());
 
-        // Verify running screen is displayed
+        // verify running screen is displayed
         onView(withId(R.id.textViewPomodoroCountDown)).check(matches(isDisplayed()));
         onView(withId(R.id.imageButtonPomodoroStop)).check(matches(isDisplayed()));
 
-        // Stop the timer
+        // stop the timer
         onView(withId(R.id.imageButtonPomodoroStop)).perform(click());
 
-        // Verify creation screen is displayed again
+        // verify creation screen is displayed again
         onView(withId(R.id.textViewCreateTimerHeader)).check(matches(isDisplayed()));
     }
 }
