@@ -35,6 +35,16 @@ android {
             it.jvmArgs("-XX:+EnableDynamicAgentLoading")
         }
     }
+    packaging {
+        resources {
+            excludes += "/META-INF/LICENSE*.md"
+            excludes += "/META-INF/NOTICE*.md"
+            excludes += "/META-INF/LICENSE.txt"
+            excludes += "/META-INF/NOTICE.txt"
+            excludes += "/META-INF/LICENSE"
+            excludes += "/META-INF/NOTICE"
+        }
+    }
 }
 
 dependencies {
@@ -50,6 +60,7 @@ dependencies {
     testImplementation(libs.junit.jupiter)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    androidTestImplementation("org.junit.jupiter:junit-jupiter-api:5.10.2")
 
     //Junit
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.2")
@@ -58,8 +69,8 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     //Robolectric & AndroidX Test
-    androidTestImplementation("org.robolectric:robolectric:4.14.1")
-    androidTestImplementation("androidx.test:core:1.6.1")
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test:core:1.6.1")
 
     //Mockito
     testImplementation("org.mockito:mockito-junit-jupiter:5.24.0")

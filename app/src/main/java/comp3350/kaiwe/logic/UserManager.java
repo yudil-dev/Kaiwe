@@ -47,7 +47,15 @@ public class UserManager {
     }
 
     public Deck getCurrSelectedDeck() {
-        return user.getLastSelectedDeck();
+        Deck selected = user.getLastSelectedDeck();
+        if (selected == null && !user.getDecks().isEmpty()) {
+            selected = user.getDecks().iterator().next();
+            user.setLastSelectedDeck(selected);
+            if (userPersistence != null) {
+                userPersistence.updateSelectedDeck(selected.getID(), user.getUsername());
+            }
+        }
+        return selected;
     }
 
     public Deck getCurrManagedDeck() {

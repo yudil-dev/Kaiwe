@@ -19,7 +19,9 @@ import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.logic.DeckPracticeManager;
-import comp3350.kaiwe.presentation.IDeckSelectorV2;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.presentation.IPracticeTabDeckSelector;
 import comp3350.kaiwe.presentation.controller.PracticeTabDeckSelector;
 import comp3350.kaiwe.utility.observer.Observer;
 import comp3350.kaiwe.R;
@@ -84,7 +86,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             String flashcardReaderName = flashcardReader.getDeckName() + " ▾";
             deckNameButton.setText(flashcardReaderName);
             deckNameButton.setOnClickListener(v -> {
-                IDeckSelectorV2 deckSelector = new PracticeTabDeckSelector(this.deckPracticeManager);
+                IPracticeTabDeckSelector deckSelector = new PracticeTabDeckSelector(this.deckPracticeManager);
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager);});
         }
 
@@ -101,6 +103,14 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         Button resetDeckButton = view.findViewById(R.id.buttonReset);
 
         resetDeckButton.setOnClickListener(v -> resetDeck());
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (deckPracticeManager != null) {
+            deckPracticeManager.unregisterObserver(this);
+        }
     }
 
     /**
@@ -204,6 +214,8 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         } catch (EmptyDeckException e) {
             String message = "There are no cards in the original deck.";
             Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+        } catch (EmptyPromptException | EmptyAnswerException e) {
+            Toast.makeText(requireContext(), "Error occurred while resetting the deck", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -211,11 +223,13 @@ public class DeckDisplayFragment extends Fragment implements Observer {
      * Alerts the flash card fragment that no cards remain to be studied
      */
     private void notifyFragmentNoCardsRemaining() {
-        FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
-                .findFragmentById(R.id.flashcard_container);
+        if (isAdded()) {
+            FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
+                    .findFragmentById(R.id.flashcard_container);
 
-        if (fragment != null && fragment.isAdded()) {
-            fragment.displayNoCards();
+            if (fragment != null && fragment.isAdded()) {
+                fragment.displayNoCards();
+            }
         }
     }
 
@@ -242,12 +256,13 @@ public class DeckDisplayFragment extends Fragment implements Observer {
      * and instructs it to reload its view model and state for the newly selected card.
      */
     private void notifyFragmentCardChanged() {
+        if (isAdded()) {
+            FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
+                    .findFragmentById(R.id.flashcard_container);
 
-        FlashCardFragment fragment = (FlashCardFragment) getChildFragmentManager()
-                .findFragmentById(R.id.flashcard_container);
-
-        if (fragment != null && fragment.isAdded()) {
-            fragment.refreshCurrentCard();
+            if (fragment != null && fragment.isAdded()) {
+                fragment.refreshCurrentCard();
+            }
         }
     }
 
@@ -267,6 +282,9 @@ public class DeckDisplayFragment extends Fragment implements Observer {
      * have been made
      */
     public void update() {
+        if (!isAdded() || deckPracticeManager == null) {
+            return;
+        }
         flashcardReader = this.deckPracticeManager.getCurrFlashCardReader();
         if (deckNameButton != null) {
             String deckName = flashcardReader.getDeckName() + " ▾";

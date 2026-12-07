@@ -16,12 +16,16 @@ import org.junit.runner.RunWith;
 
 import java.util.List;
 
+import comp3350.kaiwe.logic.DeckPracticeManager;
 import comp3350.kaiwe.logic.FlashCardReader;
 import comp3350.kaiwe.logic.FlashCardWriter;
+import comp3350.kaiwe.logic.UserManager;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
+import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.UserPersistenceSQLite;
 
@@ -36,17 +40,20 @@ public class DeckIntegrationTest {
     private FlashCardReader flashCardReader;
     private FlashCardWriter flashCardWriter;
     private IFlashCardPersistence flashCardPersistence;
+    private IUserPersistence userPersistence;
 
     @Before
     public void setUp() throws Exception {
         Context context = ApplicationProvider.getApplicationContext();
 
-        UserPersistenceSQLite userPersistence = new UserPersistenceSQLite(context);
+        flashCardPersistence = new FlashCardPersistenceSQLite(context);
+        DeckPersistenceSQLite deckPersistence = new DeckPersistenceSQLite(context, flashCardPersistence);
+        userPersistence = new UserPersistenceSQLite(context, deckPersistence);
         User admin = userPersistence.getOneUser("admin");
         deck = admin.getLastSelectedDeck();
         assertNotNull("Admin should have a current deck loaded from SQLite", deck);
 
-        flashCardPersistence = new FlashCardPersistenceSQLite(context);
+
         flashCardReader = new FlashCardReader(deck);
         flashCardWriter = new FlashCardWriter(deck, flashCardPersistence);
     }
@@ -79,11 +86,17 @@ public class DeckIntegrationTest {
         flashCardWriter.updateCard(editIndex, "Updated Biology Prompt", "Updated Biology Answer");
 
         assertEquals("Updated Biology Prompt", flashCardReader.getCard(editIndex).getPrompt());
+        assertFalse(targetCard.isKnown());
+
+        UserManager um = new UserManager(this.userPersistence.getOneUser("admin"), userPersistence);
+        DeckPracticeManager deckPracticeManager = new DeckPracticeManager(um, flashCardPersistence);
+        deckPracticeManager.currCardMarkedAsKnown();
 
         List<FlashCard> cardsFromDB = flashCardPersistence.getCardsFromDeck(deck.getID());
         boolean isUpdatedInDB = cardsFromDB.stream().anyMatch(c ->
                 c.getID() == targetCard.getID() && "Updated Biology Prompt".equals(c.getPrompt()));
         assertTrue("Updated card content should be saved in SQLite database", isUpdatedInDB);
+        assertTrue(cardsFromDB.get(0).isKnown());
     }
 
     @Test
