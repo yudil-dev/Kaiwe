@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
@@ -127,4 +126,59 @@ class DeckPracticeManagerTest {
         verify(o, times(1)).update();
     }
 
+    @Test
+    @DisplayName("testRenameReflected ensures renaming the practiced deck updates the practice view's deck name")
+    void testRenameReflected() {
+        assertEquals("1", this.deckPracticeManager.getCurrFlashCardReader().getDeckName());
+
+        this.mainDeck.setName("Renamed");
+
+        assertEquals("Renamed", this.deckPracticeManager.getCurrFlashCardReader().getDeckName());
+    }
+
+    @Test
+    @DisplayName("testRenameNotifiesObservers ensures observers are told when the practiced deck is renamed")
+    void testRenameNotifiesObservers() {
+        Observer o = mock(Observer.class);
+        this.deckPracticeManager.registerObserver(o);
+
+        this.mainDeck.setName("Renamed");
+
+        verify(o).update();
+    }
+
+    @Test
+    @DisplayName("testSyncSelectedDeckSwitches ensures the practice deck follows a changed selected deck")
+    void testSyncSelectedDeckSwitches() {
+        Deck newDeck = new Deck(30, "Unfinished Tales");
+        this.user.addDeck(newDeck);
+        this.user.setLastSelectedDeck(newDeck);
+
+        this.deckPracticeManager.syncSelectedDeck();
+
+        assertEquals(newDeck, this.deckPracticeManager.getCurrFlashCardReader().getDeck());
+        assertEquals("Unfinished Tales", this.deckPracticeManager.getCurrFlashCardReader().getDeckName());
+    }
+
+    @Test
+    @DisplayName("testSyncSelectedDeckNoChange ensures syncing does nothing when the selected deck is unchanged")
+    void testSyncSelectedDeckNoChange() {
+        this.deckPracticeManager.syncSelectedDeck();
+
+        assertEquals(this.mainDeck, this.deckPracticeManager.getCurrFlashCardReader().getDeck());
+        assertEquals("1", this.deckPracticeManager.getCurrFlashCardReader().getDeckName());
+    }
+
+    @Test
+    @DisplayName("testSyncSelectedDeckStopsObservingOldDeck ensures the old deck no longer affects the practice view")
+    void testSyncSelectedDeckStopsObservingOldDeck() {
+        Deck newDeck = new Deck(30, "Unfinished Tales");
+        this.user.addDeck(newDeck);
+        this.user.setLastSelectedDeck(newDeck);
+        this.deckPracticeManager.syncSelectedDeck();
+
+        this.mainDeck.setName("Old deck renamed");
+
+        assertEquals("Unfinished Tales", this.deckPracticeManager.getCurrFlashCardReader().getDeckName());
+    }
 }

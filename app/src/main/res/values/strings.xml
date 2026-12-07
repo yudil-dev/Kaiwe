@@ -25,6 +25,8 @@
     <string name="NoCardsRemaining">No Cards in Deck!</string>
     <string name="DeckRestartButton">Restart\nDeck</string>
     <string name="select_deck">Select Deck</string>
+    <string name="search_decks_hint">Search decks…</string>
+    <string name="search_cards_hint">Search cards…</string>
     <string name="create_new_deck">+ Create New Deck</string>
     <string name="login">Login</string>
     <string name="logout">Log Out</string>
@@ -44,4 +46,8 @@
     <string name="mark_known">Mark Known</string>
     <string name="mark_unknown">Mark Unknown</string>
     <string name="account_text">Account</string>
+    <string name="edit_deck">Edit deck name</string>
+    <string name="delete_deck">Delete deck</string>
+    <string name="confirm_deck_name">Confirm deck name</string>
+    <string name="deck_name_hint">Deck name</string>
 </resources>

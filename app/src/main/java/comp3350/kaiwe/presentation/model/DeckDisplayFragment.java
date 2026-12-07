@@ -7,7 +7,6 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -61,10 +60,6 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         super.onViewCreated(view, savedInstanceState);
 
         appManager = (AppManager) requireContext().getApplicationContext();
-
-        if (handleInitError()) {
-            return;
-        }
 
         try {
             deckPracticeManager = ((AppManager) requireContext().getApplicationContext()).getDeckPracticeManager();
@@ -129,7 +124,8 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
         if (!hidden && appManager != null) {
-                flashcardReader = deckPracticeManager.getCurrFlashCardReader();
+            deckPracticeManager.syncSelectedDeck();
+            flashcardReader = deckPracticeManager.getCurrFlashCardReader();
 
             if (deckNameButton != null) {
                 String deckName = flashcardReader.getDeckName() + " ▾";
@@ -146,6 +142,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
     public void onResume() {
         super.onResume();
         if (appManager != null) {
+            deckPracticeManager.syncSelectedDeck();
             flashcardReader = deckPracticeManager.getCurrFlashCardReader();
             if (deckNameButton != null) {
                 String deckName = flashcardReader.getDeckName() + " ▾";
@@ -256,28 +253,6 @@ public class DeckDisplayFragment extends Fragment implements Observer {
 
     private void showWarning(String message) {
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
-    }
-
-    /**
-     * Checks if the application encountered an initialization failure.
-     * Displays a blocking alert dialog and exits the activity if an error exists.
-     *
-     * @return true if an initialization error occurred, false otherwise
-     */
-    private boolean handleInitError() {
-
-        boolean hasError = appManager.hasInitError();
-
-        if (hasError) {
-            new AlertDialog.Builder(requireContext())
-                    .setTitle("Initialization Error")
-                    .setMessage("Failed to Initialize App")
-                    .setPositiveButton("Exit", (dialog, which) -> requireActivity().finish())
-                    .setCancelable(false)
-                    .show();
-        }
-
-        return hasError;
     }
 
     public void updateCardCounter() {
