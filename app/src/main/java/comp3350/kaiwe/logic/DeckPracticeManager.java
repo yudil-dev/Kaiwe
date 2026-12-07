@@ -28,8 +28,16 @@ public class DeckPracticeManager implements Observer, Observable {
     public DeckPracticeManager(UserManager userManager) {
         this.userManager = userManager;
         this.originalDeck = userManager.getCurrSelectedDeck();
-        this.currDeck = this.originalDeck.copy();
-        this.originalDeck.registerObserver(this);
+        if (this.originalDeck == null && !userManager.getDecks().isEmpty()) {
+            this.originalDeck = userManager.getDecks().get(0);
+        }
+
+        if (this.originalDeck != null) {
+            this.currDeck = this.originalDeck.copy();
+            this.originalDeck.registerObserver(this);
+        } else {
+            this.currDeck = new Deck(-1, "No Deck");
+        }
         this.observers = new ArrayList<>();
     }
 
@@ -91,7 +99,9 @@ public class DeckPracticeManager implements Observer, Observable {
     public void syncSelectedDeck() {
         Deck selected = this.userManager.getCurrSelectedDeck();
         if (selected != null && selected != this.originalDeck) {
-            this.originalDeck.unregisterObserver(this);
+            if (this.originalDeck != null) {
+                this.originalDeck.unregisterObserver(this);
+            }
             this.originalDeck = selected;
             this.originalDeck.registerObserver(this);
             this.currDeck = this.originalDeck.copy();
