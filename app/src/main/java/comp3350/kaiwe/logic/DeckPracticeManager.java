@@ -32,6 +32,13 @@ public class DeckPracticeManager implements Observer, Observable {
     public DeckPracticeManager(UserManager userManager, IFlashCardPersistence flashCardPersistence) {
         this.userManager = userManager;
         this.originalDeck = userManager.getCurrSelectedDeck();
+        this.originalDeck.registerObserver(this);
+
+        // Ensure valid deck is selected
+        if (this.originalDeck == null && !userManager.getDecks().isEmpty()) {
+            this.originalDeck = userManager.getDecks().get(0);
+        }
+
         this.currDeck = this.originalDeck.copy();
         removeAllKnownCards();
         this.originalDeck.registerObserver(this);
@@ -114,7 +121,9 @@ public class DeckPracticeManager implements Observer, Observable {
     public void syncSelectedDeck() {
         Deck selected = this.userManager.getCurrSelectedDeck();
         if (selected != null && selected != this.originalDeck) {
-            this.originalDeck.unregisterObserver(this);
+            if (this.originalDeck != null) {
+                this.originalDeck.unregisterObserver(this);
+            }
             this.originalDeck = selected;
             this.originalDeck.registerObserver(this);
             this.currDeck = this.originalDeck.copy();
