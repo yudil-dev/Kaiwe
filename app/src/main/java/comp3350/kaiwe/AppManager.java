@@ -6,6 +6,8 @@ import java.util.Set;
 
 import comp3350.kaiwe.exceptions.InvalidAppManagerException;
 import comp3350.kaiwe.logic.DeckPracticeManager;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
 import comp3350.kaiwe.persistence.stubs.FlashCardPersistenceStub;
 import comp3350.kaiwe.persistence.stubs.UserPersistenceStub;
@@ -59,8 +61,9 @@ public class AppManager extends Application {
         super.onCreate();
 
         flashcardPersistence = new FlashCardPersistenceSQLite(getApplicationContext());
-        deckPersistence = new DeckPersistenceSQLite(getApplicationContext());
-        userPersistence = new UserPersistenceSQLite(getApplicationContext());
+        deckPersistence = new DeckPersistenceSQLite(getApplicationContext(), flashcardPersistence);
+        userPersistence = new UserPersistenceSQLite(getApplicationContext(), deckPersistence);
+
         loginManager = new LoginManager(userPersistence);
         accountManager = new AccountManager(userPersistence, deckPersistence, flashcardPersistence);
     }
@@ -128,7 +131,7 @@ public class AppManager extends Application {
         }
 
         UserManager um = new UserManager(loginManager.getUser(),userPersistence);
-        return new DeckWriter(loginManager.getUser(), deckPersistence);
+        return new DeckWriter(loginManager.getUser(), deckPersistence, userPersistence);
     }
 
     /**
@@ -162,7 +165,7 @@ public class AppManager extends Application {
         }
 
         UserManager um = new UserManager(loginManager.getUser(), userPersistence);
-        return new DeckPracticeManager(um);
+        return new DeckPracticeManager(um, flashcardPersistence);
     }
 
     public LoginManager getLoginManager() {
