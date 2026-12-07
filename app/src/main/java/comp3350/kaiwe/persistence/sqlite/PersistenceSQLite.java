@@ -91,35 +91,6 @@ public abstract class PersistenceSQLite {
         return factory.create(cfg);
     }
 
-//    public PersistenceSQLite(Context ctx, boolean inMemory) {
-//        Factory factory = new FrameworkSQLiteOpenHelperFactory();
-//
-//        // database creation statements, passed into the helper creation.
-//        final SupportSQLiteOpenHelper.Callback DB_CALLBACK = new SupportSQLiteOpenHelper.Callback(DB_REV) {
-//            @Override
-//            public void onCreate(@NonNull SupportSQLiteDatabase db) {
-//                db.execSQL(CREATE_USERS_TABLE);
-//                db.execSQL(CREATE_DECKS_TABLE);
-//                db.execSQL(CREATE_CARDS_TABLE);
-//                addDefaultAdmin(db);
-//            }
-//
-//            @Override
-//            public void onUpgrade(@NonNull SupportSQLiteDatabase db, int oldVersion, int newVersion) {
-//                db.execSQL("DROP TABLE IF EXISTS cards");
-//                db.execSQL("DROP TABLE IF EXISTS decks");
-//                db.execSQL("DROP TABLE IF EXISTS users");
-//                onCreate(db);
-//            }
-//        };
-//
-//        Configuration cfg = Configuration.builder(ctx)
-//            .name(inMemory ? null : DB_NAME)
-//            .callback(DB_CALLBACK)
-//            .build();
-//        helper = factory.create(cfg);
-//    }
-
     public SupportSQLiteDatabase getWritableDatabase() {
         return helper.getWritableDatabase();
     }

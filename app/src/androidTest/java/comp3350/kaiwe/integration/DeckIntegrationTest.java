@@ -18,12 +18,19 @@ import org.junit.runner.RunWith;
 
 import java.util.List;
 
+import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.logic.FlashCardReader;
 import comp3350.kaiwe.logic.FlashCardWriter;
+import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
+import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.PersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.UserPersistenceSQLite;
@@ -39,6 +46,8 @@ public class DeckIntegrationTest {
     private FlashCardReader flashCardReader;
     private FlashCardWriter flashCardWriter;
     private IFlashCardPersistence flashCardPersistence;
+    private IUserPersistence userPersistence;
+    private IDeckPersistence deckPersistence;
     private SupportSQLiteOpenHelper helper;
 
     @Before
@@ -47,7 +56,8 @@ public class DeckIntegrationTest {
 
         helper = PersistenceSQLite.createHelper(context, true);
 
-        UserPersistenceSQLite userPersistence = new UserPersistenceSQLite(helper);
+        userPersistence = new UserPersistenceSQLite(helper);
+        deckPersistence = new DeckPersistenceSQLite(helper);
         User admin = userPersistence.getOneUser("admin");
         deck = admin.getLastSelectedDeck();
         assertNotNull("Admin should have a current deck loaded from SQLite", deck);
@@ -115,5 +125,49 @@ public class DeckIntegrationTest {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    @Test
+    public void testDeckWriter() throws EmptyPromptException, EmptyAnswerException, EmptyDeckNameException {
+        DeckWriter deckWriter = new DeckWriter(userPersistence.getOneUser("admin"), deckPersistence);
+        deckWriter.addDeck("MyCoolDeck");
+
+        List<Deck> decks = deckPersistence.getDecksForUser("admin");
+        boolean nameMatch = false;
+        Deck newDeck = null;
+
+        for (Deck deck : decks) {
+            if (deck.getName().equals("MyCoolDeck")) {
+                nameMatch = true;
+                newDeck = deck;
+            }
+        }
+
+        assertTrue(nameMatch);
+        deckWriter.renameDeck(newDeck, "NewlyNamedDeck");
+
+        decks = deckPersistence.getDecksForUser("admin");
+        nameMatch = false;
+
+        for (Deck d : decks) {
+            if (d.getID() == newDeck.getID() && d.getName().equals("NewlyNamedDeck")) {
+                nameMatch = true;
+            }
+        }
+
+        assertTrue(nameMatch);
+
+        deckWriter.deleteDeck(newDeck);
+
+        decks = deckPersistence.getDecksForUser("admin");
+        boolean idMatch = false;
+
+        for (Deck d : decks) {
+            if (d.getID() == newDeck.getID()) {
+                idMatch = true;
+            }
+        }
+
+        assertFalse(idMatch);
     }
 }
