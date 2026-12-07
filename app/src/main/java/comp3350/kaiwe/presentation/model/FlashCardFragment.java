@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -114,5 +115,13 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         toggleAnswerButton.setVisibility(GONE);
         promptTextView.setText(R.string.NoCardsRemaining);
         markKnownButton.setVisibility(GONE);
+    }
+
+    /**
+     * Shows the user the relevant issue to be addressed.
+     * @param message to be shown to the user
+     */
+    public void showMessage(String message) {
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
     }
 }

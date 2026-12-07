@@ -14,14 +14,13 @@ import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
-
 /**
  * Responsible for interactions with the flashcard table in the database.
  */
 public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFlashCardPersistence {
     final static String READ_QUERY = "select * from cards where deck_id=?";
-    final static String ADD_QUERY = "insert into cards(prompt, answer, deck_id) values (?, ?, ?) returning id";
-    final static String UPDATE_QUERY = "update cards set (prompt, answer) = (?, ?) where id =?";
+    final static String ADD_QUERY = "insert into cards(prompt, answer, deck_id, isKnown) values (?, ?, ?, ?) returning id";
+    final static String UPDATE_QUERY = "update cards set (prompt, answer, isKnown) = (?, ?, ?) where id =?";
     final static String DELETE_QUERY = "delete from cards where id=?";
 
     public FlashCardPersistenceSQLite(Context ctx) {
@@ -42,8 +41,10 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
             int id = cursor.getInt(0);
             String prompt = cursor.getString(1);
             String answer = cursor.getString(2);
+            boolean isKnown = Boolean.parseBoolean(cursor.getString(3));
 
             FlashCard curr = new FlashCard(prompt, answer, id);
+            curr.setKnown(isKnown);
 
             result.add(curr);
         }
@@ -62,20 +63,22 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
 
     @Override
     public void updateFlashCard(FlashCard fc) {
-        final String[] parameters = new String[3];
+        final String[] parameters = new String[4];
         parameters[0] = fc.getPrompt();
         parameters[1] = fc.getAnswer();
-        parameters[2] = Integer.toString(fc.getID());
+        parameters[2] = "" + fc.isKnown();
+        parameters[3] = Integer.toString(fc.getID());
 
         exec(UPDATE_QUERY, parameters);
     }
 
     @Override
     public int saveFlashCard(Deck currDeck, FlashCard fc) {
-        final String[] parameters = new String[3];
+        final String[] parameters = new String[4];
         parameters[0] = fc.getPrompt();
         parameters[1] = fc.getAnswer();
         parameters[2] = Integer.toString(currDeck.getID());
+        parameters[3] = "" + fc.isKnown();
 
         fc.setID(exec(ADD_QUERY, parameters));
         return fc.getID();

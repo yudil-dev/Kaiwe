@@ -22,7 +22,7 @@
     <string name="ButtonKnownText">Mark as Known</string>
     <string name="PracticePreviousButtonDesc">Button switches to the previous practice card</string>
     <string name="PracticeNextButtonDesc">Button switches to the next card to learn</string>
-    <string name="NoCardsRemaining">No Cards in Deck!</string>
+    <string name="NoCardsRemaining">There Are No Cards To\nLearn in the Deck!</string>
     <string name="DeckRestartButton">Restart\nDeck</string>
     <string name="select_deck">Select Deck</string>
     <string name="search_decks_hint">Search decks…</string>
@@ -50,4 +50,5 @@
     <string name="delete_deck">Delete deck</string>
     <string name="confirm_deck_name">Confirm deck name</string>
     <string name="deck_name_hint">Deck name</string>
+    <string name="login_streak">LOGIN STREAK</string>
 </resources>

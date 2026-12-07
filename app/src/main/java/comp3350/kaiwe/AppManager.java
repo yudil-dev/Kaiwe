@@ -162,7 +162,7 @@ public class AppManager extends Application {
         }
 
         UserManager um = new UserManager(loginManager.getUser(), userPersistence);
-        return new DeckPracticeManager(um);
+        return new DeckPracticeManager(um, flashcardPersistence);
     }
 
     public LoginManager getLoginManager() {

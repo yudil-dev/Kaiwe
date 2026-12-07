@@ -61,6 +61,8 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
             result.add(curr);
         }
 
+        cursor.close();
+
         return result;
     }
 

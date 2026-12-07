@@ -108,15 +108,6 @@ public class Deck implements Observable {
         notifyObservers();
     }
 
-    // Ensure no cards in the deck are known
-    public void reset() {
-        for (FlashCard card : cards) {
-            card.setKnown(false);
-        }
-        currCardIndex = 0;
-        notifyObservers();
-    }
-
     public int getID() {
         return id;
     }
