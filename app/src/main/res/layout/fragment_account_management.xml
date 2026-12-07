@@ -105,7 +105,6 @@
         android:gravity="start"
         android:textColor="@color/black"
         android:maxLength="20"
-        android:hint="@string/username_password_hint"
         android:textSize="15sp"
         android:textStyle="bold"
         android:inputType="textPassword"
