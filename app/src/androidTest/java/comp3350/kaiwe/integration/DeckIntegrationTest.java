@@ -82,7 +82,7 @@ public class DeckIntegrationTest {
     }
 
     @Test
-    public void testAddCard() throws Exception {
+    public void testAddCard() throws EmptyPromptException, EmptyAnswerException {
         int initialCount = flashCardReader.getTotalCardCount();
 
         flashCardWriter.addCard("What is the capital of Canada?", "Ottawa", 9999);
@@ -95,7 +95,7 @@ public class DeckIntegrationTest {
     }
 
     @Test
-    public void testUpdateCard() throws Exception {
+    public void testUpdateCard() throws EmptyPromptException, EmptyAnswerException {
         int editIndex = 0;
         FlashCard targetCard = flashCardReader.getCard(editIndex);
 

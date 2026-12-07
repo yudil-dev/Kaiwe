@@ -15,11 +15,15 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.time.LocalDate;
+
 import comp3350.kaiwe.logic.AccountManager;
 import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
+import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.logic.exceptions.UsernameInUseException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
@@ -81,7 +85,7 @@ public class UserAccountIntegrationTest {
     }
 
     @Test
-    public void testLoginIntegration() throws Exception {
+    public void testLoginIntegration() throws EmptyPromptException, UsernameInUseException, EmptyFieldsException, EmptyAnswerException, InvalidCredentialsException {
         String username = "login_user_" + System.currentTimeMillis();
         accountManager.createAccount(username, "securepass");
 
@@ -93,12 +97,12 @@ public class UserAccountIntegrationTest {
     }
 
     @Test(expected = InvalidCredentialsException.class)
-    public void testInvalidLoginThrowsException() throws Exception {
+    public void testInvalidLoginThrowsException() throws InvalidCredentialsException, EmptyPromptException, EmptyFieldsException, EmptyAnswerException {
         loginManager.loginUser("nonexistent_user", "wrongpass");
     }
 
     @Test
-    public void testUserManagerDeckIntegration() throws Exception {
+    public void testUserManagerDeckIntegration() throws InvalidCredentialsException, EmptyPromptException, EmptyFieldsException, EmptyAnswerException, NullDeckException, DeckNotInUserException {
         loginManager.loginUser("admin", "admin");
         User admin = loginManager.getUser();
 
@@ -116,5 +120,21 @@ public class UserAccountIntegrationTest {
 
         int retrievedIndex = userPersistence.getLastSelectedDeckId(admin.getUsername());
         assertEquals(101, retrievedIndex);
+    }
+
+    @Test
+    public void testUserStreaks() throws EmptyPromptException, EmptyAnswerException {
+        User u = this.userPersistence.getOneUser("admin");
+        UserManager um = new UserManager(u, this.userPersistence);
+
+        assertEquals(0, u.getStreak());
+
+        um.incrementStreak();
+        LocalDate today = LocalDate.now();
+        um.setLastLogin(today.toString());
+
+        User u2 = this.userPersistence.getOneUser("admin");
+        assertEquals(1, u2.getStreak());
+        assertEquals(today.toString(), u2.getLastLogin());
     }
 }
