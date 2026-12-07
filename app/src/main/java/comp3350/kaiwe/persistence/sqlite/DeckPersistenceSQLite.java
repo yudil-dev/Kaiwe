@@ -4,6 +4,7 @@ import android.content.Context;
 import android.database.Cursor;
 
 import androidx.sqlite.db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +39,11 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
     public DeckPersistenceSQLite(Context ctx) {
         super(ctx);
         getCards = new FlashCardPersistenceSQLite(ctx);
+    }
+
+    public DeckPersistenceSQLite(SupportSQLiteOpenHelper helper) {
+        super(helper);
+        getCards = new FlashCardPersistenceSQLite(helper);
     }
 
     @Override

@@ -7,9 +7,11 @@ import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -23,6 +25,7 @@ import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
+import comp3350.kaiwe.persistence.sqlite.PersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.UserPersistenceSQLite;
 
 /**
@@ -36,19 +39,27 @@ public class DeckIntegrationTest {
     private FlashCardReader flashCardReader;
     private FlashCardWriter flashCardWriter;
     private IFlashCardPersistence flashCardPersistence;
+    private SupportSQLiteOpenHelper helper;
 
     @Before
     public void setUp() throws Exception {
         Context context = ApplicationProvider.getApplicationContext();
 
-        UserPersistenceSQLite userPersistence = new UserPersistenceSQLite(context);
+        helper = PersistenceSQLite.createHelper(context, true);
+
+        UserPersistenceSQLite userPersistence = new UserPersistenceSQLite(helper);
         User admin = userPersistence.getOneUser("admin");
         deck = admin.getLastSelectedDeck();
         assertNotNull("Admin should have a current deck loaded from SQLite", deck);
 
-        flashCardPersistence = new FlashCardPersistenceSQLite(context);
+        flashCardPersistence = new FlashCardPersistenceSQLite(helper);
         flashCardReader = new FlashCardReader(deck);
         flashCardWriter = new FlashCardWriter(deck, flashCardPersistence);
+    }
+
+    @After
+    public void tearDown() {
+        helper.close();
     }
 
     @Test

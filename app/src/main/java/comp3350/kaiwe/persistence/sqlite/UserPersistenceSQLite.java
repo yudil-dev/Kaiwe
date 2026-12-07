@@ -4,6 +4,7 @@ import android.content.Context;
 import android.database.Cursor;
 
 import androidx.sqlite.db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
 
 import java.util.List;
 
@@ -26,6 +27,11 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
     public UserPersistenceSQLite(Context ctx) {
         super(ctx);
         getDecks = new DeckPersistenceSQLite(ctx);
+    }
+
+    public UserPersistenceSQLite(SupportSQLiteOpenHelper helper) {
+        super(helper);
+        getDecks = new DeckPersistenceSQLite(helper);
     }
 
     @Override
@@ -51,11 +57,11 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
                 result.addDeck(allDecks.get(i));
             }
 
-            int selctedDeckId = getLastSelectedDeckId(username);
+            int selectedDeckId = getLastSelectedDeckId(username);
 
             // Ensure the selected deck is that last deck selected
             for (Deck deck : allDecks) {
-                if (deck.getID() == selctedDeckId) {
+                if (deck.getID() == selectedDeckId) {
                     result.setLastSelectedDeck(deck);
                 }
             }

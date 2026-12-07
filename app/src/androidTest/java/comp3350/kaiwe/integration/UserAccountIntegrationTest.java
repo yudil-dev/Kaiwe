@@ -6,9 +6,11 @@ import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -16,14 +18,19 @@ import org.junit.runner.RunWith;
 import comp3350.kaiwe.logic.AccountManager;
 import comp3350.kaiwe.logic.LoginManager;
 import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
+import comp3350.kaiwe.logic.exceptions.UsernameInUseException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
+import comp3350.kaiwe.persistence.sqlite.PersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.UserPersistenceSQLite;
 
 /**
@@ -36,21 +43,29 @@ public class UserAccountIntegrationTest {
     private IUserPersistence userPersistence;
     private AccountManager accountManager;
     private LoginManager loginManager;
+    private SupportSQLiteOpenHelper helper;
 
     @Before
     public void setUp() {
         Context context = ApplicationProvider.getApplicationContext();
 
-        userPersistence = new UserPersistenceSQLite(context);
-        IDeckPersistence deckPersistence = new DeckPersistenceSQLite(context);
-        IFlashCardPersistence flashCardPersistence = new FlashCardPersistenceSQLite(context);
+        helper = PersistenceSQLite.createHelper(context, true);
+
+        userPersistence = new UserPersistenceSQLite(helper);
+        IDeckPersistence deckPersistence = new DeckPersistenceSQLite(helper);
+        IFlashCardPersistence flashCardPersistence = new FlashCardPersistenceSQLite(helper);
 
         accountManager = new AccountManager(userPersistence, deckPersistence, flashCardPersistence);
         loginManager = new LoginManager(userPersistence);
     }
 
+    @After
+    public void tearDown() {
+        helper.close();
+    }
+
     @Test
-    public void testCreateAccountIntegration() throws Exception {
+    public void testCreateAccountIntegration() throws EmptyPromptException, UsernameInUseException, EmptyFieldsException, EmptyAnswerException {
         String username = "sqlite_user_" + System.currentTimeMillis();
         User newUser = accountManager.createAccount(username, "password123");
 

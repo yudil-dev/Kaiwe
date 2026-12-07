@@ -24,7 +24,7 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="Tests in 'comp3350.kaiwe'">
+      <SelectionState runConfigName="Tests in 'comp3350.kaiwe.integration'">
         <option name="selectionMode" value="DROPDOWN" />
         <DropdownSelection timestamp="2026-12-05T15:22:28.721294700Z">
           <Target type="DEFAULT_BOOT">
@@ -35,7 +35,7 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="Tests in 'comp3350.kaiwe.integration'">
+      <SelectionState runConfigName="testCreateAccountIntegration()">
         <option name="selectionMode" value="DROPDOWN" />
         <DropdownSelection timestamp="2026-12-05T15:22:28.721294700Z">
           <Target type="DEFAULT_BOOT">

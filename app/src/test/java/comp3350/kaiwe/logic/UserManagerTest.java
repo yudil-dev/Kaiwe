@@ -114,4 +114,15 @@ public class UserManagerTest {
 
         assertEquals(3, user.getStreak());
     }
+
+    @Test
+    @DisplayName("Ensure that if no deck has been selected, the first one is selected")
+    public void testUnsetSelectedDeck() {
+
+        Deck deck = new Deck(3, "MyName");
+        Deck deck2 = new Deck(4, "MyName2");
+        this.user.addDeck(deck);
+        this.user.addDeck(deck2);
+        assertEquals(deck, this.manager.getCurrSelectedDeck());
+    }
 }
