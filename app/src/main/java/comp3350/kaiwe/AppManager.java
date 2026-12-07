@@ -164,4 +164,12 @@ public class AppManager extends Application {
         UserManager um = new UserManager(loginManager.getUser(), userPersistence);
         return new DeckPracticeManager(um);
     }
+
+    public LoginManager getLoginManager() {
+        return this.loginManager;
+    }
+
+    public UserManager getUserManager() {
+        return new UserManager(loginManager.getUser(), userPersistence);
+    }
 }

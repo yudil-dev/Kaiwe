@@ -69,6 +69,14 @@ public class UserPersistenceStub implements IUserPersistence{
     }
 
     @Override
+    public void updatePassword(String username, String newPassword) {
+        User user = stubUsers.get(username.toLowerCase());
+        if (user != null) {
+            user.setPassword(newPassword);
+        }
+    }
+
+    @Override
     public User getOneUser(String username) {
 
         User user = null;

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/primaryMain"
-    tools:context=".presentation.PomodoroTimerCreationActivity">
+    tools:context=".presentation.model.MainActivity">
 
 
     <TextView
@@ -85,6 +85,7 @@
         android:backgroundTint="@color/primaryDark"
         android:foregroundTint="@color/primaryLight"
         android:gravity="center"
+        android:theme="@style/WhitePickerTheme"
         app:layout_constraintBottom_toBottomOf="@+id/textViewTimerWorkSession"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
@@ -101,6 +102,7 @@
         android:backgroundTint="#FFFFFF"
         android:foregroundTint="#FFFFFF"
         android:gravity="center"
+        android:theme="@style/WhitePickerTheme"
         app:layout_constraintBottom_toBottomOf="@+id/textViewTimerBreakSession"
         app:layout_constraintEnd_toStartOf="@+id/textViewTimerBreakSession"
         app:layout_constraintHorizontal_bias="1.0"
@@ -114,6 +116,7 @@
         android:backgroundTint="#FFFFFF"
         android:foregroundTint="#FFFFFF"
         android:gravity="center"
+        android:theme="@style/WhitePickerTheme"
         app:layout_constraintBottom_toBottomOf="@+id/textViewTimerNumberSessions"
         app:layout_constraintEnd_toEndOf="@+id/numberPickerWorkSessionInput"
         app:layout_constraintStart_toStartOf="@+id/numberPickerWorkSessionInput"
@@ -127,6 +130,7 @@
         android:background="@android:color/transparent"
         android:contentDescription="@string/PomodoroCreateIcon"
         app:layout_constraintBottom_toBottomOf="parent"
+        android:theme="@style/WhitePickerTheme"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.911"
         app:layout_constraintStart_toStartOf="parent"

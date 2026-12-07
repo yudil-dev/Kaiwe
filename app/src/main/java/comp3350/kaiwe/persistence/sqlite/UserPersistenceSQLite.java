@@ -18,6 +18,7 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
     final static String ADD_QUERY = "insert into users(username, password, lastlogin, streak) values (?, ?, ?, ?)";
     final static String UPDATE_QUERY = "update users set currSelectedDeckIndex = ? WHERE username = ?";
     final static String READ_LAST_SELECTED_QUERY = "select currSelectedDeckIndex from users WHERE username = ?";
+    final static String UPDATE_PASSWORD = "update users set password = ? where username = ?";
     final static String UPDATE_STREAK_QUERY = "update users set lastlogin = ?, streak = ? where username = ?";
 
     final private DeckPersistenceSQLite getDecks;
@@ -109,5 +110,13 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
         cursor.close();
 
         return result;
+    }
+
+    public void updatePassword(String username, String newPassword) {
+        String[] parameters = new String[2];
+        parameters[0] = newPassword;
+        parameters[1] = username;
+
+        exec(UPDATE_PASSWORD, parameters);
     }
 }

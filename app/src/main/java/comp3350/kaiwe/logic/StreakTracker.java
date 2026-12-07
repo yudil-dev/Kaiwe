@@ -1,6 +1,7 @@
 package comp3350.kaiwe.logic;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 public class StreakTracker {
 
@@ -46,7 +47,7 @@ public class StreakTracker {
                 userManager.setStreak(1);
                 userManager.setLastLogin(today.toString());
             }
-        } catch (Exception e) {
+        } catch (DateTimeParseException e) {
             // reset to one if the date is invalid
             userManager.setStreak(1);
             userManager.setLastLogin(today.toString());
