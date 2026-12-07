@@ -4,6 +4,7 @@ import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 /**
  * Logic for manipulating decks.
@@ -12,10 +13,12 @@ public class DeckWriter {
 
     private final User user;
     private IDeckPersistence persistence;
+    private IUserPersistence userPersistence;
 
-    public DeckWriter(final User user, IDeckPersistence persistence) {
+    public DeckWriter(final User user, IDeckPersistence persistence, IUserPersistence userPersistence) {
         this.user = user;
         this.persistence = persistence;
+        this.userPersistence = userPersistence;
     }
 
     /**
@@ -50,6 +53,9 @@ public class DeckWriter {
      * @param deck Deck to delete.
      */
     public void deleteDeck(Deck deck) {
+        Deck updatedSelectedDeck = user.getDecks().iterator().next();
+        user.setLastSelectedDeck(updatedSelectedDeck);
+        userPersistence.updateSelectedDeck(updatedSelectedDeck.getID(), user.getUsername());
         persistence.deleteDeck(deck);
         user.removeDeck(deck);
         if (deck.equals(user.getLastSelectedDeck())) {

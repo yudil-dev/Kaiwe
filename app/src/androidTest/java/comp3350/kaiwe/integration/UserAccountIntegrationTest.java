@@ -41,9 +41,9 @@ public class UserAccountIntegrationTest {
     public void setUp() {
         Context context = ApplicationProvider.getApplicationContext();
 
-        userPersistence = new UserPersistenceSQLite(context);
-        IDeckPersistence deckPersistence = new DeckPersistenceSQLite(context);
         IFlashCardPersistence flashCardPersistence = new FlashCardPersistenceSQLite(context);
+        IDeckPersistence deckPersistence = new DeckPersistenceSQLite(context, flashCardPersistence);
+        userPersistence = new UserPersistenceSQLite(context, deckPersistence);
 
         accountManager = new AccountManager(userPersistence, deckPersistence, flashCardPersistence);
         loginManager = new LoginManager(userPersistence);

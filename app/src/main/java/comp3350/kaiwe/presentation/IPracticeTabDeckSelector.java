@@ -5,10 +5,9 @@ import android.content.Context;
 import comp3350.kaiwe.AppManager;
 
 /**
- * Interface for deck selection processes
- * The V2 version is currently used for only the practice tab
+ * Interface for deck selection processes relating to the
  */
 
-public interface IDeckSelectorV2 {
+public interface IPracticeTabDeckSelector {
     void showDeckSelectorBottomSheet(Context context, AppManager appManager);
 }

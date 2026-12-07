@@ -12,6 +12,7 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.exceptions.InvalidFlashCardException;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
 /**
@@ -28,7 +29,7 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
     }
 
     @Override
-    public List<FlashCard> getCardsFromDeck(int deckID) throws EmptyPromptException, EmptyAnswerException {
+    public List<FlashCard> getCardsFromDeck(int deckID) throws InvalidFlashCardException {
 
         SupportSQLiteDatabase db = getReadableDatabase();
 
@@ -43,10 +44,13 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
             String answer = cursor.getString(2);
             boolean isKnown = Boolean.parseBoolean(cursor.getString(3));
 
-            FlashCard curr = new FlashCard(prompt, answer, id);
-            curr.setKnown(isKnown);
-
-            result.add(curr);
+            try {
+                FlashCard curr = new FlashCard(prompt, answer, id);
+                curr.setKnown(isKnown);
+                result.add(curr);
+            } catch (EmptyPromptException | EmptyAnswerException e) {
+                throw new InvalidFlashCardException();
+            }
         }
 
         cursor.close();

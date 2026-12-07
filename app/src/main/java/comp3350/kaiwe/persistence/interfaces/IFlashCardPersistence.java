@@ -6,6 +6,7 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.exceptions.InvalidFlashCardException;
 
 public interface IFlashCardPersistence {
     /**
@@ -13,10 +14,8 @@ public interface IFlashCardPersistence {
      *
      * @param deckID identifier of the deck to retrieve cards from
      * @return list of all cards inside the specified deck
-     * @throws EmptyPromptException if a returned card has an empty prompt.
-     * @throws EmptyAnswerException if a returned card has an empty answer.
      */
-    List<FlashCard> getCardsFromDeck(int deckID) throws EmptyPromptException, EmptyAnswerException;
+    List<FlashCard> getCardsFromDeck(int deckID) throws InvalidFlashCardException;
 
     /**
      * Deletes one flash card from the database.
@@ -30,7 +29,7 @@ public interface IFlashCardPersistence {
      *
      * @param fc the flash card to modify inside the table
      */
-    void updateFlashCard(FlashCard fc) throws EmptyPromptException, EmptyAnswerException;
+    void updateFlashCard(FlashCard fc);
 
     /** Adds one flash card into the database.
      *

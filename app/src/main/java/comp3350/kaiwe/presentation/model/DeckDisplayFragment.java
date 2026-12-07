@@ -21,7 +21,7 @@ import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.logic.DeckPracticeManager;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.presentation.IDeckSelectorV2;
+import comp3350.kaiwe.presentation.IPracticeTabDeckSelector;
 import comp3350.kaiwe.presentation.controller.PracticeTabDeckSelector;
 import comp3350.kaiwe.utility.observer.Observer;
 import comp3350.kaiwe.R;
@@ -86,7 +86,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             String flashcardReaderName = flashcardReader.getDeckName() + " ▾";
             deckNameButton.setText(flashcardReaderName);
             deckNameButton.setOnClickListener(v -> {
-                IDeckSelectorV2 deckSelector = new PracticeTabDeckSelector(this.deckPracticeManager);
+                IPracticeTabDeckSelector deckSelector = new PracticeTabDeckSelector(this.deckPracticeManager);
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager);});
         }
 
@@ -137,6 +137,14 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             updateStreakDisplay();
             update();
             notifyFragmentCardChanged();
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (deckPracticeManager != null) {
+            deckPracticeManager.unregisterObserver(this);
         }
     }
 
