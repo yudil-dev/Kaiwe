@@ -7,9 +7,9 @@
     <string name="edit_card">Edit Card</string>
     <string name="add_card">Add Card</string>
     <string name="save_changes">Save Changes</string>
-    <string name="hint_prompt">Prompt…</string>
+    <string name="hint_prompt">Prompt…(Max. 100 characters)</string>
     <string name="hint_notes">Notes…</string>
-    <string name="hint_answer">Answer…</string>
+    <string name="hint_answer">Answer…(Max. 100 characters)</string>
     <string name="previous">Previous</string>
     <string name="next">Next</string>
     <string name="deck_title_placeHolder">Deck Title Placeholder</string>
@@ -50,4 +50,5 @@
     <string name="delete_deck">Delete deck</string>
     <string name="confirm_deck_name">Confirm deck name</string>
     <string name="deck_name_hint">Deck name</string>
+    <string name="username_password_hint">Max 20 characters</string>
 </resources>
