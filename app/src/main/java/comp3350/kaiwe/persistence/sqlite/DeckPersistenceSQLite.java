@@ -12,9 +12,8 @@ import java.util.List;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
 public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPersistence {
     final static String READ_QUERY = "select * from decks where owner=?";
@@ -25,20 +24,14 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
     final static String DELETE_QUERY =
             "DELETE FROM decks WHERE id=?";
 
-    // Point any user whose selected deck is being deleted at their first remaining deck
-    final static String RESELECT_QUERY =
-            "UPDATE users SET currSelectedDeckIndex = " +
-                    "(SELECT id FROM decks WHERE owner = users.username AND id <> ? ORDER BY id LIMIT 1) " +
-                    "WHERE currSelectedDeckIndex = ?";
-
     final static String DELETE_CARDS_QUERY =
             "DELETE FROM cards WHERE deck_id=?";
 
-    final private FlashCardPersistenceSQLite getCards;
+    final private IFlashCardPersistence getCards;
 
-    public DeckPersistenceSQLite(Context ctx) {
+    public DeckPersistenceSQLite(Context ctx, IFlashCardPersistence flashCardPersistence) {
         super(ctx);
-        getCards = new FlashCardPersistenceSQLite(ctx);
+        this.getCards = flashCardPersistence;
     }
 
     public DeckPersistenceSQLite(SupportSQLiteOpenHelper helper) {
@@ -47,7 +40,7 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
     }
 
     @Override
-    public List<Deck> getDecksForUser(String username) throws EmptyPromptException, EmptyAnswerException {
+    public List<Deck> getDecksForUser(String username) {
         SupportSQLiteDatabase db = getReadableDatabase();
         String[] parameters = {username};
         Cursor cursor = db.query(READ_QUERY, parameters);
@@ -66,6 +59,8 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
 
             result.add(curr);
         }
+
+        cursor.close();
 
         return result;
     }
@@ -102,9 +97,8 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
                 String.valueOf(deck.getID())
         };
 
-        // Keep the saved deck selection valid and don't leave orphaned cards behind
+        // Don't leave orphaned cards behind
         // (SQLite foreign keys aren't enforced here, so don't rely on ON DELETE CASCADE)
-        db.execSQL(RESELECT_QUERY, new Object[]{deck.getID(), deck.getID()});
         db.execSQL(DELETE_CARDS_QUERY, parameters);
         db.execSQL(DELETE_QUERY, parameters);
     }

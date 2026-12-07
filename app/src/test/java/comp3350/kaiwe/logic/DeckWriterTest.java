@@ -18,6 +18,7 @@ import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 public class DeckWriterTest {
 
@@ -30,7 +31,7 @@ public class DeckWriterTest {
         this.user = new User("tester", "4");
 
         this.persistence = mock(IDeckPersistence.class);
-        this.writer = new DeckWriter(this.user, persistence);
+        this.writer = new DeckWriter(this.user, persistence, mock(IUserPersistence.class));
     }
 
     @Test

@@ -108,4 +108,13 @@ public class FlashCardReaderTest {
 
         assertEquals(3, reader.getTotalCardCount());
     }
+
+    @Test
+    @DisplayName("testGetCard ensures that the deck reader returns the correct card at the expected index")
+    void testGetCard() {
+
+        assertEquals(first, reader.getCard(0));
+        assertEquals(second, reader.getCard(1));
+        assertEquals(third, reader.getCard(2));
+    }
 }

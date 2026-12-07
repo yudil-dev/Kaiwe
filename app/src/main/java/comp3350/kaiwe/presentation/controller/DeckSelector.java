@@ -68,7 +68,7 @@ public class DeckSelector implements IDeckSelector {
             String selectedDeckName = (String) parent.getItemAtPosition(position);
             Deck foundDeck = null;
             for (Deck d : decks) {
-                if (d.getName().equals(selectedDeckName)) {
+                if (d.getName().equals(selectedDeckName) && decks.indexOf(d) == position) {
                     foundDeck = d;
                     break;
                 }

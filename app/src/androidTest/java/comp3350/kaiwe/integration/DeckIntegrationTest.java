@@ -19,8 +19,10 @@ import org.junit.runner.RunWith;
 import java.util.List;
 
 import comp3350.kaiwe.logic.DeckWriter;
+import comp3350.kaiwe.logic.DeckPracticeManager;
 import comp3350.kaiwe.logic.FlashCardReader;
 import comp3350.kaiwe.logic.FlashCardWriter;
+import comp3350.kaiwe.logic.UserManager;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
@@ -100,11 +102,17 @@ public class DeckIntegrationTest {
         flashCardWriter.updateCard(editIndex, "Updated Biology Prompt", "Updated Biology Answer");
 
         assertEquals("Updated Biology Prompt", flashCardReader.getCard(editIndex).getPrompt());
+        assertFalse(targetCard.isKnown());
+
+        UserManager um = new UserManager(this.userPersistence.getOneUser("admin"), userPersistence);
+        DeckPracticeManager deckPracticeManager = new DeckPracticeManager(um, flashCardPersistence);
+        deckPracticeManager.currCardMarkedAsKnown();
 
         List<FlashCard> cardsFromDB = flashCardPersistence.getCardsFromDeck(deck.getID());
         boolean isUpdatedInDB = cardsFromDB.stream().anyMatch(c ->
                 c.getID() == targetCard.getID() && "Updated Biology Prompt".equals(c.getPrompt()));
         assertTrue("Updated card content should be saved in SQLite database", isUpdatedInDB);
+        assertTrue(cardsFromDB.get(0).isKnown());
     }
 
     @Test
@@ -129,7 +137,7 @@ public class DeckIntegrationTest {
 
     @Test
     public void testDeckWriter() throws EmptyPromptException, EmptyAnswerException, EmptyDeckNameException {
-        DeckWriter deckWriter = new DeckWriter(userPersistence.getOneUser("admin"), deckPersistence);
+        DeckWriter deckWriter = new DeckWriter(userPersistence.getOneUser("admin"), deckPersistence, userPersistence);
         deckWriter.addDeck("MyCoolDeck");
 
         List<Deck> decks = deckPersistence.getDecksForUser("admin");

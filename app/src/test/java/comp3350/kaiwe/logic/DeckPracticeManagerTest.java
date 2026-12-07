@@ -21,6 +21,7 @@ import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 import comp3350.kaiwe.utility.observer.Observer;
 
@@ -38,7 +39,7 @@ class DeckPracticeManagerTest {
         this.user.addDeck(this.mainDeck);
         this.user.setLastSelectedDeck(this.mainDeck);
         UserManager um = new UserManager(this.user, mock(IUserPersistence.class));
-        this.deckPracticeManager = new DeckPracticeManager(um);
+        this.deckPracticeManager = new DeckPracticeManager(um, mock(IFlashCardPersistence.class));
     }
 
     @Test
