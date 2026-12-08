@@ -43,7 +43,7 @@ public class CreateAccountController {
                     createAccountFragment.showMessage("Username or password cannot be empty!");
                 } catch (EmptyPromptException | EmptyAnswerException e) {
                     // Empty cards should not be persisted; There's been a fatal error.
-                    throw new RuntimeException(e);
+                    createAccountFragment.showMessage("Unexpected error while making account.");
                 }
             }
         });

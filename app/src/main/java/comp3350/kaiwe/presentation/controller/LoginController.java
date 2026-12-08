@@ -43,7 +43,7 @@ public class LoginController {
                 } catch (EmptyFieldsException e) {
                     loginFragment.showMessage("Username or password cannot be empty!");
                 } catch (EmptyPromptException | EmptyAnswerException e) {
-                    throw new RuntimeException(e);
+                    loginFragment.showMessage("An unexpected error occurred while logging in.");
                 }
             }
         });

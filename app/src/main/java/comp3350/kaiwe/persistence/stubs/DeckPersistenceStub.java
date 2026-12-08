@@ -8,8 +8,6 @@ import java.util.Map;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
@@ -27,7 +25,7 @@ public class DeckPersistenceStub implements IDeckPersistence {
      * Initializes the persistence stub and populates it with a default "Biology" deck.
      *
      */
-    public DeckPersistenceStub(IFlashCardPersistence flashCardPersistence) throws EmptyPromptException, EmptyAnswerException {
+    public DeckPersistenceStub(IFlashCardPersistence flashCardPersistence) {
         stubDecks = new HashMap<>();
         this.flashCardPersistence = flashCardPersistence;
         createDefaultDeck(flashCardPersistence);
@@ -47,7 +45,6 @@ public class DeckPersistenceStub implements IDeckPersistence {
     }
 
     public int saveDeck(User currUser, Deck deck) {
-        System.out.println("Deck successfully saved!");
         deck.setID(nextID++);
         List<Deck> decks = stubDecks.get(currUser.getUsername());
         if (decks != null) {

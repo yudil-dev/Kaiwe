@@ -4,6 +4,7 @@ import android.content.Context;
 import android.database.Cursor;
 
 import androidx.sqlite.db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +27,10 @@ public class FlashCardPersistenceSQLite extends PersistenceSQLite implements IFl
 
     public FlashCardPersistenceSQLite(Context ctx) {
         super(ctx);
+    }
+
+    public FlashCardPersistenceSQLite(SupportSQLiteOpenHelper helper) {
+        super(helper);
     }
 
     @Override

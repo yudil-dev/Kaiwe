@@ -50,12 +50,6 @@ public class DeckWriterTest {
     }
 
     @Test
-    @DisplayName("DeckWriter successfully fails to add a deck with an empty name")
-    public void deckAddedFail() {
-
-    }
-
-    @Test
     @DisplayName("renameDeck changes the deck's name and persists the change")
     public void renameDeckSuccessful() throws EmptyDeckNameException {
         Deck deck = new Deck(1, "Old Name");

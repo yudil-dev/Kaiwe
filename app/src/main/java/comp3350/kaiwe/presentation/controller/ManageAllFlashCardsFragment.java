@@ -28,7 +28,8 @@ import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
-import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.logic.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.presentation.ErrorMessageHelper;
 import comp3350.kaiwe.presentation.IDeckSelector;
 
 
@@ -61,23 +62,9 @@ public class ManageAllFlashCardsFragment extends Fragment {
             this.flashCardReader = appManager.getCurrFlashCardReader();
             this.deckWriter = appManager.getCurrDeckWriter();
         } catch (UserNotLoggedInException e) {
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Error")
-                    .setMessage("No User Logged In!")
-                    .setCancelable(false)
-                    .setPositiveButton("OK", (dialog, which) -> {
-                        throw new RuntimeException("No User Logged In!", e);
-                    })
-                    .show();
+            ErrorMessageHelper.displayError(requireContext(), "No User Logged In!");
         } catch (UserDeckNotSelectedException e) {
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Error")
-                    .setMessage("No Deck Selected!")
-                    .setCancelable(false)
-                    .setPositiveButton("OK", (dialog, which) -> {
-                        throw new RuntimeException("No Deck has been selected!", e);
-                    })
-                    .show();
+            ErrorMessageHelper.displayError(requireContext(), "No Deck has been selected!");
         }
 
         deckTitleButton = view.findViewById(R.id.textView2);
@@ -172,7 +159,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
         try {
             this.flashCardReader = appManager.getCurrFlashCardReader();
         } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
-            throw new RuntimeException(e);
+            ErrorMessageHelper.displayError(requireContext(), "An unexpected error occurred while selecting a new deck.");
         }
 
         if (deckTitleButton != null && flashCardReader != null) {
@@ -231,7 +218,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
             // Switch to a remaining deck so the manager never points at a deleted one
             appManager.selectDeck(appManager.getDecks().iterator().next());
         } catch (DeckNotInUserException e) {
-            throw new RuntimeException(e);
+            ErrorMessageHelper.displayError(requireContext(), "Error occurred while deleting the deck.");
         }
         refreshSelectedDeck();
         Toast.makeText(requireContext(), "Deck deleted", Toast.LENGTH_SHORT).show();

@@ -4,8 +4,6 @@ import java.util.List;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.exceptions.InvalidFlashCardException;
 
 public interface IFlashCardPersistence {

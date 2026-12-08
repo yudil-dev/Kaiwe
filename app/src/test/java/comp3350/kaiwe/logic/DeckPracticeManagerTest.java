@@ -182,4 +182,18 @@ class DeckPracticeManagerTest {
 
         assertEquals("Unfinished Tales", this.deckPracticeManager.getCurrFlashCardReader().getDeckName());
     }
+
+    @Test
+    @DisplayName("testDeckWithCardsKnown ensures the proper flash card is selected is some cards are marked as known")
+    void testDeckWithCardsKnown() throws EmptyPromptException, EmptyAnswerException, DeckNotInUserException {
+        Deck newDeck = new Deck(40, "MyDeck");
+        FlashCard fc = new FlashCard("1", "2", 30);
+        FlashCard fc2 = new FlashCard("1", "2", 29);
+        newDeck.addCard(fc);
+        newDeck.addCard(fc2);
+        this.user.addDeck(newDeck);
+        fc.setKnown(true);
+        this.deckPracticeManager.selectNewDeck(1);
+        assertEquals(fc2, this.deckPracticeManager.getCurrFlashCardReader().getCurrentCard());
+    }
 }

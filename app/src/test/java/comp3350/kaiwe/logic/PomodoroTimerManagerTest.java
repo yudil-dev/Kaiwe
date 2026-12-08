@@ -18,7 +18,6 @@ import comp3350.kaiwe.objects.PomodoroTimer;
 import comp3350.kaiwe.objects.Timeable;
 import comp3350.kaiwe.objects.exceptions.InvalidPeriodLengthException;
 import comp3350.kaiwe.objects.exceptions.InvalidSessionNumberException;
-import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
 
 public class PomodoroTimerManagerTest {
 

@@ -48,32 +48,48 @@ public abstract class PersistenceSQLite {
     private final SupportSQLiteOpenHelper helper;
 
     public PersistenceSQLite(Context ctx) {
+        this(createHelper(ctx, false));
+    }
+
+    public PersistenceSQLite(SupportSQLiteOpenHelper helper) {
+        this.helper = helper;
+    }
+
+    public static SupportSQLiteOpenHelper createHelper(Context ctx, boolean inMemory) {
+
         Factory factory = new FrameworkSQLiteOpenHelperFactory();
 
-        // database creation statements, passed into the helper creation.
-        final SupportSQLiteOpenHelper.Callback DB_CALLBACK = new SupportSQLiteOpenHelper.Callback(DB_REV) {
-            @Override
-            public void onCreate(@NonNull SupportSQLiteDatabase db) {
-                db.execSQL(CREATE_USERS_TABLE);
-                db.execSQL(CREATE_DECKS_TABLE);
-                db.execSQL(CREATE_CARDS_TABLE);
-                addDefaultAdmin(db);
-            }
+        SupportSQLiteOpenHelper.Callback callback =
+                new SupportSQLiteOpenHelper.Callback(DB_REV) {
 
-            @Override
-            public void onUpgrade(@NonNull SupportSQLiteDatabase db, int oldVersion, int newVersion) {
-                db.execSQL("DROP TABLE IF EXISTS cards");
-                db.execSQL("DROP TABLE IF EXISTS decks");
-                db.execSQL("DROP TABLE IF EXISTS users");
-                onCreate(db);
-            }
-        };
+                    @Override
+                    public void onCreate(@NonNull SupportSQLiteDatabase db) {
+                        db.execSQL(CREATE_USERS_TABLE);
+                        db.execSQL(CREATE_DECKS_TABLE);
+                        db.execSQL(CREATE_CARDS_TABLE);
+                        addDefaultAdmin(db);
+                    }
+
+                    @Override
+                    public void onUpgrade(
+                            @NonNull SupportSQLiteDatabase db,
+                            int oldVersion,
+                            int newVersion) {
+
+                        db.execSQL("DROP TABLE IF EXISTS cards");
+                        db.execSQL("DROP TABLE IF EXISTS decks");
+                        db.execSQL("DROP TABLE IF EXISTS users");
+
+                        onCreate(db);
+                    }
+                };
 
         Configuration cfg = Configuration.builder(ctx)
-            .name(DB_NAME)
-            .callback(DB_CALLBACK)
-            .build();
-        helper = factory.create(cfg);
+                .name(inMemory ? null : DB_NAME)
+                .callback(callback)
+                .build();
+
+        return factory.create(cfg);
     }
 
     public SupportSQLiteDatabase getWritableDatabase() {
@@ -107,7 +123,7 @@ public abstract class PersistenceSQLite {
      * Ensure a default admin account is created
      * @param db
      */
-    private void addDefaultAdmin(SupportSQLiteDatabase db) {
+    private static void addDefaultAdmin(SupportSQLiteDatabase db) {
         db.execSQL("INSERT INTO users (username, password, lastlogin, streak) VALUES (?, ?, ?, ?);", new String[]{"admin", "admin", "", "0"});
         db.execSQL("INSERT INTO decks (name, owner) VALUES (?, ?);", new String[]{"Biology", "admin"});
 
