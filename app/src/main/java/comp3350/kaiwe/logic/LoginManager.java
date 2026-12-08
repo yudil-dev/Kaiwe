@@ -35,10 +35,8 @@ public class LoginManager {
             InvalidCredentialsException, EmptyFieldsException, EmptyPromptException, EmptyAnswerException {
 
         // Validate user information
-        if (username == null || username.trim().isEmpty() ||
-                password == null || password.trim().isEmpty()) {
-            throw new EmptyFieldsException();
-        }
+        AccountAttributeHelper.verifyAccountAttributeValidity(username);
+        AccountAttributeHelper.verifyAccountAttributeValidity(password);
 
         User foundUser = persistence.getOneUser(username.trim().toLowerCase());
 

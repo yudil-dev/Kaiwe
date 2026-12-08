@@ -4,13 +4,7 @@ import android.app.Application;
 
 import java.util.Set;
 
-import comp3350.kaiwe.exceptions.InvalidAppManagerException;
 import comp3350.kaiwe.logic.DeckPracticeManager;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.persistence.stubs.DeckPersistenceStub;
-import comp3350.kaiwe.persistence.stubs.FlashCardPersistenceStub;
-import comp3350.kaiwe.persistence.stubs.UserPersistenceStub;
 import comp3350.kaiwe.utility.androidWrappers.AndroidTimerBuilder;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.AccountManager;
@@ -27,12 +21,12 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
-import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.logic.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.UserPersistenceSQLite;
-import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
+import comp3350.kaiwe.logic.IPomodoroTimerNotifier;
 
 import comp3350.kaiwe.presentation.controller.CreateAccountController;
 import comp3350.kaiwe.presentation.model.CreateAccountFragment;
@@ -130,7 +124,6 @@ public class AppManager extends Application {
             throw new UserDeckNotSelectedException();
         }
 
-        UserManager um = new UserManager(loginManager.getUser(),userPersistence);
         return new DeckWriter(loginManager.getUser(), deckPersistence, userPersistence);
     }
 

@@ -21,6 +21,7 @@ import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.logic.DeckPracticeManager;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.presentation.ErrorMessageHelper;
 import comp3350.kaiwe.presentation.IPracticeTabDeckSelector;
 import comp3350.kaiwe.presentation.controller.PracticeTabDeckSelector;
 import comp3350.kaiwe.utility.observer.Observer;
@@ -69,15 +70,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             flashcardReader = deckPracticeManager.getCurrFlashCardReader();
         } catch (UserNotLoggedInException e) {
             //If user somehow gets pasts the login screen and into the app, without logging in, app crashes
-
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Error")
-                    .setMessage("No User Logged In!")
-                    .setCancelable(false)
-                    .setPositiveButton("OK", (dialog, which) -> {
-                        throw new RuntimeException("No User Logged In!", e);
-                    })
-                    .show();
+            ErrorMessageHelper.displayError(requireContext(), "No User Logged In!");
         }
 
         //Bind the activity elements with xml elements

@@ -25,13 +25,8 @@ public class AccountManager {
     public User createAccount(String username, String password)
             throws EmptyFieldsException, UsernameInUseException, EmptyPromptException, EmptyAnswerException {
 
-        if (
-                username == null || username.trim().isEmpty() ||
-                password == null || password.trim().isEmpty()
-        )
-        {
-            throw new EmptyFieldsException();
-        }
+        AccountAttributeHelper.verifyAccountAttributeValidity(username);
+        AccountAttributeHelper.verifyAccountAttributeValidity(password);
 
         username = username.toLowerCase();
 

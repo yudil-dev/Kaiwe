@@ -45,7 +45,6 @@ public class DeckPersistenceStub implements IDeckPersistence {
     }
 
     public int saveDeck(User currUser, Deck deck) {
-        System.out.println("Deck successfully saved!");
         deck.setID(nextID++);
         List<Deck> decks = stubDecks.get(currUser.getUsername());
         if (decks != null) {
