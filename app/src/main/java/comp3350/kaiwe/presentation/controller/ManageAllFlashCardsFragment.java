@@ -24,6 +24,7 @@ import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.logic.DeckWriter;
 import comp3350.kaiwe.logic.FlashCardReader;
+import comp3350.kaiwe.logic.SessionManager;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
@@ -59,8 +60,8 @@ public class ManageAllFlashCardsFragment extends Fragment {
 
         this.appManager = (AppManager) requireContext().getApplicationContext();
         try {
-            this.flashCardReader = appManager.getCurrFlashCardReader();
-            this.deckWriter = appManager.getCurrDeckWriter();
+            this.flashCardReader = appManager.getSessionManager().getCurrFlashCardReader();
+            this.deckWriter = appManager.getSessionManager().getCurrDeckWriter();
         } catch (UserNotLoggedInException e) {
             ErrorMessageHelper.displayError(requireContext(), "No User Logged In!");
         } catch (UserDeckNotSelectedException e) {
@@ -157,7 +158,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
 
     private void refreshSelectedDeck() {
         try {
-            this.flashCardReader = appManager.getCurrFlashCardReader();
+            this.flashCardReader = appManager.getSessionManager().getCurrFlashCardReader();
         } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
             ErrorMessageHelper.displayError(requireContext(), "An unexpected error occurred while selecting a new deck.");
         }
@@ -199,7 +200,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
     }
 
     private void confirmDeleteDeck() {
-        if (appManager.getDecks().size() <= 1) {
+        if (appManager.getSessionManager().getDecks().size() <= 1) {
             Toast.makeText(requireContext(), "You must keep at least one deck", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -216,8 +217,10 @@ public class ManageAllFlashCardsFragment extends Fragment {
         deckWriter.deleteDeck(deleted);
         try {
             // Switch to a remaining deck so the manager never points at a deleted one
-            appManager.selectDeck(appManager.getDecks().iterator().next());
-        } catch (DeckNotInUserException e) {
+            SessionManager sessionManager = appManager.getSessionManager();
+            Deck remainingDeck = sessionManager.getDecks().iterator().next();
+            sessionManager.selectDeck(remainingDeck);;
+        } catch (DeckNotInUserException | UserNotLoggedInException e) {
             ErrorMessageHelper.displayError(requireContext(), "Error occurred while deleting the deck.");
         }
         refreshSelectedDeck();

@@ -43,7 +43,7 @@ public class CreateAccountFragment extends Fragment {
         this.editTextUsername = view.findViewById(R.id.editTextUsername2);
         this.editTextPassword = view.findViewById(R.id.editTextPassword2);
 
-        this.createAccountController = appManager.setCreateAccountActivity(this);
+        this.createAccountController = new CreateAccountController(appManager.getAccountManager(), this);
     }
 
     public Button getButtonLogin() {
