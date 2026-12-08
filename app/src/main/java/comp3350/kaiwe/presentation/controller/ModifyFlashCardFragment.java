@@ -24,6 +24,7 @@ import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.logic.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.presentation.ErrorMessageHelper;
 
 /**
  * ModifyCardFragment
@@ -58,7 +59,7 @@ public class ModifyFlashCardFragment extends Fragment {
             flashCardReader = appManager.getCurrFlashCardReader();
             flashCardWriter = appManager.getCurrFlashCardWriter();
         } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
-            throw new RuntimeException(e);
+            ErrorMessageHelper.displayError(requireContext(), "An login error occurred while getting the user's decks");
         }
 
         if (getArguments() != null) {

@@ -108,6 +108,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void transferToLogin() {
+        // Wrap up any ongoing activity
+        ((AppManager) getApplicationContext()).getPomodoroTimerManager().stopTimer();
         Intent intent = new Intent(this, AccountLoginActivity.class);
         startActivity(intent);
         finish();

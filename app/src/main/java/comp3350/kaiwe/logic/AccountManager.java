@@ -38,13 +38,8 @@ public class AccountManager {
         User createdUser = new User(username, password);
         Deck defaultDeck = new Deck(-1, "My First Deck!");
 
-        FlashCard defaultFC;
-        try {
-            defaultFC = new FlashCard("Welcome to Kaiwe!", "Tap Reveal Answer or add your own cards.", 0);
-            defaultDeck.addCard(defaultFC);
-        } catch (EmptyPromptException | EmptyAnswerException e) {
-            throw new RuntimeException(e);
-        }
+        FlashCard defaultFC = new FlashCard("Welcome to Kaiwe!", "Tap Reveal Answer or add your own cards.", 0);
+        defaultDeck.addCard(defaultFC);
 
         userPersistence.saveUser(createdUser);
         deckPersistence.saveDeck(createdUser, defaultDeck);

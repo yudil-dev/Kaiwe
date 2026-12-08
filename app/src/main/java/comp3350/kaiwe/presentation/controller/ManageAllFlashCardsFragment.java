@@ -159,7 +159,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
         try {
             this.flashCardReader = appManager.getCurrFlashCardReader();
         } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
-            throw new RuntimeException(e);
+            ErrorMessageHelper.displayError(requireContext(), "An unexpected error occurred while selecting a new deck.");
         }
 
         if (deckTitleButton != null && flashCardReader != null) {
@@ -218,7 +218,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
             // Switch to a remaining deck so the manager never points at a deleted one
             appManager.selectDeck(appManager.getDecks().iterator().next());
         } catch (DeckNotInUserException e) {
-            throw new RuntimeException(e);
+            ErrorMessageHelper.displayError(requireContext(), "Error occurred while deleting the deck.");
         }
         refreshSelectedDeck();
         Toast.makeText(requireContext(), "Deck deleted", Toast.LENGTH_SHORT).show();
