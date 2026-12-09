@@ -19,12 +19,12 @@ import java.util.List;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.logic.DeckWriter;
+import comp3350.kaiwe.logic.deck.DeckWriter;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.logic.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.ErrorMessageHelper;
-import comp3350.kaiwe.presentation.IDeckSelector;
+import comp3350.kaiwe.presentation.interfaces.IDeckSelector;
 
 /**
  * DeckSelector
@@ -50,7 +50,7 @@ public class DeckSelector implements IDeckSelector {
         Button createDeckButton = sheetView.findViewById(R.id.createDeckButton);
         EditText searchEditText = sheetView.findViewById(R.id.searchEditText);
 
-        List<Deck> decks = new ArrayList<>(appManager.getDecks());
+        List<Deck> decks = new ArrayList<>(appManager.getSessionManager().getDecks());
         List<String> deckNames = new ArrayList<>();
         for (Deck d : decks) {
             deckNames.add(d.getName());
@@ -76,8 +76,8 @@ public class DeckSelector implements IDeckSelector {
             }
             if (foundDeck != null) {
                 try {
-                    appManager.selectDeck(foundDeck);
-                } catch (DeckNotInUserException e) {
+                    appManager.getSessionManager().selectDeck(foundDeck);
+                } catch (DeckNotInUserException | UserNotLoggedInException e) {
                     ErrorMessageHelper.displayError(context, "No Deck has been selected!");
                 }
                 if (listener != null) {
@@ -111,23 +111,23 @@ public class DeckSelector implements IDeckSelector {
         builder.setView(input);
 
         builder.setPositiveButton("Create", (dialog, which) -> {
-        String deckName = input.getText().toString().trim();
+            String deckName = input.getText().toString().trim();
 
-        try {
-            if (!deckName.isEmpty()) {
-                Deck newDeck = writer.addDeck(deckName);
-                if (newDeck != null) {
-                    if (listener != null) {
-                        listener.onDeckSelected(newDeck);
+            try {
+                if (!deckName.isEmpty()) {
+                    Deck newDeck = writer.addDeck(deckName);
+                    if (newDeck != null) {
+                        if (listener != null) {
+                            listener.onDeckSelected(newDeck);
+                        }
+                        Toast.makeText(context, "Deck created and selected: " + deckName, Toast.LENGTH_SHORT).show();
                     }
-                    Toast.makeText(context, "Deck created and selected: " + deckName, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(context, "Deck name cannot be empty", Toast.LENGTH_SHORT).show();
                 }
-            } else {
-                Toast.makeText(context, "Deck name cannot be empty", Toast.LENGTH_SHORT).show();
+            } catch (UserDeckNotSelectedException | UserNotLoggedInException e) {
+                ErrorMessageHelper.displayError(context, "Error loading deck from user.");
             }
-        } catch (UserDeckNotSelectedException | UserNotLoggedInException e) {
-            ErrorMessageHelper.displayError(context, "Error loading deck from user.");
-        }
 
         });
         builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());

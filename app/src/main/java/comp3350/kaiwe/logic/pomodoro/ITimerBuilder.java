@@ -1,4 +1,4 @@
-package comp3350.kaiwe.logic;
+package comp3350.kaiwe.logic.pomodoro;
 
 import comp3350.kaiwe.objects.Timeable;
 

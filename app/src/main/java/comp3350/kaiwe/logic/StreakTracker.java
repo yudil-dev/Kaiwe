@@ -3,6 +3,8 @@ package comp3350.kaiwe.logic;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
+import comp3350.kaiwe.logic.user.UserManager;
+
 public class StreakTracker {
 
     private final UserManager userManager;

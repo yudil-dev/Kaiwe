@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 
+import comp3350.kaiwe.logic.user.UserManager;
+
 public class StreakTrackerTest {
 
     private UserManager userManager;

@@ -2,7 +2,7 @@ package comp3350.kaiwe.presentation.controller;
 
 import android.widget.ImageButton;
 
-import comp3350.kaiwe.logic.PomodoroTimerManager;
+import comp3350.kaiwe.logic.pomodoro.PomodoroTimerManager;
 import comp3350.kaiwe.presentation.model.PomodoroTimerCreationFragment;
 
 /**

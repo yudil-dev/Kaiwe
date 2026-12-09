@@ -15,10 +15,10 @@ import androidx.fragment.app.Fragment;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.DeckPracticeManager;
-import comp3350.kaiwe.logic.FlashCardReader;
+import comp3350.kaiwe.logic.deck.DeckPracticeManager;
+import comp3350.kaiwe.logic.deck.FlashCardReader;
 import comp3350.kaiwe.presentation.controller.FlashCardDisplayController;
-import comp3350.kaiwe.presentation.IFlashCardDisplay;
+import comp3350.kaiwe.presentation.interfaces.IFlashCardDisplay;
 
 /**
  * Fragment responsible for rendering an individual flashcard view, displaying

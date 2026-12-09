@@ -1,9 +1,9 @@
 package comp3350.kaiwe.presentation.controller;
 
-import comp3350.kaiwe.logic.DeckPracticeManager;
+import comp3350.kaiwe.logic.deck.DeckPracticeManager;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.presentation.IFlashCardDisplay;
+import comp3350.kaiwe.presentation.interfaces.IFlashCardDisplay;
 
 /**
  * Controller mediating interactions between the flashcard presentation layer

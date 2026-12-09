@@ -12,8 +12,10 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import comp3350.kaiwe.AppManager;
+import comp3350.kaiwe.exceptions.UserNotLoggedInException;
+import comp3350.kaiwe.presentation.ErrorMessageHelper;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.presentation.controller.AccountManagementController;
 
 /**
@@ -44,11 +46,15 @@ public class AccountManagementFragment extends Fragment {
 
         // Set up controller
         AppManager appManager = (AppManager) requireContext().getApplicationContext();
-        UserManager um = appManager.getUserManager();
-        new AccountManagementController(appManager.getLoginManager(), um, this);
+        try {
+            UserManager um = appManager.getSessionManager().getUserManager();
+            new AccountManagementController(appManager.getLoginManager(), um, this);
 
-        TextView usernameText =  view.findViewById(R.id.textViewCurrentUsername);
-        usernameText.setText(um.getUsername());
+            TextView usernameText =  view.findViewById(R.id.textViewCurrentUsername);
+            usernameText.setText(um.getUsername());
+        } catch (UserNotLoggedInException e) {
+            ErrorMessageHelper.displayError(requireContext(), "No User Logged In!");
+        }
     }
 
     public Button getButtonLogout() {

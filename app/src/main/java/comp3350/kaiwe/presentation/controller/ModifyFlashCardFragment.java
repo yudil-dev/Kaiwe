@@ -18,8 +18,8 @@ import android.widget.Toast;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.logic.FlashCardReader;
-import comp3350.kaiwe.logic.FlashCardWriter;
+import comp3350.kaiwe.logic.deck.FlashCardReader;
+import comp3350.kaiwe.logic.deck.FlashCardWriter;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
@@ -56,8 +56,8 @@ public class ModifyFlashCardFragment extends Fragment {
         // set instance vars
         this.appManager = (AppManager) requireContext().getApplicationContext();
         try {
-            flashCardReader = appManager.getCurrFlashCardReader();
-            flashCardWriter = appManager.getCurrFlashCardWriter();
+            flashCardReader = appManager.getSessionManager().getCurrFlashCardReader();
+            flashCardWriter = appManager.getSessionManager().getCurrFlashCardWriter();
         } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
             ErrorMessageHelper.displayError(requireContext(), "An login error occurred while getting the user's decks");
         }

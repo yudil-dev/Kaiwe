@@ -1,4 +1,4 @@
-package comp3350.kaiwe.presentation;
+package comp3350.kaiwe.presentation.interfaces;
 
 public interface IFlashCardDisplay {
     void toggleAnswer(String answer, String prompt);
