@@ -65,7 +65,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         appManager = (AppManager) requireContext().getApplicationContext();
 
         try {
-            deckPracticeManager = ((AppManager) requireContext().getApplicationContext()).getDeckPracticeManager();
+            deckPracticeManager = appManager.getSessionManager().getDeckPracticeManager();
             deckPracticeManager.registerObserver(this);
             flashcardReader = deckPracticeManager.getCurrFlashCardReader();
         } catch (UserNotLoggedInException e) {
@@ -110,10 +110,10 @@ public class DeckDisplayFragment extends Fragment implements Observer {
      * updates the UI element displaying the user's current streak number
      */
     public void updateStreakDisplay() {
-        if (getView() != null && appManager != null && appManager.getUser() != null) {
+        if (getView() != null && appManager != null && appManager.getSessionManager().getUser() != null) {
             TextView streakTextView = getView().findViewById(R.id.streak_id);
             if (streakTextView != null) {
-                int streak = appManager.getUser().getStreak();
+                int streak = appManager.getSessionManager().getUser().getStreak();
                 streakTextView.setText(String.valueOf(streak));
             }
         }

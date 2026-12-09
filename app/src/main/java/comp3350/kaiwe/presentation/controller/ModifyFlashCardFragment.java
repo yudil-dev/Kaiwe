@@ -56,8 +56,8 @@ public class ModifyFlashCardFragment extends Fragment {
         // set instance vars
         this.appManager = (AppManager) requireContext().getApplicationContext();
         try {
-            flashCardReader = appManager.getCurrFlashCardReader();
-            flashCardWriter = appManager.getCurrFlashCardWriter();
+            flashCardReader = appManager.getSessionManager().getCurrFlashCardReader();
+            flashCardWriter = appManager.getSessionManager().getCurrFlashCardWriter();
         } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
             ErrorMessageHelper.displayError(requireContext(), "An login error occurred while getting the user's decks");
         }
