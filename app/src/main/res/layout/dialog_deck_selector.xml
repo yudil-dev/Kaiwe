@@ -2,9 +2,9 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@color/primaryMain"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="@color/material_dynamic_neutral100">
+    android:padding="16dp">
 
     <TextView
         android:layout_width="match_parent"
@@ -12,16 +12,34 @@
         android:fontFamily="@font/quicksand"
         android:paddingBottom="12dp"
         android:text="@string/select_deck"
-        android:textColor="#17566F"
+        android:textColor="@color/primaryLight"
         android:textSize="18sp"
         android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/searchEditText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:autofillHints=""
+        android:background="@color/primaryDark"
+        android:fontFamily="@font/quicksand"
+        android:hint="@string/search_decks_hint"
+        android:maxLength="100"
+        android:inputType="text"
+        android:padding="10dp"
+        android:textColor="@color/primaryLight"
+        android:textColorHint="@color/primaryLight"
+        android:textSize="16sp" />
 
     <ListView
         android:id="@+id/deckListView"
         android:layout_width="match_parent"
         android:layout_height="200dp"
-        android:divider="@android:color/darker_gray"
+        android:background="@color/primaryDark"
+        android:divider="@color/primaryLight"
         android:dividerHeight="1dp" />
+
 
     <Button
         android:id="@+id/createDeckButton"
@@ -29,8 +47,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:text="@string/create_new_deck"
+        android:backgroundTint="@color/primaryDark"
         android:fontFamily="@font/quicksand"
-        android:textColor="#17566F" />
+        android:text="@string/create_new_deck"
+        android:textColor="@color/primaryLight" />
 
 </LinearLayout>

@@ -1,6 +1,6 @@
 package comp3350.kaiwe.objects;
 
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
 
@@ -8,13 +8,18 @@ public class User {
     private String username;
     private String password;
     private final Set<Deck> decks;
-    private Deck currDeck;
+    private Deck lastSelectedDeck;
+    private Deck currManageDeckSelected;
+    private int streak;
+    private String lastLogin;
 
     public User(String username, String password) {
         this.username = username;
         this.password = password;
-        decks = new HashSet<>();
-        currDeck = null;
+        decks = new LinkedHashSet<>();
+        lastSelectedDeck = null;
+        currManageDeckSelected = null;
+        streak = 0;
     }
 
     public String getUsername() {
@@ -66,9 +71,7 @@ public class User {
 
     public void addDeck(Deck d) {
         decks.add(d);
-        if (currDeck == null) {
-            currDeck = d;
-        }
+        currManageDeckSelected = d;
     }
 
     public void removeDeck(Deck d) {
@@ -76,17 +79,35 @@ public class User {
     }
 
     public boolean containsDeck(Deck d) {
+        boolean c = decks.contains(d);
         return decks.contains(d);
     }
 
     public Set<Deck> getDecks() {
         return decks;
     }
-    public void setCurrDeck(Deck deck) {
-        currDeck = deck;
+
+    public void setCurrManageDeckSelected(Deck deck) {
+        currManageDeckSelected = deck;
     }
 
-    public Deck getCurrDeck() {
-        return currDeck;
+    public Deck getCurrManageDeckSelected() {
+        return currManageDeckSelected;
     }
+    public void setLastSelectedDeck(Deck deck) {
+        lastSelectedDeck = deck;
+    }
+
+    public Deck getLastSelectedDeck() {
+        return lastSelectedDeck;
+    }
+
+    public void incrementStreak() { streak++; }
+    public void setStreak(int streak) { this.streak = streak; }
+
+    public int getStreak() { return streak; }
+
+    public String getLastLogin() { return lastLogin; }
+
+    public void setLastLogin(String lastLogin) { this.lastLogin = lastLogin; }
 }

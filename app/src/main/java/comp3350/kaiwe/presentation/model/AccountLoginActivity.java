@@ -57,5 +57,6 @@ public class AccountLoginActivity extends AppCompatActivity {
     public void switchToApp() {
         Intent intent = new Intent(this, MainActivity.class);
         startActivity(intent);
+        finish();
     }
 }

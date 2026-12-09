@@ -3,7 +3,6 @@ package comp3350.kaiwe.logic;
 import java.util.concurrent.TimeUnit;
 
 import comp3350.kaiwe.objects.PomodoroTimer;
-import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
 
 /**
  * PomodoroTimerManager

@@ -25,13 +25,8 @@ public class AccountManager {
     public User createAccount(String username, String password)
             throws EmptyFieldsException, UsernameInUseException, EmptyPromptException, EmptyAnswerException {
 
-        if (
-                username == null || username.trim().isEmpty() ||
-                password == null || password.trim().isEmpty()
-        )
-        {
-            throw new EmptyFieldsException();
-        }
+        AccountAttributeHelper.verifyAccountAttributeValidity(username);
+        AccountAttributeHelper.verifyAccountAttributeValidity(password);
 
         username = username.toLowerCase();
 
@@ -42,21 +37,16 @@ public class AccountManager {
 
         User createdUser = new User(username, password);
         Deck defaultDeck = new Deck(-1, "My First Deck!");
-        createdUser.addDeck(defaultDeck);
 
-        FlashCard defaultFC;
-        try {
-            defaultFC = new FlashCard("Welcome to Kaiwe!", "Tap Reveal Answer or add your own cards.", 0);
-            defaultDeck.addCard(defaultFC);
-        } catch (EmptyPromptException | EmptyAnswerException e) {
-            throw new RuntimeException(e);
-        }
-
+        FlashCard defaultFC = new FlashCard("Welcome to Kaiwe!", "Tap Reveal Answer or add your own cards.", 0);
+        defaultDeck.addCard(defaultFC);
 
         userPersistence.saveUser(createdUser);
         deckPersistence.saveDeck(createdUser, defaultDeck);
         flashcardPersistence.saveFlashCard(defaultDeck, defaultFC);
-
+        userPersistence.updateSelectedDeck(defaultDeck.getID(), createdUser.getUsername());
+        createdUser.addDeck(defaultDeck);
+        createdUser.setLastSelectedDeck(defaultDeck);
 
         return createdUser;
     }

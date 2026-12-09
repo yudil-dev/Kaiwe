@@ -27,4 +27,18 @@ public interface IDeckPersistence {
      * @return ID of the deck.
      */
     int saveDeck(User currUser, Deck deck);
+
+    /**
+     * Updates an existing deck's stored roperties.
+     *
+     * @param deck deck containing updated state to persist, matched by its identifier
+     */
+    void updateDeck(Deck deck);
+
+    /**
+     * Removes an existing deck and its associated persistence records from the data store.
+     *
+     * @param deck deck to delete, matched by its identifier
+     */
+    void deleteDeck(Deck deck);
 }

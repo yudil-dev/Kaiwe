@@ -7,22 +7,34 @@ import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import java.util.List;
 
+import comp3350.kaiwe.logic.DeckWriter;
+import comp3350.kaiwe.logic.DeckPracticeManager;
 import comp3350.kaiwe.logic.FlashCardReader;
 import comp3350.kaiwe.logic.FlashCardWriter;
+import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
+import comp3350.kaiwe.persistence.sqlite.DeckPersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.FlashCardPersistenceSQLite;
+import comp3350.kaiwe.persistence.sqlite.PersistenceSQLite;
 import comp3350.kaiwe.persistence.sqlite.UserPersistenceSQLite;
 
 /**
@@ -36,19 +48,30 @@ public class DeckIntegrationTest {
     private FlashCardReader flashCardReader;
     private FlashCardWriter flashCardWriter;
     private IFlashCardPersistence flashCardPersistence;
+    private IUserPersistence userPersistence;
+    private IDeckPersistence deckPersistence;
+    private SupportSQLiteOpenHelper helper;
 
     @Before
     public void setUp() throws Exception {
         Context context = ApplicationProvider.getApplicationContext();
 
-        UserPersistenceSQLite userPersistence = new UserPersistenceSQLite(context);
+        helper = PersistenceSQLite.createHelper(context, true);
+
+        userPersistence = new UserPersistenceSQLite(helper);
+        deckPersistence = new DeckPersistenceSQLite(helper);
         User admin = userPersistence.getOneUser("admin");
-        deck = admin.getCurrDeck();
+        deck = admin.getLastSelectedDeck();
         assertNotNull("Admin should have a current deck loaded from SQLite", deck);
 
-        flashCardPersistence = new FlashCardPersistenceSQLite(context);
+        flashCardPersistence = new FlashCardPersistenceSQLite(helper);
         flashCardReader = new FlashCardReader(deck);
         flashCardWriter = new FlashCardWriter(deck, flashCardPersistence);
+    }
+
+    @After
+    public void tearDown() {
+        helper.close();
     }
 
     @Test
@@ -59,7 +82,7 @@ public class DeckIntegrationTest {
     }
 
     @Test
-    public void testAddCard() throws Exception {
+    public void testAddCard() throws EmptyPromptException, EmptyAnswerException {
         int initialCount = flashCardReader.getTotalCardCount();
 
         flashCardWriter.addCard("What is the capital of Canada?", "Ottawa", 9999);
@@ -72,18 +95,24 @@ public class DeckIntegrationTest {
     }
 
     @Test
-    public void testUpdateCard() throws Exception {
+    public void testUpdateCard() throws EmptyPromptException, EmptyAnswerException {
         int editIndex = 0;
         FlashCard targetCard = flashCardReader.getCard(editIndex);
 
         flashCardWriter.updateCard(editIndex, "Updated Biology Prompt", "Updated Biology Answer");
 
         assertEquals("Updated Biology Prompt", flashCardReader.getCard(editIndex).getPrompt());
+        assertFalse(targetCard.isKnown());
+
+        UserManager um = new UserManager(this.userPersistence.getOneUser("admin"), userPersistence);
+        DeckPracticeManager deckPracticeManager = new DeckPracticeManager(um, flashCardPersistence);
+        deckPracticeManager.currCardMarkedAsKnown();
 
         List<FlashCard> cardsFromDB = flashCardPersistence.getCardsFromDeck(deck.getID());
         boolean isUpdatedInDB = cardsFromDB.stream().anyMatch(c ->
                 c.getID() == targetCard.getID() && "Updated Biology Prompt".equals(c.getPrompt()));
         assertTrue("Updated card content should be saved in SQLite database", isUpdatedInDB);
+        assertTrue(cardsFromDB.get(0).isKnown());
     }
 
     @Test
@@ -107,13 +136,46 @@ public class DeckIntegrationTest {
     }
 
     @Test
-    public void testResetDeckIntegration() {
-        flashCardWriter.markCurrentCardKnown();
-        assertTrue(flashCardReader.getCurrentCard().isKnown());
+    public void testDeckWriter() throws EmptyPromptException, EmptyAnswerException, EmptyDeckNameException {
+        DeckWriter deckWriter = new DeckWriter(userPersistence.getOneUser("admin"), deckPersistence, userPersistence);
+        deckWriter.addDeck("MyCoolDeck");
 
-        flashCardWriter.resetDeck();
+        List<Deck> decks = deckPersistence.getDecksForUser("admin");
+        boolean nameMatch = false;
+        Deck newDeck = null;
 
-        assertEquals(0, flashCardReader.getCurrCardIndex());
-        assertFalse(flashCardReader.getCurrentCard().isKnown());
+        for (Deck deck : decks) {
+            if (deck.getName().equals("MyCoolDeck")) {
+                nameMatch = true;
+                newDeck = deck;
+            }
+        }
+
+        assertTrue(nameMatch);
+        deckWriter.renameDeck(newDeck, "NewlyNamedDeck");
+
+        decks = deckPersistence.getDecksForUser("admin");
+        nameMatch = false;
+
+        for (Deck d : decks) {
+            if (d.getID() == newDeck.getID() && d.getName().equals("NewlyNamedDeck")) {
+                nameMatch = true;
+            }
+        }
+
+        assertTrue(nameMatch);
+
+        deckWriter.deleteDeck(newDeck);
+
+        decks = deckPersistence.getDecksForUser("admin");
+        boolean idMatch = false;
+
+        for (Deck d : decks) {
+            if (d.getID() == newDeck.getID()) {
+                idMatch = true;
+            }
+        }
+
+        assertFalse(idMatch);
     }
 }

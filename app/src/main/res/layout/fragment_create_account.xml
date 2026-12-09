@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/create_account_background">
+    android:background="@color/primaryMain">
 
     <TextView
         android:id="@+id/textViewLoginBoxContainer2"
@@ -14,28 +14,29 @@
         android:fontFamily="@font/quicksand"
         android:gravity="top"
         android:padding="24dp"
+        android:text="@string/create_account"
         android:textColor="@color/black"
         android:textSize="23sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_percent="0.45"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:text="@string/create_account"
-        android:textStyle="bold"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/textViewKaIwe2"
+    <ImageView
+        android:id="@+id/imageViewKaIwe"
         android:layout_width="200dp"
         android:layout_height="100dp"
-        android:gravity="center"
-        android:text="@string/app_name"
-        android:textColor="@color/white"
-        android:textSize="50sp"
-        android:textStyle="bold"
+        android:layout_marginTop="72dp"
         android:layout_marginBottom="10dp"
+
+        android:contentDescription="@string/app_name"
+        app:layout_constraintHorizontal_bias="0.492"
         app:layout_constraintBottom_toTopOf="@+id/textViewLoginBoxContainer2"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@drawable/ka_iwe_logo_full"
+        app:tint="@color/primaryDark" />
 
     <EditText
         android:id="@+id/editTextUsername2"
@@ -43,6 +44,9 @@
         android:layout_height="wrap_content"
         android:ems="10"
         android:inputType="text"
+        android:textColor="@color/black"
+        android:maxLength="20"
+        android:hint="@string/username_password_hint"
         app:layout_constraintBottom_toBottomOf="@+id/textViewUsername2"
         app:layout_constraintStart_toStartOf="@+id/editTextPassword2"
         app:layout_constraintTop_toTopOf="@+id/textViewUsername2" />
@@ -54,6 +58,9 @@
         android:layout_marginStart="10dp"
         android:ems="10"
         android:inputType="textPassword"
+        android:textColor="@color/black"
+        android:maxLength="20"
+        android:hint="@string/username_password_hint"
         app:layout_constraintBottom_toBottomOf="@+id/textViewPassword2"
         app:layout_constraintStart_toEndOf="@+id/textViewPassword2"
         app:layout_constraintTop_toTopOf="@+id/textViewPassword2" />
@@ -64,10 +71,11 @@
         android:layout_height="38dp"
         android:layout_marginBottom="10dp"
         android:gravity="center"
+        android:text="@string/username"
+        android:textColor="@color/black"
         android:textSize="15sp"
         app:layout_constraintBottom_toTopOf="@+id/textViewPassword2"
-        app:layout_constraintStart_toStartOf="@+id/textViewPassword2"
-        android:text="@string/username" />
+        app:layout_constraintStart_toStartOf="@+id/textViewPassword2" />
 
     <TextView
         android:id="@+id/textViewPassword2"
@@ -76,33 +84,34 @@
         android:layout_marginStart="10dp"
         android:layout_marginBottom="90dp"
         android:gravity="center"
+        android:text="@string/password"
+        android:textColor="@color/black"
         android:textSize="15sp"
         app:layout_constraintBottom_toBottomOf="@+id/textViewLoginBoxContainer2"
-        app:layout_constraintStart_toStartOf="@+id/buttonLogin2"
-        android:text="@string/password" />
+        app:layout_constraintStart_toStartOf="@+id/buttonLogin2" />
 
     <Button
         android:id="@+id/buttonCreateAccount2"
         android:layout_width="174dp"
         android:layout_height="43dp"
-        android:backgroundTint="@color/loginBackground"
+        android:backgroundTint="@color/primaryDark"
+        android:text="@string/create_account"
+        android:textColor="@color/primaryLight"
         app:layout_constraintEnd_toEndOf="@+id/textViewLoginBoxContainer2"
         app:layout_constraintStart_toEndOf="@+id/buttonLogin2"
-        app:layout_constraintTop_toTopOf="@+id/buttonLogin2"
-        android:text="@string/create_account" />
+        app:layout_constraintTop_toTopOf="@+id/buttonLogin2" />
 
     <Button
         android:id="@+id/buttonLogin2"
         android:layout_width="150dp"
         android:layout_height="43dp"
-        android:layout_marginTop="20dp"
         android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
         android:backgroundTint="@color/white"
-        android:textColor="@color/loginBackground"
+        android:text="@string/back_to_login"
+        android:textColor="@color/secondaryDark"
         app:layout_constraintStart_toStartOf="@+id/textViewLoginBoxContainer2"
-        app:layout_constraintTop_toBottomOf="@+id/textViewPassword2"
-        android:text="@string/back_to_login" />
-
+        app:layout_constraintTop_toBottomOf="@+id/textViewPassword2" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

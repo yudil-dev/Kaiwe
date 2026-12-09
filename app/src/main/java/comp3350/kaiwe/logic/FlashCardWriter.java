@@ -1,5 +1,6 @@
 package comp3350.kaiwe.logic;
 
+import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
@@ -28,8 +29,8 @@ public class FlashCardWriter {
      */
     public void addCard(String prompt, String answer, int id) throws EmptyPromptException, EmptyAnswerException {
         FlashCard newCard = new FlashCard(prompt, answer, id);
-        deck.getCards().add(newCard);
-        persistence.saveFlashCard(deck, newCard);
+        deck.addCard(newCard);
+        newCard.setID(persistence.saveFlashCard(deck, newCard));
     }
 
     /**
@@ -56,14 +57,10 @@ public class FlashCardWriter {
         persistence.deleteFlashCard(toRemove);
     }
 
-
-    public void markCurrentCardKnown() {
-        if (!deck.getCards().isEmpty()) {
-            deck.getCurrCard().setKnown(true);
+    public void updateDeckName(String name) throws EmptyDeckNameException{
+        if (name == null || name.isEmpty()) {
+            throw new EmptyDeckNameException();
         }
-    }
-
-    public void resetDeck() {
-        deck.reset();
+        deck.setName(name);
     }
 }

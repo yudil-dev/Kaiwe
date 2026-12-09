@@ -13,9 +13,9 @@ import comp3350.kaiwe.objects.exceptions.InvalidTimerOperationException;
 
 public class PomodoroTimer {
 
-    private static final int maxPeriodMinutes = 20;
-    private static final int minPeriodMinutes = 2;
-    private static final int maxNumSessions = 5;
+    private static final int MAX_PERIOD_MINUTES = 20;
+    private static final int MIN_PERIOD_MINUTES = 2;
+    private static final int MAX_NUM_SESSIONS = 5;
 
     private int breakLengthMinutes;
     private int workLengthMinutes;
@@ -27,13 +27,13 @@ public class PomodoroTimer {
 
     public PomodoroTimer(int workLengthMinutes, int breakLengthMinutes, int numSessions) {
 
-        if (breakLengthMinutes < minPeriodMinutes || breakLengthMinutes > maxPeriodMinutes ||
-                workLengthMinutes < minPeriodMinutes || workLengthMinutes > maxPeriodMinutes) {
-            throw new InvalidPeriodLengthException("Length of break or work periods must fall within " + minPeriodMinutes + " and " + maxPeriodMinutes + ".");
+        if (breakLengthMinutes < MIN_PERIOD_MINUTES || breakLengthMinutes > MAX_PERIOD_MINUTES ||
+                workLengthMinutes < MIN_PERIOD_MINUTES || workLengthMinutes > MAX_PERIOD_MINUTES) {
+            throw new InvalidPeriodLengthException("Length of break or work periods must fall within " + MIN_PERIOD_MINUTES + " and " + MAX_PERIOD_MINUTES + ".");
         }
 
-        if (numSessions < 1 || numSessions > maxNumSessions) {
-            throw new InvalidSessionNumberException("Amount of sessions must fall within 0 and " + maxNumSessions + ".");
+        if (numSessions < 1 || numSessions > MAX_NUM_SESSIONS) {
+            throw new InvalidSessionNumberException("Amount of sessions must fall within 0 and " + MAX_NUM_SESSIONS + ".");
         }
 
         this.breakLengthMinutes = breakLengthMinutes;
@@ -46,15 +46,15 @@ public class PomodoroTimer {
     }
 
     public static int getMaxPeriodMinutes() {
-        return maxPeriodMinutes;
+        return MAX_PERIOD_MINUTES;
     }
 
     public static int getMinPeriodMinutes() {
-        return minPeriodMinutes;
+        return MIN_PERIOD_MINUTES;
     }
 
     public static int getMaxNumSessions() {
-        return maxNumSessions;
+        return MAX_NUM_SESSIONS;
     }
 
     public boolean isOnWorkPeriod() {

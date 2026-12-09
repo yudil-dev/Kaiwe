@@ -6,6 +6,11 @@ import java.util.List;
 import comp3350.kaiwe.utility.observer.Observable;
 import comp3350.kaiwe.utility.observer.Observer;
 
+/**
+ * Deck is a domain model object that represents a group of similar cards
+ * It implements Observable to notify any observers that are interested in the deck state
+ */
+
 public class Deck implements Observable {
     private int id;
     private String name;
@@ -36,9 +41,16 @@ public class Deck implements Observable {
         notifyObservers();
     }
 
+    public void removeCard(FlashCard card) {
+        cards.remove(card);
+        adjustIndexPostRemoval();
+        notifyObservers();
+    }
+
     public void removeCard(int index) {
         cards.remove(index);
         adjustIndexPostRemoval();
+        notifyObservers();
     }
 
     /**
@@ -52,6 +64,7 @@ public class Deck implements Observable {
         }
     }
 
+    // Get the current card using a valid index
     public FlashCard getCurrCard() {
         if (cards.isEmpty()) {
             return null;
@@ -95,16 +108,17 @@ public class Deck implements Observable {
         notifyObservers();
     }
 
-    public void reset() {
-        for (FlashCard card : cards) {
-            card.setKnown(false);
-        }
-        currCardIndex = 0;
-        notifyObservers();
-    }
-
     public int getID() {
         return id;
+    }
+
+    // Create a copy of the deck with the same flash cards
+    public Deck copy() {
+        Deck deck = new Deck(this.id, this.name);
+        for (FlashCard card : this.cards) {
+            deck.addCard(card);
+        }
+        return deck;
     }
 
     @Override
