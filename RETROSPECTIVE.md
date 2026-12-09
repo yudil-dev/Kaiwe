@@ -19,9 +19,14 @@ Over Iteration 0 and Iteration 1, no asynchronous check-ins occurred. Over Itera
 were successfully completed, and 4 were completed in Iteration 3. Overall the check-ins included 
 68 messages of meaningful communication. The drop between Iteration 2 and Iteration 3 is accounted
 for from reduced Iteration length and increased in-person meetings while wrapping up the project. 
-Additionally, our struggles with communication led to members branching off of main instead of
-an iteration specific development branch, causing our work to be misaligned. As we improved communication This is
-a clear indication of improvement in this realm, and follow through of our desire for improvement. 
+Additionally, our struggles with communication led to some members branching off of main while others
+where branching off of an iteration specific development branch, causing our work to be misaligned.
+As we improved communication, all members adopted the system of branching off the iteration dev branch,
+allowing cleaner and safer merges.
+This improvement can be demonstrated on our group Repository Branch on GitLab, as initial varying
+branching methods can be seen after Iteration 1, while the branching method is far more
+uniform after Iteration 2. Both of these changes are
+clear indications of improvement in the communication realm, and show follow-through on our desire for improvement. 
 Implementing this change lead to higher team unification, fewer dropped tasks, as well as move
 cohesive code as we had a stronger understanding of the development coming from each person.
 
