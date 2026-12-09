@@ -2,8 +2,8 @@ package comp3350.kaiwe.utility.androidWrappers;
 
 import android.os.CountDownTimer;
 
-import comp3350.kaiwe.logic.ITimerBuilder;
-import comp3350.kaiwe.logic.PomodoroTimerManager;
+import comp3350.kaiwe.logic.pomodoro.ITimerBuilder;
+import comp3350.kaiwe.logic.pomodoro.PomodoroTimerManager;
 import comp3350.kaiwe.objects.Timeable;
 
 /**

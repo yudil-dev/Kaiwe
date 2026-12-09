@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 
+import comp3350.kaiwe.logic.deck.DeckWriter;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;

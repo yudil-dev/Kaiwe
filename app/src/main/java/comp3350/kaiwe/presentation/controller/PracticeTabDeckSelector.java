@@ -17,9 +17,9 @@ import java.util.ArrayList;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.DeckPracticeManager;
+import comp3350.kaiwe.logic.deck.DeckPracticeManager;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
-import comp3350.kaiwe.presentation.IPracticeTabDeckSelector;
+import comp3350.kaiwe.presentation.interfaces.IPracticeTabDeckSelector;
 
 /**
  * PracticeTabDeckSelector is a controller class that is responsible

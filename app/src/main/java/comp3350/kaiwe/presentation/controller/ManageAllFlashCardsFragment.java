@@ -22,14 +22,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.logic.DeckWriter;
-import comp3350.kaiwe.logic.FlashCardReader;
+import comp3350.kaiwe.logic.deck.DeckWriter;
+import comp3350.kaiwe.logic.deck.FlashCardReader;
 import comp3350.kaiwe.logic.exceptions.CannotDeleteLastDeckException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.logic.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.ErrorMessageHelper;
-import comp3350.kaiwe.presentation.IDeckSelector;
+import comp3350.kaiwe.presentation.interfaces.IDeckSelector;
 
 
 public class ManageAllFlashCardsFragment extends Fragment {

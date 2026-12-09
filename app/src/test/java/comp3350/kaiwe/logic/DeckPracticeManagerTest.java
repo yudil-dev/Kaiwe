@@ -14,8 +14,10 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import comp3350.kaiwe.logic.deck.DeckPracticeManager;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
+import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;

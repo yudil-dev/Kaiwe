@@ -16,7 +16,7 @@ import androidx.fragment.app.Fragment;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.presentation.ITimerAlertDisplay;
+import comp3350.kaiwe.presentation.interfaces.ITimerAlertDisplay;
 import comp3350.kaiwe.presentation.controller.PomodoroTimerRunningController;
 
 /**

@@ -18,11 +18,11 @@ import org.junit.runner.RunWith;
 
 import java.util.List;
 
-import comp3350.kaiwe.logic.DeckWriter;
-import comp3350.kaiwe.logic.DeckPracticeManager;
-import comp3350.kaiwe.logic.FlashCardReader;
-import comp3350.kaiwe.logic.FlashCardWriter;
-import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.deck.DeckWriter;
+import comp3350.kaiwe.logic.deck.DeckPracticeManager;
+import comp3350.kaiwe.logic.deck.FlashCardReader;
+import comp3350.kaiwe.logic.deck.FlashCardWriter;
+import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
