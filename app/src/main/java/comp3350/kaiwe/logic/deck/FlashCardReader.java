@@ -1,4 +1,4 @@
-package comp3350.kaiwe.logic;
+package comp3350.kaiwe.logic.deck;
 
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;

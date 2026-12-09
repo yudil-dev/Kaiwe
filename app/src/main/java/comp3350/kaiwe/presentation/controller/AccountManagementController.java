@@ -2,8 +2,8 @@ package comp3350.kaiwe.presentation.controller;
 
 import android.widget.Button;
 
-import comp3350.kaiwe.logic.LoginManager;
-import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.user.LoginManager;
+import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.PasswordMismatchException;
 import comp3350.kaiwe.logic.exceptions.PasswordsConfirmationDifferException;

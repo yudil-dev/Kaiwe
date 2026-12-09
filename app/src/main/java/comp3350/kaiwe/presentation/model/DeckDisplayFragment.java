@@ -18,16 +18,16 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
-import comp3350.kaiwe.logic.DeckPracticeManager;
+import comp3350.kaiwe.logic.deck.DeckPracticeManager;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.presentation.ErrorMessageHelper;
-import comp3350.kaiwe.presentation.IPracticeTabDeckSelector;
+import comp3350.kaiwe.presentation.interfaces.IPracticeTabDeckSelector;
 import comp3350.kaiwe.presentation.controller.PracticeTabDeckSelector;
 import comp3350.kaiwe.utility.observer.Observer;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.logic.FlashCardReader;
+import comp3350.kaiwe.logic.deck.FlashCardReader;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
 

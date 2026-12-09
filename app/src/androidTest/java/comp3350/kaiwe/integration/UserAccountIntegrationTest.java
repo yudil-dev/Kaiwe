@@ -17,9 +17,9 @@ import org.junit.runner.RunWith;
 
 import java.time.LocalDate;
 
-import comp3350.kaiwe.logic.AccountManager;
-import comp3350.kaiwe.logic.LoginManager;
-import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.user.AccountManager;
+import comp3350.kaiwe.logic.user.LoginManager;
+import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;

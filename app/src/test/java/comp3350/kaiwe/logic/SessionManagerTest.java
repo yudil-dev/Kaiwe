@@ -18,10 +18,13 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
+import comp3350.kaiwe.logic.deck.DeckPracticeManager;
 import comp3350.kaiwe.logic.exceptions.CannotDeleteLastDeckException;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.logic.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.logic.user.LoginManager;
+import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;

@@ -2,11 +2,11 @@ package comp3350.kaiwe;
 
 import android.app.Application;
 
-import comp3350.kaiwe.logic.AccountManager;
-import comp3350.kaiwe.logic.IPomodoroTimerNotifier;
-import comp3350.kaiwe.logic.ITimerBuilder;
-import comp3350.kaiwe.logic.LoginManager;
-import comp3350.kaiwe.logic.PomodoroTimerManager;
+import comp3350.kaiwe.logic.user.AccountManager;
+import comp3350.kaiwe.logic.pomodoro.IPomodoroTimerNotifier;
+import comp3350.kaiwe.logic.pomodoro.ITimerBuilder;
+import comp3350.kaiwe.logic.user.LoginManager;
+import comp3350.kaiwe.logic.pomodoro.PomodoroTimerManager;
 import comp3350.kaiwe.logic.SessionManager;
 import comp3350.kaiwe.persistence.PersistenceFactory;
 import comp3350.kaiwe.utility.androidWrappers.AndroidTimerBuilder;

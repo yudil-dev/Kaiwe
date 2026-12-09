@@ -16,6 +16,7 @@ import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.logic.exceptions.PasswordMismatchException;
 import comp3350.kaiwe.logic.exceptions.PasswordsConfirmationDifferException;
 import comp3350.kaiwe.logic.exceptions.ReusedPasswordException;
+import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;

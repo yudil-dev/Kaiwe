@@ -15,7 +15,7 @@ import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.presentation.ErrorMessageHelper;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.UserManager;
+import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.presentation.controller.AccountManagementController;
 
 /**

@@ -1,5 +1,6 @@
-package comp3350.kaiwe.logic;
+package comp3350.kaiwe.logic.user;
 
+import comp3350.kaiwe.logic.StreakTracker;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
 import comp3350.kaiwe.objects.User;
