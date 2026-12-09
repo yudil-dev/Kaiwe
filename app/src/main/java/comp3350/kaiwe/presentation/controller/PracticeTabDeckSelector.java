@@ -52,7 +52,7 @@ public class PracticeTabDeckSelector implements IPracticeTabDeckSelector {
         ArrayList<String> allDeckNames = this.deckPracticeManager.getAllDeckNames();
 
         // Show list of decks
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+        ArrayAdapter<String> adapter = new DeckAdaptor(
                 context,
                 android.R.layout.simple_list_item_1,
                 allDeckNames
