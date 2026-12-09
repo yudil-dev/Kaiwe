@@ -140,7 +140,7 @@ classDiagram
     note for FlashCard """
         Class Invariants for FlashCard
         <ul>
-            <li> id >= 0 <li>
+            <li> id >= 0 </li>
             <li> prompt != null && prompt.Length() > 0
             <li> answer != null && answer.Length() > 0
         </ul>
