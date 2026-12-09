@@ -18,7 +18,9 @@ this would ensure that our team had a clear understanding of our progress.
 Over Iteration 0 and Iteration 1, no asynchronous check-ins occurred. Over Iteration 2, 8 check-ins
 were successfully completed, and 4 were completed in Iteration 3. Overall the check-ins included 
 68 messages of meaningful communication. The drop between Iteration 2 and Iteration 3 is accounted
-for from reduced Iteration length and increased in-person meetings while wrapping up the project. This is
+for from reduced Iteration length and increased in-person meetings while wrapping up the project. 
+Additionally, our struggles with communication led to members branching off of main instead of
+an iteration specific development branch, causing our work to be misaligned. As we improved communication This is
 a clear indication of improvement in this realm, and follow through of our desire for improvement. 
 Implementing this change lead to higher team unification, fewer dropped tasks, as well as move
 cohesive code as we had a stronger understanding of the development coming from each person.
