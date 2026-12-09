@@ -56,7 +56,7 @@ public class DeckSelector implements IDeckSelector {
             deckNames.add(d.getName());
         }
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+        ArrayAdapter<String> adapter = new DeckAdaptor(
                 context,
                 android.R.layout.simple_list_item_1,
                 deckNames
