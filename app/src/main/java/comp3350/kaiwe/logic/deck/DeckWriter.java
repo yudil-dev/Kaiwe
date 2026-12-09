@@ -1,9 +1,10 @@
-package comp3350.kaiwe.logic;
+package comp3350.kaiwe.logic.deck;
 
 import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 /**
  * Logic for manipulating decks.
@@ -12,10 +13,12 @@ public class DeckWriter {
 
     private final User user;
     private IDeckPersistence persistence;
+    private IUserPersistence userPersistence;
 
-    public DeckWriter(final User user, IDeckPersistence persistence) {
+    public DeckWriter(final User user, IDeckPersistence persistence, IUserPersistence userPersistence) {
         this.user = user;
         this.persistence = persistence;
+        this.userPersistence = userPersistence;
     }
 
     /**
@@ -46,14 +49,23 @@ public class DeckWriter {
     }
 
     /**
-     * Deletes a deck from the user and the database.
+     * Deletes a deck from the user and the database. If it was the user's last selected deck,
+     * the selection moves to a remaining deck; otherwise the selection is left alone.
      * @param deck Deck to delete.
      */
     public void deleteDeck(Deck deck) {
-        persistence.deleteDeck(deck);
         user.removeDeck(deck);
+
         if (deck.equals(user.getLastSelectedDeck())) {
-            user.setLastSelectedDeck(user.getDecks().isEmpty() ? null : user.getDecks().iterator().next());
+            Deck replacement = user.getDecks().isEmpty() ? null : user.getDecks().iterator().next();
+            user.setLastSelectedDeck(replacement);
+            if (replacement != null) {
+                // Save the new selection before the old deck's row goes away, so the
+                // stored selection never points at a deleted deck
+                userPersistence.updateSelectedDeck(replacement.getID(), user.getUsername());
+            }
         }
+
+        persistence.deleteDeck(deck);
     }
 }

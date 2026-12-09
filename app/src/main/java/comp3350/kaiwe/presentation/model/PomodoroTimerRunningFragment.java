@@ -16,7 +16,7 @@ import androidx.fragment.app.Fragment;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.presentation.ITimerAlertDisplay;
+import comp3350.kaiwe.presentation.interfaces.ITimerAlertDisplay;
 import comp3350.kaiwe.presentation.controller.PomodoroTimerRunningController;
 
 /**
@@ -31,8 +31,7 @@ public class PomodoroTimerRunningFragment extends Fragment {
     private ImageButton imageButtonPomodoroPause;
     private TextView textViewPomodoroCountDown;
     private TextView textViewPomodoroHeader;
-    private ConstraintLayout running_timer_main_background;
-
+    private ConstraintLayout runningTimerMainBackground;
     private PomodoroTimerRunningController pomodoroTimerRunningController;
 
     public PomodoroTimerRunningFragment() {
@@ -49,7 +48,7 @@ public class PomodoroTimerRunningFragment extends Fragment {
         this.imageButtonPomodoroPause = view.findViewById(R.id.imageButtonPomodoroPause);
         this.textViewPomodoroCountDown = view.findViewById(R.id.textViewPomodoroCountDown);
         this.textViewPomodoroHeader = view.findViewById(R.id.textViewPomodoroHeader);
-        this.running_timer_main_background = view.findViewById(R.id.running_timer_main);
+        this.runningTimerMainBackground = view.findViewById(R.id.running_timer_main);
 
         ITimerAlertDisplay timerAlertDisplay = new PomodoroAlertDisplay(requireActivity());
         this.pomodoroTimerRunningController = new PomodoroTimerRunningController(
@@ -130,7 +129,7 @@ public class PomodoroTimerRunningFragment extends Fragment {
         this.textViewPomodoroHeader.setText(headTextRef);
         this.textViewPomodoroHeader.setTextColor(textColour);
         this.textViewPomodoroCountDown.setTextColor(textColour);
-        this.running_timer_main_background.setBackgroundColor(bgColour);
+        this.runningTimerMainBackground.setBackgroundColor(bgColour);
         this.imageButtonPomodoroStart.setImageTintList(ColorStateList.valueOf(itemColour));
         this.imageButtonPomodoroStop.setImageTintList(ColorStateList.valueOf(itemColour));
         this.imageButtonPomodoroPause.setImageTintList(ColorStateList.valueOf(itemColour));

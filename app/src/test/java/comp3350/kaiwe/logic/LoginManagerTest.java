@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
+import comp3350.kaiwe.logic.user.LoginManager;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
@@ -31,18 +32,14 @@ public class LoginManagerTest {
 
     @Test
     @DisplayName("Login a Valid User")
-    public void validUserLoginTest() throws EmptyPromptException, EmptyAnswerException {
+    public void validUserLoginTest() throws EmptyPromptException, EmptyAnswerException, InvalidCredentialsException, EmptyFieldsException {
 
         //Arrange
         User expectedUser = new User("default", "default");
         when(mockPersistence.getOneUser("default")).thenReturn(expectedUser);
 
         //Act
-        try {
-            manager.loginUser("default", "default");
-        }
-        catch (InvalidCredentialsException | EmptyFieldsException ignored) {}
-
+        manager.loginUser("default", "default");
 
         //Assert
         assertEquals(expectedUser, manager.getUser());

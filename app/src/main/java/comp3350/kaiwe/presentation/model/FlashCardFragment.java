@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -14,10 +15,10 @@ import androidx.fragment.app.Fragment;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.DeckPracticeManager;
-import comp3350.kaiwe.logic.FlashCardReader;
+import comp3350.kaiwe.logic.deck.DeckPracticeManager;
+import comp3350.kaiwe.logic.deck.FlashCardReader;
 import comp3350.kaiwe.presentation.controller.FlashCardDisplayController;
-import comp3350.kaiwe.presentation.IFlashCardDisplay;
+import comp3350.kaiwe.presentation.interfaces.IFlashCardDisplay;
 
 /**
  * Fragment responsible for rendering an individual flashcard view, displaying
@@ -114,5 +115,13 @@ public class FlashCardFragment extends Fragment implements IFlashCardDisplay {
         toggleAnswerButton.setVisibility(GONE);
         promptTextView.setText(R.string.NoCardsRemaining);
         markKnownButton.setVisibility(GONE);
+    }
+
+    /**
+     * Shows the user the relevant issue to be addressed.
+     * @param message to be shown to the user
+     */
+    public void showMessage(String message) {
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
     }
 }

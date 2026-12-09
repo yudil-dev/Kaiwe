@@ -22,14 +22,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.logic.DeckWriter;
-import comp3350.kaiwe.logic.FlashCardReader;
-import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
+import comp3350.kaiwe.logic.deck.DeckWriter;
+import comp3350.kaiwe.logic.deck.FlashCardReader;
+import comp3350.kaiwe.logic.exceptions.CannotDeleteLastDeckException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
-import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
-import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
-import comp3350.kaiwe.presentation.IDeckSelector;
+import comp3350.kaiwe.logic.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.presentation.ErrorMessageHelper;
+import comp3350.kaiwe.presentation.interfaces.IDeckSelector;
 
 
 public class ManageAllFlashCardsFragment extends Fragment {
@@ -58,26 +58,12 @@ public class ManageAllFlashCardsFragment extends Fragment {
 
         this.appManager = (AppManager) requireContext().getApplicationContext();
         try {
-            this.flashCardReader = appManager.getCurrFlashCardReader();
-            this.deckWriter = appManager.getCurrDeckWriter();
+            this.flashCardReader = appManager.getSessionManager().getCurrFlashCardReader();
+            this.deckWriter = appManager.getSessionManager().getCurrDeckWriter();
         } catch (UserNotLoggedInException e) {
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Error")
-                    .setMessage("No User Logged In!")
-                    .setCancelable(false)
-                    .setPositiveButton("OK", (dialog, which) -> {
-                        throw new RuntimeException("No User Logged In!", e);
-                    })
-                    .show();
+            ErrorMessageHelper.displayError(requireContext(), "No User Logged In!");
         } catch (UserDeckNotSelectedException e) {
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Error")
-                    .setMessage("No Deck Selected!")
-                    .setCancelable(false)
-                    .setPositiveButton("OK", (dialog, which) -> {
-                        throw new RuntimeException("No Deck has been selected!", e);
-                    })
-                    .show();
+            ErrorMessageHelper.displayError(requireContext(), "No Deck has been selected!");
         }
 
         deckTitleButton = view.findViewById(R.id.textView2);
@@ -114,9 +100,9 @@ public class ManageAllFlashCardsFragment extends Fragment {
 
         RecyclerView recyclerView = view.findViewById(R.id.cardRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
-        adapter = new FlashCardAdapter(flashCardReader.getDeck().getCards(), position -> {
+        adapter = new FlashCardAdapter(flashCardReader.getCards(), position -> {
             FlashCard clickedCard = adapter.getCard(position);
-            int originalIndex = flashCardReader.getDeck().getCards().indexOf(clickedCard);
+            int originalIndex = flashCardReader.getCardIndex(clickedCard);
             if (originalIndex != -1) {
                 ModifyFlashCardFragment fragment = new ModifyFlashCardFragment();
                 Bundle args = new Bundle();
@@ -170,9 +156,9 @@ public class ManageAllFlashCardsFragment extends Fragment {
 
     private void refreshSelectedDeck() {
         try {
-            this.flashCardReader = appManager.getCurrFlashCardReader();
+            this.flashCardReader = appManager.getSessionManager().getCurrFlashCardReader();
         } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
-            throw new RuntimeException(e);
+            ErrorMessageHelper.displayError(requireContext(), "An unexpected error occurred while selecting a new deck.");
         }
 
         if (deckTitleButton != null && flashCardReader != null) {
@@ -180,7 +166,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
         }
 
         if (adapter != null && flashCardReader != null) {
-            adapter.setCards(flashCardReader.getDeck().getCards());
+            adapter.setCards(flashCardReader.getCards());
         }
     }
 
@@ -202,17 +188,21 @@ public class ManageAllFlashCardsFragment extends Fragment {
 
     private void saveDeckName() {
         try {
-            deckWriter.renameDeck(flashCardReader.getDeck(), deckNameEdit.getText().toString());
+            appManager.getSessionManager().renameCurrentDeck(deckNameEdit.getText().toString());
             refreshSelectedDeck();
             setEditingName(false);
             Toast.makeText(requireContext(), "Deck renamed", Toast.LENGTH_SHORT).show();
         } catch (EmptyDeckNameException e) {
             deckNameEdit.setError("Deck name cannot be empty");
+        } catch (UserNotLoggedInException e) {
+            ErrorMessageHelper.displayError(requireContext(), "No User Logged In!");
+        } catch (UserDeckNotSelectedException e) {
+            ErrorMessageHelper.displayError(requireContext(), "No Deck has been selected!");
         }
     }
 
     private void confirmDeleteDeck() {
-        if (appManager.getDecks().size() <= 1) {
+        if (!appManager.getSessionManager().canDeleteCurrentDeck()) {
             Toast.makeText(requireContext(), "You must keep at least one deck", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -225,13 +215,17 @@ public class ManageAllFlashCardsFragment extends Fragment {
     }
 
     private void deleteCurrentDeck() {
-        Deck deleted = flashCardReader.getDeck();
-        deckWriter.deleteDeck(deleted);
         try {
-            // Switch to a remaining deck so the manager never points at a deleted one
-            appManager.selectDeck(appManager.getDecks().iterator().next());
-        } catch (DeckNotInUserException e) {
-            throw new RuntimeException(e);
+            appManager.getSessionManager().deleteCurrentDeck();
+        } catch (UserNotLoggedInException e) {
+            ErrorMessageHelper.displayError(requireContext(), "No User Logged In!");
+            return;
+        } catch (UserDeckNotSelectedException e) {
+            ErrorMessageHelper.displayError(requireContext(), "No Deck has been selected!");
+            return;
+        } catch (CannotDeleteLastDeckException e) {
+            Toast.makeText(requireContext(), "You must keep at least one deck", Toast.LENGTH_SHORT).show();
+            return;
         }
         refreshSelectedDeck();
         Toast.makeText(requireContext(), "Deck deleted", Toast.LENGTH_SHORT).show();

@@ -17,9 +17,9 @@ import java.util.ArrayList;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.logic.DeckPracticeManager;
+import comp3350.kaiwe.logic.deck.DeckPracticeManager;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
-import comp3350.kaiwe.presentation.IDeckSelectorV2;
+import comp3350.kaiwe.presentation.interfaces.IPracticeTabDeckSelector;
 
 /**
  * PracticeTabDeckSelector is a controller class that is responsible
@@ -27,7 +27,7 @@ import comp3350.kaiwe.presentation.IDeckSelectorV2;
  * with a DeckPracticeManager
  */
 
-public class PracticeTabDeckSelector implements IDeckSelectorV2 {
+public class PracticeTabDeckSelector implements IPracticeTabDeckSelector {
 
     private DeckPracticeManager deckPracticeManager;
 
@@ -67,7 +67,7 @@ public class PracticeTabDeckSelector implements IDeckSelectorV2 {
             int originalIndex = allDeckNames.indexOf(selectedDeckName);
             if (originalIndex != -1) {
                 try {
-                    this.deckPracticeManager.selectNewDeck(originalIndex);
+                    this.deckPracticeManager.selectNewDeck(position);
                 }
                 catch (DeckNotInUserException e) {
                     Toast.makeText(adapter.getContext(), "Deck selection did not work.", Toast.LENGTH_SHORT).show();

@@ -25,6 +25,7 @@
         android:background="@color/primaryDark"
         android:fontFamily="@font/quicksand"
         android:hint="@string/search_decks_hint"
+        android:maxLength="100"
         android:inputType="text"
         android:padding="10dp"
         android:textColor="@color/primaryLight"

@@ -18,6 +18,7 @@ public class FlashCardPersistenceStub implements IFlashCardPersistence {
 
     public FlashCardPersistenceStub() {
         this.stubCards = new HashMap<>();
+        createDefaultCards(1);
     }
 
     public void createDefaultCards(int deckId) {
@@ -49,12 +50,12 @@ public class FlashCardPersistenceStub implements IFlashCardPersistence {
     }
 
     @Override
-    public void updateFlashCard(FlashCard fc) throws EmptyAnswerException, EmptyPromptException {
+    public void updateFlashCard(FlashCard fc) {
         for (List<FlashCard> cards : this.stubCards.values()) {
             for (FlashCard card : cards) {
                 if (card.getID() == fc.getID()) {
-                    card.setAnswer(fc.getAnswer());
-                    card.setPrompt(fc.getPrompt());
+                    cards.remove(card);
+                    cards.add(card);
                 }
             }
         }

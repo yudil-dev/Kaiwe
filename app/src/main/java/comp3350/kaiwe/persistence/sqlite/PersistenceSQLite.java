@@ -39,6 +39,7 @@ public abstract class PersistenceSQLite {
         "id integer primary key," +
         "prompt varchar(255) not null," +
         "answer varchar(255) not null," +
+        "isKnown boolean not null," +
         "deck_id integer not null," +
         "foreign key (deck_id) references decks(id)" +
             " on delete cascade" +
@@ -47,32 +48,48 @@ public abstract class PersistenceSQLite {
     private final SupportSQLiteOpenHelper helper;
 
     public PersistenceSQLite(Context ctx) {
+        this(createHelper(ctx, false));
+    }
+
+    public PersistenceSQLite(SupportSQLiteOpenHelper helper) {
+        this.helper = helper;
+    }
+
+    public static SupportSQLiteOpenHelper createHelper(Context ctx, boolean inMemory) {
+
         Factory factory = new FrameworkSQLiteOpenHelperFactory();
 
-        // database creation statements, passed into the helper creation.
-        final SupportSQLiteOpenHelper.Callback DB_CALLBACK = new SupportSQLiteOpenHelper.Callback(DB_REV) {
-            @Override
-            public void onCreate(@NonNull SupportSQLiteDatabase db) {
-                db.execSQL(CREATE_USERS_TABLE);
-                db.execSQL(CREATE_DECKS_TABLE);
-                db.execSQL(CREATE_CARDS_TABLE);
-                addDefaultAdmin(db);
-            }
+        SupportSQLiteOpenHelper.Callback callback =
+                new SupportSQLiteOpenHelper.Callback(DB_REV) {
 
-            @Override
-            public void onUpgrade(@NonNull SupportSQLiteDatabase db, int oldVersion, int newVersion) {
-                db.execSQL("DROP TABLE IF EXISTS cards");
-                db.execSQL("DROP TABLE IF EXISTS decks");
-                db.execSQL("DROP TABLE IF EXISTS users");
-                onCreate(db);
-            }
-        };
+                    @Override
+                    public void onCreate(@NonNull SupportSQLiteDatabase db) {
+                        db.execSQL(CREATE_USERS_TABLE);
+                        db.execSQL(CREATE_DECKS_TABLE);
+                        db.execSQL(CREATE_CARDS_TABLE);
+                        addDefaultAdmin(db);
+                    }
+
+                    @Override
+                    public void onUpgrade(
+                            @NonNull SupportSQLiteDatabase db,
+                            int oldVersion,
+                            int newVersion) {
+
+                        db.execSQL("DROP TABLE IF EXISTS cards");
+                        db.execSQL("DROP TABLE IF EXISTS decks");
+                        db.execSQL("DROP TABLE IF EXISTS users");
+
+                        onCreate(db);
+                    }
+                };
 
         Configuration cfg = Configuration.builder(ctx)
-            .name(DB_NAME)
-            .callback(DB_CALLBACK)
-            .build();
-        helper = factory.create(cfg);
+                .name(inMemory ? null : DB_NAME)
+                .callback(callback)
+                .build();
+
+        return factory.create(cfg);
     }
 
     public SupportSQLiteDatabase getWritableDatabase() {
@@ -106,18 +123,18 @@ public abstract class PersistenceSQLite {
      * Ensure a default admin account is created
      * @param db
      */
-    private void addDefaultAdmin(SupportSQLiteDatabase db) {
+    private static void addDefaultAdmin(SupportSQLiteDatabase db) {
         db.execSQL("INSERT INTO users (username, password, lastlogin, streak) VALUES (?, ?, ?, ?);", new String[]{"admin", "admin", "", "0"});
         db.execSQL("INSERT INTO decks (name, owner) VALUES (?, ?);", new String[]{"Biology", "admin"});
 
         String deckId = "1";
-        String insertCard = "INSERT INTO cards (prompt, answer, deck_id) VALUES (?, ?, ?);";
-        db.execSQL(insertCard, new String[]{"What organelle is known as the powerhouse of the cell?", "Mitochondria", deckId});
-        db.execSQL(insertCard, new String[]{"Which organelle is responsible for synthesizing proteins?", "Ribosome", deckId});
-        db.execSQL(insertCard, new String[]{"What organelle contains digestive enzymes to break down waste?", "Lysosome", deckId});
-        db.execSQL(insertCard, new String[]{"Which organelle modifies, sorts, and packages proteins for secretion?", "Golgi apparatus", deckId});
-        db.execSQL(insertCard, new String[]{"What rigid layer outside the plasma membrane provides structure to plant cells?", "Cell wall", deckId});
-        db.execSQL(insertCard, new String[]{"Where does photosynthesis take place inside plant cells?", "Chloroplast", deckId});
+        String insertCard = "INSERT INTO cards (prompt, answer, isKnown, deck_id) VALUES (?, ?, ?, ?);";
+        db.execSQL(insertCard, new String[]{"What organelle is known as the powerhouse of the cell?", "Mitochondria", "false", deckId});
+        db.execSQL(insertCard, new String[]{"Which organelle is responsible for synthesizing proteins?", "Ribosome", "false", deckId});
+        db.execSQL(insertCard, new String[]{"What organelle contains digestive enzymes to break down waste?", "Lysosome", "false", deckId});
+        db.execSQL(insertCard, new String[]{"Which organelle modifies, sorts, and packages proteins for secretion?", "Golgi apparatus", "false", deckId});
+        db.execSQL(insertCard, new String[]{"What rigid layer outside the plasma membrane provides structure to plant cells?", "Cell wall", "false", deckId});
+        db.execSQL(insertCard, new String[]{"Where does photosynthesis take place inside plant cells?", "Chloroplast", "false", deckId});
 
         db.execSQL("UPDATE users SET currSelectedDeckIndex = 1 WHERE username = ?", new String[]{"admin"});
     }

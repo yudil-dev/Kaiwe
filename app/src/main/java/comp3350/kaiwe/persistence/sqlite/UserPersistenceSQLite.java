@@ -4,6 +4,7 @@ import android.content.Context;
 import android.database.Cursor;
 
 import androidx.sqlite.db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
 
 import java.util.List;
 
@@ -11,6 +12,7 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPersistence {
@@ -21,11 +23,16 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
     final static String UPDATE_PASSWORD = "update users set password = ? where username = ?";
     final static String UPDATE_STREAK_QUERY = "update users set lastlogin = ?, streak = ? where username = ?";
 
-    final private DeckPersistenceSQLite getDecks;
+    final private IDeckPersistence getDecks;
 
-    public UserPersistenceSQLite(Context ctx) {
+    public UserPersistenceSQLite(Context ctx, IDeckPersistence deckPersistence) {
         super(ctx);
-        getDecks = new DeckPersistenceSQLite(ctx);
+        this.getDecks = deckPersistence;
+    }
+
+    public UserPersistenceSQLite(SupportSQLiteOpenHelper helper) {
+        super(helper);
+        getDecks = new DeckPersistenceSQLite(helper);
     }
 
     @Override
@@ -51,11 +58,11 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
                 result.addDeck(allDecks.get(i));
             }
 
-            int selctedDeckId = getLastSelectedDeckId(username);
+            int selectedDeckId = getLastSelectedDeckId(username);
 
             // Ensure the selected deck is that last deck selected
             for (Deck deck : allDecks) {
-                if (deck.getID() == selctedDeckId) {
+                if (deck.getID() == selectedDeckId) {
                     result.setLastSelectedDeck(deck);
                 }
             }

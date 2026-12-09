@@ -14,11 +14,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import comp3350.kaiwe.logic.pomodoro.IPomodoroTimerNotifier;
+import comp3350.kaiwe.logic.pomodoro.ITimerBuilder;
+import comp3350.kaiwe.logic.pomodoro.PomodoroTimerManager;
 import comp3350.kaiwe.objects.PomodoroTimer;
 import comp3350.kaiwe.objects.Timeable;
 import comp3350.kaiwe.objects.exceptions.InvalidPeriodLengthException;
 import comp3350.kaiwe.objects.exceptions.InvalidSessionNumberException;
-import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
 
 public class PomodoroTimerManagerTest {
 

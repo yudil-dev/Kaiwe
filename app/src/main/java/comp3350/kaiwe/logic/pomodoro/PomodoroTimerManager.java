@@ -1,9 +1,8 @@
-package comp3350.kaiwe.logic;
+package comp3350.kaiwe.logic.pomodoro;
 
 import java.util.concurrent.TimeUnit;
 
 import comp3350.kaiwe.objects.PomodoroTimer;
-import comp3350.kaiwe.presentation.IPomodoroTimerNotifier;
 
 /**
  * PomodoroTimerManager

@@ -18,13 +18,16 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
-import comp3350.kaiwe.logic.DeckPracticeManager;
-import comp3350.kaiwe.presentation.IDeckSelectorV2;
+import comp3350.kaiwe.logic.deck.DeckPracticeManager;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.presentation.ErrorMessageHelper;
+import comp3350.kaiwe.presentation.interfaces.IPracticeTabDeckSelector;
 import comp3350.kaiwe.presentation.controller.PracticeTabDeckSelector;
 import comp3350.kaiwe.utility.observer.Observer;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.logic.FlashCardReader;
+import comp3350.kaiwe.logic.deck.FlashCardReader;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
 
@@ -62,20 +65,12 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         appManager = (AppManager) requireContext().getApplicationContext();
 
         try {
-            deckPracticeManager = ((AppManager) requireContext().getApplicationContext()).getDeckPracticeManager();
+            deckPracticeManager = appManager.getSessionManager().getDeckPracticeManager();
             deckPracticeManager.registerObserver(this);
             flashcardReader = deckPracticeManager.getCurrFlashCardReader();
         } catch (UserNotLoggedInException e) {
             //If user somehow gets pasts the login screen and into the app, without logging in, app crashes
-
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Error")
-                    .setMessage("No User Logged In!")
-                    .setCancelable(false)
-                    .setPositiveButton("OK", (dialog, which) -> {
-                        throw new RuntimeException("No User Logged In!", e);
-                    })
-                    .show();
+            ErrorMessageHelper.displayError(requireContext(), "No User Logged In!");
         }
 
         //Bind the activity elements with xml elements
@@ -84,7 +79,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             String flashcardReaderName = flashcardReader.getDeckName() + " ▾";
             deckNameButton.setText(flashcardReaderName);
             deckNameButton.setOnClickListener(v -> {
-                IDeckSelectorV2 deckSelector = new PracticeTabDeckSelector(this.deckPracticeManager);
+                IPracticeTabDeckSelector deckSelector = new PracticeTabDeckSelector(this.deckPracticeManager);
                 deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager);});
         }
 
@@ -115,10 +110,10 @@ public class DeckDisplayFragment extends Fragment implements Observer {
      * updates the UI element displaying the user's current streak number
      */
     public void updateStreakDisplay() {
-        if (getView() != null && appManager != null && appManager.getUser() != null) {
+        if (getView() != null && appManager != null && appManager.getSessionManager().getUser() != null) {
             TextView streakTextView = getView().findViewById(R.id.streak_id);
             if (streakTextView != null) {
-                int streak = appManager.getUser().getStreak();
+                int streak = appManager.getSessionManager().getUser().getStreak();
                 streakTextView.setText(String.valueOf(streak));
             }
         }
@@ -212,6 +207,8 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         } catch (EmptyDeckException e) {
             String message = "There are no cards in the original deck.";
             Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+        } catch (EmptyPromptException | EmptyAnswerException e) {
+            Toast.makeText(requireContext(), "Error occurred while resetting the deck", Toast.LENGTH_SHORT).show();
         }
     }
 

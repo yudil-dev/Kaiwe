@@ -9,6 +9,7 @@ import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
 /**
  * In-memory stub implementation of {@link IDeckPersistence} providing sample seed data
@@ -17,24 +18,26 @@ import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 public class DeckPersistenceStub implements IDeckPersistence {
 
     Map<String, List<Deck>> stubDecks;
-    private static int nextID = 1;
+    private static int nextID = 2;
+    private IFlashCardPersistence flashCardPersistence;
 
     /**
      * Initializes the persistence stub and populates it with a default "Biology" deck.
      *
      */
-    public DeckPersistenceStub() {
-        Deck deck = new Deck(nextID++, "Biology");
-        FlashCardPersistenceStub flashCards= new FlashCardPersistenceStub();
-        flashCards.createDefaultCards(deck.getID());
+    public DeckPersistenceStub(IFlashCardPersistence flashCardPersistence) {
+        stubDecks = new HashMap<>();
+        this.flashCardPersistence = flashCardPersistence;
+        createDefaultDeck(flashCardPersistence);
+    }
 
-        List<FlashCard> cards = flashCards.getCardsFromDeck(deck.getID());
+    private void createDefaultDeck(IFlashCardPersistence flashCardPersistence) {
+        Deck deck = new Deck(1, "Biology");
+        this.stubDecks.put("admin", new ArrayList<>(){ { add(deck);}});
+        List<FlashCard> cards = flashCardPersistence.getCardsFromDeck(deck.getID());
         for(int i = 0; i < cards.size(); i++) {
             deck.addCard(cards.get(i));
         }
-
-        stubDecks = new HashMap<>();
-        stubDecks.put("admin", new ArrayList<>(){ { add(deck);}});
     }
 
     public List<Deck> getDecksForUser(String username) {
@@ -42,7 +45,6 @@ public class DeckPersistenceStub implements IDeckPersistence {
     }
 
     public int saveDeck(User currUser, Deck deck) {
-        System.out.println("Deck successfully saved!");
         deck.setID(nextID++);
         List<Deck> decks = stubDecks.get(currUser.getUsername());
         if (decks != null) {
@@ -53,9 +55,27 @@ public class DeckPersistenceStub implements IDeckPersistence {
 
     @Override
     public void updateDeck(Deck deck) {
+        for (List<Deck> decks : this.stubDecks.values()) {
+            for (Deck d : decks) {
+                if (d.getID() == deck.getID()) {
+                    decks.remove(d);
+                    decks.add(deck);
+                }
+            }
+        }
     }
 
     @Override
     public void deleteDeck(Deck deck) {
+        for (FlashCard fc : deck.getCards()) {
+            this.flashCardPersistence.deleteFlashCard(fc);
+        }
+        for (List<Deck> decks : this.stubDecks.values()) {
+            for (Deck d : decks) {
+                if (d.getID() == deck.getID()) {
+                    decks.remove(d);
+                }
+            }
+        }
     }
 }

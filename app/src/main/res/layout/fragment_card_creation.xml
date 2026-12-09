@@ -45,7 +45,7 @@
 
     <EditText
         android:id="@+id/editPrompt"
-        android:layout_width="172dp"
+        android:layout_width="275dp"
         android:layout_height="50dp"
         android:layout_marginStart="120dp"
         android:layout_marginTop="50dp"
@@ -55,6 +55,7 @@
         android:ems="10"
         android:fontFamily="@font/quicksand"
         android:hint="@string/hint_prompt"
+        android:maxLength="100"
         android:inputType="text"
         android:textAlignment="center"
         android:textColorHint="@color/primaryLight"
@@ -62,30 +63,28 @@
         android:textStyle="italic"
         app:layout_constraintBottom_toTopOf="@+id/editAnswer"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/taskName" />
 
     <EditText
         android:id="@+id/editAnswer"
-        android:layout_width="172dp"
+        android:layout_width="275dp"
         android:layout_height="50dp"
-        android:layout_marginStart="120dp"
         android:layout_marginTop="50dp"
-        android:layout_marginEnd="120dp"
         android:autofillHints=""
         android:ems="10"
         android:fontFamily="@font/quicksand"
         android:hint="@string/hint_answer"
+        android:maxLength="100"
         android:inputType="text"
         android:textAlignment="center"
         android:textAllCaps="false"
         android:textColorHint="@color/primaryLight"
         android:textColor="@color/white"
         android:textStyle="italic"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toStartOf="@id/taskName"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@id/editPrompt"
         app:layout_constraintTop_toBottomOf="@+id/editPrompt" />
 
     <ImageButton

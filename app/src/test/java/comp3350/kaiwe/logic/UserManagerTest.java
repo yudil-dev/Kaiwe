@@ -16,6 +16,7 @@ import comp3350.kaiwe.logic.exceptions.NullDeckException;
 import comp3350.kaiwe.logic.exceptions.PasswordMismatchException;
 import comp3350.kaiwe.logic.exceptions.PasswordsConfirmationDifferException;
 import comp3350.kaiwe.logic.exceptions.ReusedPasswordException;
+import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
@@ -113,5 +114,16 @@ public class UserManagerTest {
         manager.incrementStreak();
 
         assertEquals(3, user.getStreak());
+    }
+
+    @Test
+    @DisplayName("Ensure that if no deck has been selected, the first one is selected")
+    public void testUnsetSelectedDeck() {
+
+        Deck deck = new Deck(3, "MyName");
+        Deck deck2 = new Deck(4, "MyName2");
+        this.user.addDeck(deck);
+        this.user.addDeck(deck2);
+        assertEquals(deck, this.manager.getCurrSelectedDeck());
     }
 }

@@ -1,4 +1,4 @@
-package comp3350.kaiwe.logic;
+package comp3350.kaiwe.logic.user;
 
 import java.util.ArrayList;
 
@@ -94,9 +94,7 @@ public class UserManager {
         if (!oldPassword.equals(this.user.getPassword())) {
             throw new PasswordMismatchException();
         }
-        if (newPassword.trim().isEmpty()) {
-            throw new EmptyFieldsException();
-        }
+        AccountAttributeHelper.verifyAccountAttributeValidity(newPassword);
         if (!newPassword.equals(newPasswordConfirmation)) {
             throw new PasswordsConfirmationDifferException();
         }

@@ -14,13 +14,16 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import comp3350.kaiwe.logic.deck.DeckPracticeManager;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
+import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 import comp3350.kaiwe.utility.observer.Observer;
 
@@ -38,7 +41,7 @@ class DeckPracticeManagerTest {
         this.user.addDeck(this.mainDeck);
         this.user.setLastSelectedDeck(this.mainDeck);
         UserManager um = new UserManager(this.user, mock(IUserPersistence.class));
-        this.deckPracticeManager = new DeckPracticeManager(um);
+        this.deckPracticeManager = new DeckPracticeManager(um, mock(IFlashCardPersistence.class));
     }
 
     @Test
@@ -180,5 +183,19 @@ class DeckPracticeManagerTest {
         this.mainDeck.setName("Old deck renamed");
 
         assertEquals("Unfinished Tales", this.deckPracticeManager.getCurrFlashCardReader().getDeckName());
+    }
+
+    @Test
+    @DisplayName("testDeckWithCardsKnown ensures the proper flash card is selected is some cards are marked as known")
+    void testDeckWithCardsKnown() throws EmptyPromptException, EmptyAnswerException, DeckNotInUserException {
+        Deck newDeck = new Deck(40, "MyDeck");
+        FlashCard fc = new FlashCard("1", "2", 30);
+        FlashCard fc2 = new FlashCard("1", "2", 29);
+        newDeck.addCard(fc);
+        newDeck.addCard(fc2);
+        this.user.addDeck(newDeck);
+        fc.setKnown(true);
+        this.deckPracticeManager.selectNewDeck(1);
+        assertEquals(fc2, this.deckPracticeManager.getCurrFlashCardReader().getCurrentCard());
     }
 }

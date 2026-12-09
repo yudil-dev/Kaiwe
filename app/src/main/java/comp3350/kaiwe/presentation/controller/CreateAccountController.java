@@ -3,7 +3,7 @@ package comp3350.kaiwe.presentation.controller;
 import android.view.View;
 import android.widget.Button;
 
-import comp3350.kaiwe.logic.AccountManager;
+import comp3350.kaiwe.logic.user.AccountManager;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.UsernameInUseException;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
@@ -43,7 +43,7 @@ public class CreateAccountController {
                     createAccountFragment.showMessage("Username or password cannot be empty!");
                 } catch (EmptyPromptException | EmptyAnswerException e) {
                     // Empty cards should not be persisted; There's been a fatal error.
-                    throw new RuntimeException(e);
+                    createAccountFragment.showMessage("Unexpected error while making account.");
                 }
             }
         });

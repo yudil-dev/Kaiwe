@@ -1,12 +1,16 @@
-package comp3350.kaiwe.logic;
+package comp3350.kaiwe.logic.deck;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
+import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
+import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
+import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.utility.observer.Observable;
 import comp3350.kaiwe.utility.observer.Observer;
 
@@ -24,21 +28,23 @@ public class DeckPracticeManager implements Observer, Observable {
     private Deck originalDeck;
     private Deck currDeck;
     private List<Observer> observers;
+    private IFlashCardPersistence flashCardPersistence;
 
-    public DeckPracticeManager(UserManager userManager) {
+    public DeckPracticeManager(UserManager userManager, IFlashCardPersistence flashCardPersistence) {
         this.userManager = userManager;
         this.originalDeck = userManager.getCurrSelectedDeck();
+        this.originalDeck.registerObserver(this);
+
+        // Ensure valid deck is selected
         if (this.originalDeck == null && !userManager.getDecks().isEmpty()) {
             this.originalDeck = userManager.getDecks().get(0);
         }
 
-        if (this.originalDeck != null) {
-            this.currDeck = this.originalDeck.copy();
-            this.originalDeck.registerObserver(this);
-        } else {
-            this.currDeck = new Deck(-1, "No Deck");
-        }
+        this.currDeck = this.originalDeck.copy();
+        removeAllKnownCards();
+        this.originalDeck.registerObserver(this);
         this.observers = new ArrayList<>();
+        this.flashCardPersistence = flashCardPersistence;
     }
 
     public String getCurrPrompt() {
@@ -62,14 +68,32 @@ public class DeckPracticeManager implements Observer, Observable {
         return deckNames;
     }
 
-    public void resetDeck() throws EmptyDeckException {
+    /*
+    Sets up the curr deck to only display the cards not known
+     */
+    private void removeAllKnownCards() {
+        // Iterate over a copy of the card list to avoid concurrency issues
+        for (FlashCard fc : new ArrayList<>(this.currDeck.getCards())) {
+            if (fc.isKnown()) {
+                this.currDeck.removeCard(fc);
+            }
+        }
+    }
+
+    public void resetDeck() throws EmptyDeckException, EmptyPromptException, EmptyAnswerException {
 
         if (this.originalDeck.getCards().isEmpty()) {
             throw new EmptyDeckException();
         }
 
-        this.originalDeck.reset();
+        for (FlashCard fc : this.originalDeck.getCards()) {
+            if (fc.isKnown()) {
+                fc.setKnown(false);
+                this.flashCardPersistence.updateFlashCard(fc);
+            }
+        }
         this.currDeck = this.originalDeck.copy();
+        update();
     }
 
     /**
@@ -80,13 +104,12 @@ public class DeckPracticeManager implements Observer, Observable {
     public void selectNewDeck(int deckIndex) throws DeckNotInUserException {
         if (this.userManager.getDecks().get(deckIndex) != this.originalDeck) {
             this.originalDeck.unregisterObserver(this);
-            this.originalDeck.reset();
-
             this.originalDeck = this.userManager.getDecks().get(deckIndex);
 
             this.userManager.setCurrSelectedDeck(originalDeck);
             this.originalDeck.registerObserver(this);
             this.currDeck = this.originalDeck.copy();
+            removeAllKnownCards();
 
             notifyObservers();
         }
@@ -105,13 +128,15 @@ public class DeckPracticeManager implements Observer, Observable {
             this.originalDeck = selected;
             this.originalDeck.registerObserver(this);
             this.currDeck = this.originalDeck.copy();
+            removeAllKnownCards();
         }
     }
 
     // Update the current card to being known
-    public void currCardMarkedAsKnown() {
+    public void currCardMarkedAsKnown() throws EmptyPromptException, EmptyAnswerException {
         FlashCard currCard = getCurrFlashCardReader().getCurrentCard();
         currCard.setKnown(true);
+        this.flashCardPersistence.updateFlashCard(currCard);
         this.currDeck.removeCard(currCard);
         update();
     }

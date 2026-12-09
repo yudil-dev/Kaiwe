@@ -1,10 +1,10 @@
-package comp3350.kaiwe.presentation;
+package comp3350.kaiwe.presentation.interfaces;
 
 import android.content.Context;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
 import comp3350.kaiwe.objects.Deck;
-import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.logic.exceptions.UserDeckNotSelectedException;
 
 /**
  * IDeckSelector

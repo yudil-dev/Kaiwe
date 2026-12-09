@@ -1,5 +1,6 @@
-package comp3350.kaiwe.logic;
+package comp3350.kaiwe.logic.user;
 
+import comp3350.kaiwe.logic.StreakTracker;
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
 import comp3350.kaiwe.objects.User;
@@ -35,10 +36,8 @@ public class LoginManager {
             InvalidCredentialsException, EmptyFieldsException, EmptyPromptException, EmptyAnswerException {
 
         // Validate user information
-        if (username == null || username.trim().isEmpty() ||
-                password == null || password.trim().isEmpty()) {
-            throw new EmptyFieldsException();
-        }
+        AccountAttributeHelper.verifyAccountAttributeValidity(username);
+        AccountAttributeHelper.verifyAccountAttributeValidity(password);
 
         User foundUser = persistence.getOneUser(username.trim().toLowerCase());
 

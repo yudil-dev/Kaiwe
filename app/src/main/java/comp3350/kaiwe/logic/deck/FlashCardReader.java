@@ -1,9 +1,11 @@
-package comp3350.kaiwe.logic;
+package comp3350.kaiwe.logic.deck;
 
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
+
+import java.util.List;
 
 public class FlashCardReader {
     private Deck deck;
@@ -62,6 +64,15 @@ public class FlashCardReader {
 
     public FlashCard getCurrentCard() {
         return this.deck.getCurrCard();
+    }
+
+    public List<FlashCard> getCards() {
+        return this.deck.getCards();
+    }
+
+    /** @return the position of the card in the deck, or -1 if it isn't in the deck */
+    public int getCardIndex(FlashCard card) {
+        return this.deck.getCards().indexOf(card);
     }
 
     public Deck getDeck() {

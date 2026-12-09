@@ -4,7 +4,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.presentation.ITimerAlertDisplay;
+import comp3350.kaiwe.presentation.interfaces.ITimerAlertDisplay;
 
 /**
  * PomodoroNotificationDisplay
