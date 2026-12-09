@@ -21,7 +21,6 @@ import comp3350.kaiwe.presentation.controller.LoginController;
  */
 public class LoginFragment extends Fragment {
 
-    private LoginController loginController;
     private Button buttonLogin;
     private Button buttonCreateAccount;
     private AppManager appManager;
@@ -43,7 +42,7 @@ public class LoginFragment extends Fragment {
         this.buttonCreateAccount = view.findViewById(R.id.buttonCreateAccount);
         this.editTextUsername = view.findViewById(R.id.editTextUsername);
         this.editTextPassword = view.findViewById(R.id.editTextPassword);
-        this.loginController = new LoginController(appManager.getLoginManager(), this);
+        new LoginController(appManager.getLoginManager(), this);
     }
 
     public Button getButtonCreateAccount() {

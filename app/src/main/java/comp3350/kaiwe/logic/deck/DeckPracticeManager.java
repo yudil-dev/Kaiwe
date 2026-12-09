@@ -8,8 +8,6 @@ import comp3350.kaiwe.logic.exceptions.EmptyDeckException;
 import comp3350.kaiwe.logic.user.UserManager;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 import comp3350.kaiwe.utility.observer.Observable;
 import comp3350.kaiwe.utility.observer.Observer;
@@ -80,7 +78,7 @@ public class DeckPracticeManager implements Observer, Observable {
         }
     }
 
-    public void resetDeck() throws EmptyDeckException, EmptyPromptException, EmptyAnswerException {
+    public void resetDeck() throws EmptyDeckException {
 
         if (this.originalDeck.getCards().isEmpty()) {
             throw new EmptyDeckException();
@@ -133,7 +131,7 @@ public class DeckPracticeManager implements Observer, Observable {
     }
 
     // Update the current card to being known
-    public void currCardMarkedAsKnown() throws EmptyPromptException, EmptyAnswerException {
+    public void currCardMarkedAsKnown() {
         FlashCard currCard = getCurrFlashCardReader().getCurrentCard();
         currCard.setKnown(true);
         this.flashCardPersistence.updateFlashCard(currCard);

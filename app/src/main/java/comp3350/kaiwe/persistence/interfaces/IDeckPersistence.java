@@ -4,8 +4,6 @@ import java.util.List;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
 public interface IDeckPersistence {
 
@@ -14,10 +12,8 @@ public interface IDeckPersistence {
      *
      * @param username name of the user to retrieve cards from
      * @return list of all decks that belong to the specified user
-     * @throws EmptyPromptException if a returned deck has any cards with an empty prompt.
-     * @throws EmptyAnswerException if a returned deck has any cards with an empty answer.
      */
-    List<Deck> getDecksForUser(String username) throws EmptyPromptException, EmptyAnswerException;
+    List<Deck> getDecksForUser(String username);
 
     /**
      * Adds one deck into a database.

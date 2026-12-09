@@ -76,7 +76,7 @@ public class FlashCardWriterTest {
 
     @Test
     @DisplayName("Editing a card in a deck succeeds with valid inputs.")
-    public void testRemoveCard() throws EmptyAnswerException, EmptyPromptException {
+    public void testRemoveCard() {
         FlashCard card =  this.deck.getCards().get(0);
 
         assertTrue(this.deck.getCards().contains(card));

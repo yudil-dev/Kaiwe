@@ -34,9 +34,9 @@ public class User {
         this.password = to;
     }
 
-    public void setUsername(String to) {
-        this.username = to;
-    }
+//    public void setUsername(String to) {
+//        this.username = to;
+//    }
 
     @Override
     public boolean equals(Object other) {
@@ -79,7 +79,6 @@ public class User {
     }
 
     public boolean containsDeck(Deck d) {
-        boolean c = decks.contains(d);
         return decks.contains(d);
     }
 

@@ -15,7 +15,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import java.util.ArrayList;
 
-import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.logic.deck.DeckPracticeManager;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
@@ -37,7 +36,7 @@ public class PracticeTabDeckSelector implements IPracticeTabDeckSelector {
 
     // Display the select deck screen and set up listeners
     @Override
-    public void showDeckSelectorBottomSheet(Context context, AppManager appManager) {
+    public void showDeckSelectorBottomSheet(Context context) {
         BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(context);
         View sheetView = LayoutInflater.from(context).inflate(R.layout.dialog_deck_selector, null);
         bottomSheetDialog.setContentView(sheetView);

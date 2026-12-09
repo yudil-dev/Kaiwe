@@ -20,7 +20,6 @@ import comp3350.kaiwe.presentation.controller.CreateAccountController;
  */
 public class CreateAccountFragment extends Fragment {
 
-    private CreateAccountController createAccountController;
     private Button buttonLogin;
     private Button buttonCreateAccount;
     private AppManager appManager;
@@ -43,7 +42,7 @@ public class CreateAccountFragment extends Fragment {
         this.editTextUsername = view.findViewById(R.id.editTextUsername2);
         this.editTextPassword = view.findViewById(R.id.editTextPassword2);
 
-        this.createAccountController = new CreateAccountController(appManager.getAccountManager(), this);
+        new CreateAccountController(appManager.getAccountManager(), this);
     }
 
     public Button getButtonLogin() {
