@@ -49,17 +49,23 @@ public class DeckWriter {
     }
 
     /**
-     * Deletes a deck from the user and the database.
+     * Deletes a deck from the user and the database. If it was the user's last selected deck,
+     * the selection moves to a remaining deck; otherwise the selection is left alone.
      * @param deck Deck to delete.
      */
     public void deleteDeck(Deck deck) {
-        Deck updatedSelectedDeck = user.getDecks().iterator().next();
-        user.setLastSelectedDeck(updatedSelectedDeck);
-        userPersistence.updateSelectedDeck(updatedSelectedDeck.getID(), user.getUsername());
-        persistence.deleteDeck(deck);
         user.removeDeck(deck);
+
         if (deck.equals(user.getLastSelectedDeck())) {
-            user.setLastSelectedDeck(user.getDecks().isEmpty() ? null : user.getDecks().iterator().next());
+            Deck replacement = user.getDecks().isEmpty() ? null : user.getDecks().iterator().next();
+            user.setLastSelectedDeck(replacement);
+            if (replacement != null) {
+                // Save the new selection before the old deck's row goes away, so the
+                // stored selection never points at a deleted deck
+                userPersistence.updateSelectedDeck(replacement.getID(), user.getUsername());
+            }
         }
+
+        persistence.deleteDeck(deck);
     }
 }
