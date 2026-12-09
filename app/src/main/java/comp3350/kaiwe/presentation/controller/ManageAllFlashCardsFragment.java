@@ -71,7 +71,7 @@ public class ManageAllFlashCardsFragment extends Fragment {
             deckTitleButton.setText(flashCardReader.getDeckName() + " ▾");
             deckTitleButton.setOnClickListener(v -> {
                 IDeckSelector deckSelector = new DeckSelector(deckWriter);
-                deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
+                deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, () -> {
                     refreshSelectedDeck();
                 });
             });
