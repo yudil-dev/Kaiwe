@@ -97,12 +97,12 @@ public class UserAccountIntegrationTest {
     }
 
     @Test(expected = InvalidCredentialsException.class)
-    public void testInvalidLoginThrowsException() throws InvalidCredentialsException, EmptyPromptException, EmptyFieldsException, EmptyAnswerException {
+    public void testInvalidLoginThrowsException() throws InvalidCredentialsException, EmptyFieldsException {
         loginManager.loginUser("nonexistent_user", "wrongpass");
     }
 
     @Test
-    public void testUserManagerDeckIntegration() throws InvalidCredentialsException, EmptyPromptException, EmptyFieldsException, EmptyAnswerException, NullDeckException, DeckNotInUserException {
+    public void testUserManagerDeckIntegration() throws InvalidCredentialsException, EmptyFieldsException, NullDeckException, DeckNotInUserException {
         loginManager.loginUser("admin", "admin");
         User admin = loginManager.getUser();
 
@@ -123,7 +123,7 @@ public class UserAccountIntegrationTest {
     }
 
     @Test
-    public void testUserStreaks() throws EmptyPromptException, EmptyAnswerException {
+    public void testUserStreaks() {
         User u = this.userPersistence.getOneUser("admin");
         UserManager um = new UserManager(u, this.userPersistence);
 

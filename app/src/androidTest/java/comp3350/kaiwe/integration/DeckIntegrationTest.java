@@ -53,7 +53,7 @@ public class DeckIntegrationTest {
     private SupportSQLiteOpenHelper helper;
 
     @Before
-    public void setUp() throws Exception {
+    public void setUp() {
         Context context = ApplicationProvider.getApplicationContext();
 
         helper = PersistenceSQLite.createHelper(context, true);
@@ -136,7 +136,7 @@ public class DeckIntegrationTest {
     }
 
     @Test
-    public void testDeckWriter() throws EmptyPromptException, EmptyAnswerException, EmptyDeckNameException {
+    public void testDeckWriter() throws EmptyDeckNameException {
         DeckWriter deckWriter = new DeckWriter(userPersistence.getOneUser("admin"), deckPersistence, userPersistence);
         deckWriter.addDeck("MyCoolDeck");
 

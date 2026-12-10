@@ -15,8 +15,6 @@ import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.InvalidCredentialsException;
 import comp3350.kaiwe.logic.user.LoginManager;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
 public class LoginManagerTest {
@@ -32,7 +30,7 @@ public class LoginManagerTest {
 
     @Test
     @DisplayName("Login a Valid User")
-    public void validUserLoginTest() throws EmptyPromptException, EmptyAnswerException, InvalidCredentialsException, EmptyFieldsException {
+    public void validUserLoginTest() throws InvalidCredentialsException, EmptyFieldsException {
 
         //Arrange
         User expectedUser = new User("default", "default");
@@ -47,7 +45,7 @@ public class LoginManagerTest {
 
     @Test
     @DisplayName("Non-Existent User Login Test ")
-    public void nonExistentUserLoginTest() throws EmptyPromptException, EmptyAnswerException {
+    public void nonExistentUserLoginTest() {
         //Arrange
         String nonExistentUsername = "aaaa";
         String nonExistentUserPassword = "aaaa";
@@ -63,7 +61,7 @@ public class LoginManagerTest {
 
     @Test
     @DisplayName("Invalid Credentials Login Test")
-    public void invalidCredentialsLoginTest() throws EmptyPromptException, EmptyAnswerException {
+    public void invalidCredentialsLoginTest() {
         //Arrange
         User expectedUser = new User("default", "default");
         when(mockPersistence.getOneUser("default")).thenReturn(expectedUser);
@@ -89,7 +87,7 @@ public class LoginManagerTest {
 
     @Test
     @DisplayName("Ensures no user is returned after it's account has been logged out")
-    public void testLogout() throws InvalidCredentialsException, EmptyPromptException, EmptyFieldsException, EmptyAnswerException {
+    public void testLogout() throws InvalidCredentialsException, EmptyFieldsException {
 
         User expectedUser = new User("default", "default");
         when(mockPersistence.getOneUser("default")).thenReturn(expectedUser);

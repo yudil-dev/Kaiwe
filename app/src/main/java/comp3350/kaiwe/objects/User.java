@@ -34,10 +34,6 @@ public class User {
         this.password = to;
     }
 
-//    public void setUsername(String to) {
-//        this.username = to;
-//    }
-
     @Override
     public boolean equals(Object other) {
         boolean isEqual = false;

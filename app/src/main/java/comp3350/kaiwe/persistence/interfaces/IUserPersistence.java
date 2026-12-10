@@ -1,8 +1,6 @@
 package comp3350.kaiwe.persistence.interfaces;
 
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 
 public interface IUserPersistence {
 
@@ -11,10 +9,8 @@ public interface IUserPersistence {
      *
      * @param username name of the user to retrieve.
      * @return Specified user stored in the database.
-     * @throws EmptyPromptException If the user has any cards with an empty prompt.
-     * @throws EmptyAnswerException If the user has any cards with an empty answer.
      */
-    User getOneUser(String username) throws EmptyPromptException, EmptyAnswerException;
+    User getOneUser(String username);
 
     /**
      * Adds one User into the database.
