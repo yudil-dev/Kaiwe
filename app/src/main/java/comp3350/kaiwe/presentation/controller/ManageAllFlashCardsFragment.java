@@ -68,9 +68,10 @@ public class ManageAllFlashCardsFragment extends Fragment {
             ErrorMessageHelper.displayError(requireContext(), "No Deck has been selected!");
         }
 
-        deckTitleButton = view.findViewById(R.id.textView2);
+        deckTitleButton = view.findViewById(R.id.deckTitlePlaceholder);
         if (deckTitleButton != null && flashCardReader != null) {
-            deckTitleButton.setText(flashCardReader.getDeckName() + " ▾");
+            String deckName = flashCardReader.getDeckName() + " ▾";
+            deckTitleButton.setText(deckName);
             deckTitleButton.setOnClickListener(v -> {
                 IDeckCreator deckCreator = new DeckCreator();
                 IDeckSelector deckSelector = new DeckSelector(deckWriter, deckCreator);

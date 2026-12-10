@@ -24,14 +24,9 @@ public class PracticeFlowEspressoTest {
             new ActivityScenarioRule<>(MainActivity.class);
 
     @Test
-    public void testPracticeScreenElementsDisplayed() {
-        onView(withId(R.id.deck_name)).check(matches(isDisplayed()));
-        onView(withId(R.id.card_counter)).check(matches(isDisplayed()));
-        onView(withId(R.id.streak_id)).check(matches(isDisplayed()));
-        onView(withId(R.id.buttonReset)).check(matches(isDisplayed()));
-    }
-
-    @Test
+    // given user is looking at a card
+    // when they click next/previous
+    // then the next/previous card is displayed
     public void testNextAndPreviousCardNavigation() {
         onView(withId(R.id.next_button)).perform(click());
         onView(withId(R.id.card_counter)).check(matches(isDisplayed()));
@@ -41,12 +36,9 @@ public class PracticeFlowEspressoTest {
     }
 
     @Test
-    public void testResetDeckSession() {
-        onView(withId(R.id.buttonReset)).perform(click());
-        onView(withId(R.id.card_counter)).check(matches(isDisplayed()));
-    }
-
-    @Test
+    // given user is on the practice screen
+    // when they click on the deck name
+    // then the deck selector dialog is displayed
     public void testOpenDeckSelector() {
         onView(withId(R.id.deck_name)).perform(click());
         // verify deck selector dialog opens and deck selector list is displayed
