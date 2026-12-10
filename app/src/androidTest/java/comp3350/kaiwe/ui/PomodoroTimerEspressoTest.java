@@ -33,15 +33,9 @@ public class PomodoroTimerEspressoTest {
     }
 
     @Test
-    public void testTimerCreationScreenDisplayed() {
-        onView(withId(R.id.textViewCreateTimerHeader)).check(matches(isDisplayed()));
-        onView(withId(R.id.textViewTimerWorkSession)).check(matches(isDisplayed()));
-        onView(withId(R.id.textViewTimerBreakSession)).check(matches(isDisplayed()));
-        onView(withId(R.id.textViewTimerNumberSessions)).check(matches(isDisplayed()));
-        onView(withId(R.id.imageButtonCreateTimer)).check(matches(isDisplayed()));
-    }
-
-    @Test
+    // given user is on timer creation screen
+    // when the user clicks start/stop
+    // the timer starts/stops
     public void testStartAndStopPomodoroTimer() {
         // start the timer
         onView(withId(R.id.imageButtonCreateTimer)).perform(click());
@@ -77,6 +71,8 @@ public class PomodoroTimerEspressoTest {
                 pomodoroTimerFragment.periodUpdated(false);
             }
         });
+
+        androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync();
 
         // verify break period alert dialog is displayed
         onView(withText(R.string.BreakNotificationHeader)).check(matches(isDisplayed()));

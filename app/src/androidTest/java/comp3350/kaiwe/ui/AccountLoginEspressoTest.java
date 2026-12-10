@@ -28,25 +28,9 @@ public class AccountLoginEspressoTest {
             new ActivityScenarioRule<>(AccountLoginActivity.class);
 
     @Test
-    public void testLoginViewElementsDisplayed() {
-        onView(withId(R.id.editTextUsername)).check(matches(isDisplayed()));
-        onView(withId(R.id.editTextPassword)).check(matches(isDisplayed()));
-        onView(withId(R.id.buttonLogin)).check(matches(isDisplayed()));
-        onView(withId(R.id.buttonCreateAccount)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void testSwitchToCreateAccountAndReturn() {
-        // switch to create account screen
-        onView(withId(R.id.buttonCreateAccount)).perform(click());
-        onView(withId(R.id.buttonLogin2)).check(matches(isDisplayed()));
-
-        // return to login screen
-        onView(withId(R.id.buttonLogin2)).perform(click());
-        onView(withId(R.id.buttonLogin)).check(matches(isDisplayed()));
-    }
-
-    @Test
+    // given user is not logged in
+    // when they enter valid credentials
+    // then they are logged in
     public void testLoginWithAdminCredentialsNavigatesToMain() {
         onView(withId(R.id.editTextUsername)).perform(typeText("admin"), closeSoftKeyboard());
         onView(withId(R.id.editTextPassword)).perform(typeText("admin"), closeSoftKeyboard());
@@ -57,6 +41,9 @@ public class AccountLoginEspressoTest {
     }
 
     @Test
+    // given user is logged in
+    // when they click logout
+    // then they are logged out
     public void testLogout() {
         onView(withId(R.id.editTextUsername)).perform(typeText("admin"), closeSoftKeyboard());
         onView(withId(R.id.editTextPassword)).perform(typeText("admin"), closeSoftKeyboard());

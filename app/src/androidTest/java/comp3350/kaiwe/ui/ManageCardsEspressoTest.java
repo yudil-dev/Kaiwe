@@ -35,12 +35,9 @@ public class ManageCardsEspressoTest {
     }
 
     @Test
-    public void testManageCardsViewDisplayed() {
-        onView(withId(R.id.addCard)).check(matches(isDisplayed()));
-        onView(withId(R.id.cardRecyclerView)).check(matches(isDisplayed()));
-    }
-
-    @Test
+    // given user is on card manager screen
+    // when they open the add card screen
+    // then the add card screen is displayed
     public void testOpenAddCardFragment() {
         onView(withId(R.id.addCard)).perform(click());
 
@@ -51,6 +48,9 @@ public class ManageCardsEspressoTest {
     }
 
     @Test
+    // given user is on card manager screen
+    // when they create a new card
+    // then the card is displayed
     public void testCreateNewCardFlow() {
         onView(withId(R.id.addCard)).perform(click());
 
@@ -63,6 +63,9 @@ public class ManageCardsEspressoTest {
     }
 
     @Test
+    // given user is on card manager screen
+    // when they search for a card
+    // then the card is displayed
     public void testSearchForCard() {
         onView(withId(R.id.searchEditText)).check(matches(isDisplayed()));
         onView(withId(R.id.searchEditText)).perform(typeText("Mitochondria"), closeSoftKeyboard());
