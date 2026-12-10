@@ -69,6 +69,7 @@ public class ModifyFlashCardFragment extends Fragment {
         // get fields
         Button button = view.findViewById(R.id.addCardButton);
         ImageButton delete = view.findViewById(R.id.deleteButton);
+        ImageButton backButton = view.findViewById(R.id.backButton);
         EditText editPrompt = view.findViewById(R.id.editPrompt);
         EditText editAnswer = view.findViewById(R.id.editAnswer);
         TextView taskName = view.findViewById(R.id.taskName);
@@ -79,6 +80,7 @@ public class ModifyFlashCardFragment extends Fragment {
         // set button actions
         setUpSaveAction(button, editPrompt, editAnswer);
         setUpDeleteAction(delete, editPrompt, editAnswer);
+        setUpBackButton(backButton);
     }
 
     public void setExistingOrNew(TextView taskName, EditText editPrompt, EditText editAnswer, Button button, ImageButton delete) {
@@ -166,5 +168,15 @@ public class ModifyFlashCardFragment extends Fragment {
 
     private void showWarning(String message) {
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+    }
+
+    private void setUpBackButton(ImageButton backButton) {
+        if (backButton != null) {
+            backButton.setOnClickListener(it -> {
+                if (getParentFragmentManager().getBackStackEntryCount() > 0) {
+                    getParentFragmentManager().popBackStack();
+                }
+            });
+        }
     }
 }
