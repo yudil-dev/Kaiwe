@@ -9,10 +9,12 @@ import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
+import org.junit.runner.RunWith;
 
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.presentation.model.MainActivity;
@@ -57,6 +59,13 @@ public class ManageCardsEspressoTest {
         onView(withId(R.id.addCardButton)).perform(click());
 
         // verify returning to card manager list
+        onView(withId(R.id.cardRecyclerView)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void testSearchForCard() {
+        onView(withId(R.id.searchEditText)).check(matches(isDisplayed()));
+        onView(withId(R.id.searchEditText)).perform(typeText("Mitochondria"), closeSoftKeyboard());
         onView(withId(R.id.cardRecyclerView)).check(matches(isDisplayed()));
     }
 }

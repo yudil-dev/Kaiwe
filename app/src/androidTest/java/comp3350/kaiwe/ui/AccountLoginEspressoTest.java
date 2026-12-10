@@ -9,9 +9,11 @@ import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import org.junit.Rule;
 import org.junit.Test;
+import org.junit.runner.RunWith;
 
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.presentation.model.AccountLoginActivity;
@@ -52,5 +54,19 @@ public class AccountLoginEspressoTest {
 
         // (main bottom nav bar displayed)
         onView(withId(R.id.main_navigation_bar)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void testLogout() {
+        onView(withId(R.id.editTextUsername)).perform(typeText("admin"), closeSoftKeyboard());
+        onView(withId(R.id.editTextPassword)).perform(typeText("admin"), closeSoftKeyboard());
+        onView(withId(R.id.buttonLogin)).perform(click());
+
+        onView(withId(R.id.nav_account_management)).perform(click());
+
+        onView(withId(R.id.buttonLogout)).perform(click());
+
+        // verify returning to login screen
+        onView(withId(R.id.buttonLogin)).check(matches(isDisplayed()));
     }
 }
