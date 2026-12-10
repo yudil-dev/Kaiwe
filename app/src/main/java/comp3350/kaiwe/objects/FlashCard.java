@@ -10,7 +10,7 @@ public class FlashCard {
     private String prompt;
     private String answer;
     private boolean isKnown;
-    private final int id;
+    private int id;
 
     /**
      * Creating a Flash Card Instance
@@ -41,17 +41,8 @@ public class FlashCard {
         return id;
     }
 
-    public void setPrompt(String prompt) throws EmptyPromptException {
-        if (prompt.isEmpty()){
-            throw new EmptyPromptException();
-        }
-        this.prompt = prompt;
-    }
-    public void setAnswer(String answer) throws EmptyAnswerException{
-        if(answer.isEmpty()){
-            throw new EmptyAnswerException();
-        }
-        this.answer = answer;
+    public void setID(int id) {
+        this.id = id;
     }
 
     public boolean isKnown() {

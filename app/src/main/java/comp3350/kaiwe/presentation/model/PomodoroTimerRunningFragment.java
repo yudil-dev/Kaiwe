@@ -3,6 +3,7 @@ package comp3350.kaiwe.presentation.model;
 import static android.view.View.INVISIBLE;
 import static android.view.View.VISIBLE;
 
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
@@ -15,7 +16,7 @@ import androidx.fragment.app.Fragment;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
-import comp3350.kaiwe.presentation.ITimerAlertDisplay;
+import comp3350.kaiwe.presentation.interfaces.ITimerAlertDisplay;
 import comp3350.kaiwe.presentation.controller.PomodoroTimerRunningController;
 
 /**
@@ -30,8 +31,7 @@ public class PomodoroTimerRunningFragment extends Fragment {
     private ImageButton imageButtonPomodoroPause;
     private TextView textViewPomodoroCountDown;
     private TextView textViewPomodoroHeader;
-    private ConstraintLayout running_timer_main_background;
-
+    private ConstraintLayout runningTimerMainBackground;
     private PomodoroTimerRunningController pomodoroTimerRunningController;
 
     public PomodoroTimerRunningFragment() {
@@ -48,7 +48,7 @@ public class PomodoroTimerRunningFragment extends Fragment {
         this.imageButtonPomodoroPause = view.findViewById(R.id.imageButtonPomodoroPause);
         this.textViewPomodoroCountDown = view.findViewById(R.id.textViewPomodoroCountDown);
         this.textViewPomodoroHeader = view.findViewById(R.id.textViewPomodoroHeader);
-        this.running_timer_main_background = view.findViewById(R.id.running_timer_main);
+        this.runningTimerMainBackground = view.findViewById(R.id.running_timer_main);
 
         ITimerAlertDisplay timerAlertDisplay = new PomodoroAlertDisplay(requireActivity());
         this.pomodoroTimerRunningController = new PomodoroTimerRunningController(
@@ -108,16 +108,31 @@ public class PomodoroTimerRunningFragment extends Fragment {
      * @param workPeriod a boolean indicating the state of the session
      */
     public void updatePeriod(boolean workPeriod) {
-        TextView pomodoroHeader = this.textViewPomodoroHeader;
 
+        int headTextRef;
+        int textColour;
+        int bgColour;
+        int itemColour;
         if (workPeriod) {
-            pomodoroHeader.setText(R.string.PomodoroWorkHeader);
-            this.running_timer_main_background.setBackgroundColor(getResources().getColor(R.color.mainBackground, null));
+            headTextRef = R.string.PomodoroWorkHeader;
+            textColour = getResources().getColor(R.color.primaryLight, null);
+            bgColour = getResources().getColor(R.color.primaryMain, null);
+            itemColour = getResources().getColor(R.color.primaryDark, null);
         }
         else {
-            this.running_timer_main_background.setBackgroundColor(getResources().getColor(R.color.breakPeriod, null));
-            pomodoroHeader.setText(R.string.PomodoroBreakHeader);
+            headTextRef = R.string.PomodoroBreakHeader;
+            this.textViewPomodoroHeader.setText(R.string.PomodoroBreakHeader);
+            textColour = getResources().getColor(R.color.secondaryLight, null);
+            bgColour = getResources().getColor(R.color.secondaryMain, null);
+            itemColour = getResources().getColor(R.color.secondaryDark, null);
         }
+        this.textViewPomodoroHeader.setText(headTextRef);
+        this.textViewPomodoroHeader.setTextColor(textColour);
+        this.textViewPomodoroCountDown.setTextColor(textColour);
+        this.runningTimerMainBackground.setBackgroundColor(bgColour);
+        this.imageButtonPomodoroStart.setImageTintList(ColorStateList.valueOf(itemColour));
+        this.imageButtonPomodoroStop.setImageTintList(ColorStateList.valueOf(itemColour));
+        this.imageButtonPomodoroPause.setImageTintList(ColorStateList.valueOf(itemColour));
     }
 
     // Updates the button states to show an active timer

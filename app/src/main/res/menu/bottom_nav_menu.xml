@@ -14,4 +14,9 @@
         android:id="@+id/nav_pomodoro_timer"
         android:icon="@drawable/outline_alarm_24"
         android:title="@string/NavBarPomodoro" />
+
+    <item
+        android:id="@+id/nav_account_management"
+        android:icon="@drawable/baseline_account_circle_24"
+        android:title="@string/account_text" />
 </menu>

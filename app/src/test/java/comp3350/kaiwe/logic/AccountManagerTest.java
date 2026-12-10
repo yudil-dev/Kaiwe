@@ -2,10 +2,8 @@ package comp3350.kaiwe.logic;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 import static org.mockito.Mockito.mock;
 
@@ -14,6 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import comp3350.kaiwe.logic.exceptions.EmptyFieldsException;
 import comp3350.kaiwe.logic.exceptions.UsernameInUseException;
+import comp3350.kaiwe.logic.user.AccountManager;
 import comp3350.kaiwe.objects.User;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;

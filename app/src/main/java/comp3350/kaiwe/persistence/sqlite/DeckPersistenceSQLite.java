@@ -4,6 +4,7 @@ import android.content.Context;
 import android.database.Cursor;
 
 import androidx.sqlite.db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,23 +12,35 @@ import java.util.List;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
+import comp3350.kaiwe.persistence.interfaces.IFlashCardPersistence;
 
 public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPersistence {
     final static String READ_QUERY = "select * from decks where owner=?";
     final static String ADD_QUERY = "insert into decks(name, owner) values (?, ?) returning id";
+    final static String UPDATE_QUERY =
+            "UPDATE decks SET name=? WHERE id=?";
 
-    final private FlashCardPersistenceSQLite getCards;
+    final static String DELETE_QUERY =
+            "DELETE FROM decks WHERE id=?";
 
-    public DeckPersistenceSQLite(Context ctx) {
+    final static String DELETE_CARDS_QUERY =
+            "DELETE FROM cards WHERE deck_id=?";
+
+    final private IFlashCardPersistence getCards;
+
+    public DeckPersistenceSQLite(Context ctx, IFlashCardPersistence flashCardPersistence) {
         super(ctx);
-        getCards = new FlashCardPersistenceSQLite(ctx);
+        this.getCards = flashCardPersistence;
+    }
+
+    public DeckPersistenceSQLite(SupportSQLiteOpenHelper helper) {
+        super(helper);
+        getCards = new FlashCardPersistenceSQLite(helper);
     }
 
     @Override
-    public List<Deck> getDecksForUser(String username) throws EmptyPromptException, EmptyAnswerException {
+    public List<Deck> getDecksForUser(String username) {
         SupportSQLiteDatabase db = getReadableDatabase();
         String[] parameters = {username};
         Cursor cursor = db.query(READ_QUERY, parameters);
@@ -47,6 +60,8 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
             result.add(curr);
         }
 
+        cursor.close();
+
         return result;
     }
 
@@ -60,5 +75,31 @@ public class DeckPersistenceSQLite extends PersistenceSQLite implements IDeckPer
         // Ensures there are no ID "Collisions" with live DMO objects.
         deck.setID(exec(ADD_QUERY, parameters));
         return deck.getID();
+    }
+
+    @Override
+    public void updateDeck(Deck deck) {
+        SupportSQLiteDatabase db = getWritableDatabase();
+
+        String[] parameters = {
+                deck.getName(),
+                String.valueOf(deck.getID())
+        };
+
+        db.execSQL(UPDATE_QUERY, parameters);
+    }
+
+    @Override
+    public void deleteDeck(Deck deck) {
+        SupportSQLiteDatabase db = getWritableDatabase();
+
+        String[] parameters = {
+                String.valueOf(deck.getID())
+        };
+
+        // Don't leave orphaned cards behind
+        // (SQLite foreign keys aren't enforced here, so don't rely on ON DELETE CASCADE)
+        db.execSQL(DELETE_CARDS_QUERY, parameters);
+        db.execSQL(DELETE_QUERY, parameters);
     }
 }

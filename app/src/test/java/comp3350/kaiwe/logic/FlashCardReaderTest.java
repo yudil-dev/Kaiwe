@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import comp3350.kaiwe.logic.deck.FlashCardReader;
 import comp3350.kaiwe.logic.exceptions.DeckIndexOutOfBoundsException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.FlashCard;
@@ -107,5 +108,14 @@ public class FlashCardReaderTest {
         assertEquals(2, reader.getCurrCardIndex());
 
         assertEquals(3, reader.getTotalCardCount());
+    }
+
+    @Test
+    @DisplayName("testGetCard ensures that the deck reader returns the correct card at the expected index")
+    void testGetCard() {
+
+        assertEquals(first, reader.getCard(0));
+        assertEquals(second, reader.getCard(1));
+        assertEquals(third, reader.getCard(2));
     }
 }

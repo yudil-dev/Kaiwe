@@ -1,10 +1,42 @@
 # Kà ìwé
-A flash card based study app that creates and supports healthy study habits for students.
 
-## Vision Statement
+## Overview
+A flashcard-based study app that creates and supports healthy study habits for students. Users create an account, organize their material into decks of flashcards, and practice each deck in the Practice tab. A daily study streak keeps them coming back, and a built-in Pomodoro timer encourages focused sessions with regular breaks.
 
-**Kà ìwé** is a study app for all students which enforces sustainable and effective studying techniques. The phrase Kà ìwé comes from the Yoruba language, literally meaning "read the book". Students are actively working against apps on their smartphones competing for as much of their attention as possible. We aim to harness the power and convenience of technology to help students succeed in their academics. Developing good study habits can be fun and engaging, and will have lasting benefits for the rest of the student's lives.
+### Website - https://kawei.dextersig.ca
 
-Kà ìwé is designed from the ground up to enforce effective, sustainable studying techniques. Students apply active recall principles by creating, iterating, and reviewing flash cards. App usage is regulated with a [Pomodoro](https://en.wikipedia.org/wiki/Pomodoro_Technique) timer that prevents students from studying during break intervals. Encouraging shorter bursts of studying over a longer period of time discourages procrastination and burn-out, and improves focus while studying. Streaks track how many days in a row that users complete at least one full study session. This measurement encourages students to use the app regularly and consistently. Users are able to mark their decks as publicly shareable. Being able to see what other users have worked on encouraging active participation and collaboration.
+## Android Studio + SDK requirements
+1. Android Studio Version: Quail 4 (2026.1.4)
+2. Compile SDK: Android API 37
+3. Target SDK: Android API 37
+4. Minimum SDK: Android API 26
 
-Success will be measured by quantifying the amount of students that update their study habits as a result of interacting with the app. User satisfaction can be measured through net change in ratings on the release platform (GitLab Stars, Google Play Store reviews, etc). Additionally, the number of students that leave a review mentioning how the app left positive change on their study habits can be tracked. In-app, we can quantify the number of students that find the app helpful by measuring the number of active accounts retaining an ongoing streak. Finally, we can measure the effectiveness of maintaining these healthy study habits by measuring the ratio of correct answers an account gives during a studying session. 
+# Instructions
+*Instructions are specific to Android Studio IDE.*
+
+Clone the repository to your local device. Ensure the `main` branch is selected.
+
+## Build + Run
+1. Import the project into Android Studio.
+2. Ensure the `app` configuration is selected.
+3. Press the green play button in the top navigation bar.
+
+### Default Account Information
+Both the stub and SQLite implementations of the persistence layer include a default account that includes an initial deck and some flash cards.
+
+* **Username:** admin
+* **Password:** admin
+
+## Tests
+
+### Unit Tests
+1. Right-click on the `comp3350.kaiwe (test)` package.
+2. Select "Run 'Tests in 'comp3350.k...' with Coverage".
+
+### UI + Integration Tests 
+1. Right-click on the `comp3350.kaiwe (androidTest)` package.
+2. Select "Run 'Tests in comp3350.k...' ".
+
+### Vision - [VISION.md](./VISION.md)
+### Architecture - [ARCHITECTURE.md](./ARCHITECTURE.md)
+### Retrospective - [RETROSPECTIVE.md](./RETROSPECTIVE.md)

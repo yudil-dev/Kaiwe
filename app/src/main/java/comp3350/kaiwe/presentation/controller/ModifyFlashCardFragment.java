@@ -18,12 +18,13 @@ import android.widget.Toast;
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.R;
 import comp3350.kaiwe.exceptions.UserNotLoggedInException;
-import comp3350.kaiwe.logic.FlashCardReader;
-import comp3350.kaiwe.logic.FlashCardWriter;
+import comp3350.kaiwe.logic.deck.FlashCardReader;
+import comp3350.kaiwe.logic.deck.FlashCardWriter;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
 import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
-import comp3350.kaiwe.persistence.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.logic.exceptions.UserDeckNotSelectedException;
+import comp3350.kaiwe.presentation.ErrorMessageHelper;
 
 /**
  * ModifyCardFragment
@@ -55,10 +56,10 @@ public class ModifyFlashCardFragment extends Fragment {
         // set instance vars
         this.appManager = (AppManager) requireContext().getApplicationContext();
         try {
-            flashCardReader = appManager.getCurrFlashCardReader();
-            flashCardWriter = appManager.getCurrFlashCardWriter();
+            flashCardReader = appManager.getSessionManager().getCurrFlashCardReader();
+            flashCardWriter = appManager.getSessionManager().getCurrFlashCardWriter();
         } catch (UserNotLoggedInException | UserDeckNotSelectedException e) {
-            throw new RuntimeException(e);
+            ErrorMessageHelper.displayError(requireContext(), "An login error occurred while getting the user's decks");
         }
 
         if (getArguments() != null) {
@@ -68,6 +69,7 @@ public class ModifyFlashCardFragment extends Fragment {
         // get fields
         Button button = view.findViewById(R.id.addCardButton);
         ImageButton delete = view.findViewById(R.id.deleteButton);
+        ImageButton backButton = view.findViewById(R.id.backButton);
         EditText editPrompt = view.findViewById(R.id.editPrompt);
         EditText editAnswer = view.findViewById(R.id.editAnswer);
         TextView taskName = view.findViewById(R.id.taskName);
@@ -78,6 +80,7 @@ public class ModifyFlashCardFragment extends Fragment {
         // set button actions
         setUpSaveAction(button, editPrompt, editAnswer);
         setUpDeleteAction(delete, editPrompt, editAnswer);
+        setUpBackButton(backButton);
     }
 
     public void setExistingOrNew(TextView taskName, EditText editPrompt, EditText editAnswer, Button button, ImageButton delete) {
@@ -165,5 +168,15 @@ public class ModifyFlashCardFragment extends Fragment {
 
     private void showWarning(String message) {
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+    }
+
+    private void setUpBackButton(ImageButton backButton) {
+        if (backButton != null) {
+            backButton.setOnClickListener(it -> {
+                if (getParentFragmentManager().getBackStackEntryCount() > 0) {
+                    getParentFragmentManager().popBackStack();
+                }
+            });
+        }
     }
 }
