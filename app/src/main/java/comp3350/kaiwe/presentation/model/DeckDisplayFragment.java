@@ -19,8 +19,6 @@ import android.widget.Toast;
 
 import comp3350.kaiwe.AppManager;
 import comp3350.kaiwe.logic.deck.DeckPracticeManager;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.presentation.ErrorMessageHelper;
 import comp3350.kaiwe.presentation.interfaces.IPracticeTabDeckSelector;
 import comp3350.kaiwe.presentation.controller.PracticeTabDeckSelector;
@@ -80,7 +78,7 @@ public class DeckDisplayFragment extends Fragment implements Observer {
             deckNameButton.setText(flashcardReaderName);
             deckNameButton.setOnClickListener(v -> {
                 IPracticeTabDeckSelector deckSelector = new PracticeTabDeckSelector(this.deckPracticeManager);
-                deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager);});
+                deckSelector.showDeckSelectorBottomSheet(requireContext());});
         }
 
         cardCounterTextView = view.findViewById(R.id.card_counter);
@@ -207,8 +205,6 @@ public class DeckDisplayFragment extends Fragment implements Observer {
         } catch (EmptyDeckException e) {
             String message = "There are no cards in the original deck.";
             Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
-        } catch (EmptyPromptException | EmptyAnswerException e) {
-            Toast.makeText(requireContext(), "Error occurred while resetting the deck", Toast.LENGTH_SHORT).show();
         }
     }
 

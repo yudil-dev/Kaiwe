@@ -45,19 +45,6 @@ public class FlashCard {
         this.id = id;
     }
 
-    public void setPrompt(String prompt) throws EmptyPromptException {
-        if (prompt.isEmpty()){
-            throw new EmptyPromptException();
-        }
-        this.prompt = prompt;
-    }
-    public void setAnswer(String answer) throws EmptyAnswerException{
-        if(answer.isEmpty()){
-            throw new EmptyAnswerException();
-        }
-        this.answer = answer;
-    }
-
     public boolean isKnown() {
         return isKnown;
     }

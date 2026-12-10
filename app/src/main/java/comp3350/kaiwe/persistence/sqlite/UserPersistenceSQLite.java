@@ -10,8 +10,6 @@ import java.util.List;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
@@ -36,7 +34,7 @@ public class UserPersistenceSQLite extends PersistenceSQLite implements IUserPer
     }
 
     @Override
-    public User getOneUser(String username) throws EmptyPromptException, EmptyAnswerException {
+    public User getOneUser(String username) {
 
         SupportSQLiteDatabase db = getReadableDatabase();
 

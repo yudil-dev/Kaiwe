@@ -1,8 +1,6 @@
 package comp3350.kaiwe.presentation.controller;
 
 import comp3350.kaiwe.logic.deck.DeckPracticeManager;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.presentation.interfaces.IFlashCardDisplay;
 
 /**
@@ -41,11 +39,6 @@ public class FlashCardDisplayController {
 
     // Alerts the practice manager that a card is known
     public void onMarkKnownClicked() {
-        try {
-            this.practiceManager.currCardMarkedAsKnown();
-        } catch (EmptyAnswerException | EmptyPromptException e) {
-            view.showMessage("Error marking the card as known");
-        }
-
+        this.practiceManager.currCardMarkedAsKnown();
     }
 }
