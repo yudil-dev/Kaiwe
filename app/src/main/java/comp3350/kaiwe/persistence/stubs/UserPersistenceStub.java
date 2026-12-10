@@ -7,8 +7,6 @@ import java.util.Set;
 
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.objects.User;
-import comp3350.kaiwe.objects.exceptions.EmptyAnswerException;
-import comp3350.kaiwe.objects.exceptions.EmptyPromptException;
 import comp3350.kaiwe.persistence.interfaces.IDeckPersistence;
 import comp3350.kaiwe.persistence.interfaces.IUserPersistence;
 
@@ -23,11 +21,7 @@ public class UserPersistenceStub implements IUserPersistence{
         User admin = new User("admin", "admin");
 
         List<Deck> allDecks = null;
-        try {
-            allDecks = deckPersistence.getDecksForUser("admin");
-        } catch (EmptyPromptException | EmptyAnswerException e) {
-            throw new RuntimeException(e);
-        }
+        allDecks = deckPersistence.getDecksForUser("admin");
 
         for(int i = 0; i < allDecks.size(); i++) {
             admin.addDeck(allDecks.get(i));

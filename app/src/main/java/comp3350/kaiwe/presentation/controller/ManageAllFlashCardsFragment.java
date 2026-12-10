@@ -29,7 +29,9 @@ import comp3350.kaiwe.logic.exceptions.EmptyDeckNameException;
 import comp3350.kaiwe.objects.FlashCard;
 import comp3350.kaiwe.logic.exceptions.UserDeckNotSelectedException;
 import comp3350.kaiwe.presentation.ErrorMessageHelper;
+import comp3350.kaiwe.presentation.interfaces.IDeckCreator;
 import comp3350.kaiwe.presentation.interfaces.IDeckSelector;
+import comp3350.kaiwe.presentation.model.DeckCreator;
 
 
 public class ManageAllFlashCardsFragment extends Fragment {
@@ -71,8 +73,9 @@ public class ManageAllFlashCardsFragment extends Fragment {
             String deckName = flashCardReader.getDeckName() + " ▾";
             deckTitleButton.setText(deckName);
             deckTitleButton.setOnClickListener(v -> {
-                IDeckSelector deckSelector = new DeckSelector(deckWriter);
-                deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, selectedDeck -> {
+                IDeckCreator deckCreator = new DeckCreator();
+                IDeckSelector deckSelector = new DeckSelector(deckWriter, deckCreator);
+                deckSelector.showDeckSelectorBottomSheet(requireContext(), appManager, () -> {
                     refreshSelectedDeck();
                 });
             });
