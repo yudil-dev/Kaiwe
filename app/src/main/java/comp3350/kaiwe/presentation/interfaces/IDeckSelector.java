@@ -13,5 +13,4 @@ public interface IDeckSelector {
     }
 
     void showDeckSelectorBottomSheet(Context context, AppManager appManager, OnDeckSelectedListener listener);
-    void showCreateDeckDialog(Context context, OnDeckSelectedListener listener);
 }

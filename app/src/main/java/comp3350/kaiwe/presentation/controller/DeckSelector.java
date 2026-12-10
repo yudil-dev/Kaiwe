@@ -7,9 +7,6 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
-import android.widget.Toast;
-
-import androidx.appcompat.app.AlertDialog;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
@@ -23,6 +20,7 @@ import comp3350.kaiwe.logic.deck.DeckWriter;
 import comp3350.kaiwe.logic.exceptions.DeckNotInUserException;
 import comp3350.kaiwe.objects.Deck;
 import comp3350.kaiwe.presentation.ErrorMessageHelper;
+import comp3350.kaiwe.presentation.interfaces.IDeckCreator;
 import comp3350.kaiwe.presentation.interfaces.IDeckSelector;
 
 /**
@@ -32,11 +30,14 @@ import comp3350.kaiwe.presentation.interfaces.IDeckSelector;
  */
 public class DeckSelector implements IDeckSelector {
 
+    private IDeckCreator deckCreator;
+
     private DeckWriter writer;
 
-    public DeckSelector(DeckWriter writer) {
+    public DeckSelector(DeckWriter writer, IDeckCreator deckCreator) {
         super();
         this.writer = writer;
+        this.deckCreator = deckCreator;
     }
 
     @Override
@@ -89,40 +90,10 @@ public class DeckSelector implements IDeckSelector {
         if (createDeckButton != null) {
             createDeckButton.setOnClickListener(v -> {
                 bottomSheetDialog.dismiss();
-                showCreateDeckDialog(context, listener);
+                this.deckCreator.showCreateDeckDialog(context, listener, writer);
             });
         }
 
         bottomSheetDialog.show();
-    }
-
-    @Override
-    public void showCreateDeckDialog(Context context, OnDeckSelectedListener listener) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle("Create New Deck");
-
-        final EditText input = new EditText(context);
-        input.setHint("Deck Name");
-        builder.setView(input);
-
-        builder.setPositiveButton("Create", (dialog, which) -> {
-            String deckName = input.getText().toString().trim();
-
-            if (!deckName.isEmpty()) {
-                Deck newDeck = writer.addDeck(deckName);
-                if (newDeck != null) {
-                    if (listener != null) {
-                        listener.onDeckSelected();
-                    }
-                    Toast.makeText(context, "Deck created and selected: " + deckName, Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                Toast.makeText(context, "Deck name cannot be empty", Toast.LENGTH_SHORT).show();
-            }
-
-        });
-        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
-
-        builder.show();
     }
 }
