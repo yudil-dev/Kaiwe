@@ -23,7 +23,7 @@ Additionally, we committed to assigning ourselves to issues on Gitlab to ensure 
 and increase the usage of the 'branch off issue' feature to ensure clarity on which tasks were being
 looked after. These improvements can be noted on Gitlab, as no issues for Iteration 2 or 3 were left
 unassigned, and while Iteration 1 had 6 merge requests connected to issues (as can be seen on the Milestone),
-Iteration 2 had 11 and Iteration 3 had 12. All of these changes are
+Iteration 2 had 11 and Iteration 3 had 13. All of these changes are
 clear indications of improvement in the communication realm, and demonstrate follow-through on our 
 desire for improvement. Implementing these changes lead to higher team unification, fewer dropped tasks, 
 as well as move cohesive code as we had a stronger understanding of the development coming from each person.
