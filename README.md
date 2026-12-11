@@ -3,8 +3,8 @@
 ## Overview
 A flashcard-based study app that creates and supports healthy study habits for students. Users create an account, organize their material into decks of flashcards, and practice each deck in the Practice tab. A daily study streak keeps them coming back, and a built-in Pomodoro timer encourages focused sessions with regular breaks.
 
-### Website - https://kaiwe.dextersig.ca
-The project website, including its source code and associated assets, is under project-website/a01-g10-project-website.
+### Website - [https://kaiwe.dextersig.ca](https://kaiwe.dextersig.ca)
+The project website, including its source code and associated assets, is stored inside the `website` folder of the root project.
 
 ## Android Studio + SDK requirements
 1. Android Studio Version: Quail 4 (2026.1.4)
