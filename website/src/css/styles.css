@@ -1,0 +1,174 @@
+.quicksand-<uniquifier> {
+  font-family: "Quicksand", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+h1 {
+	text-align: center;
+}
+
+body {
+	border: 0;
+	display: flex;
+	flex-direction: column;
+	font-family: "Quicksand", "sans-serif";
+	font-size: 16px;
+	margin: 0;
+	min-height: 100vh; /* Post-Content elements of the website always show up at bottom*/
+	overflow-x: hidden;
+	overflow-y: scroll; /*Stop bouncing around when switching pages*/
+	padding: 0;
+}
+header {
+    align-items: center;
+	flex-direction: column;
+	display: flex;
+    justify-content: center;
+	position: relative;
+    width: 100vw;
+    z-index: 9;
+	margin-top: 1rem;
+}
+
+header img{
+	margin-top: 1vh;
+	margin-bottom: 2vh;
+	max-height: 75%;
+	max-width: 75%;
+}
+
+nav {
+    justify-content: center;
+	width: 100vw;
+}
+
+nav ul {
+    display: flex;
+    justify-content: space-around;
+	width: 100%;
+    list-style-type: none;
+	padding: 0;
+}
+nav ul li {
+    font-size: 1rem;
+	margin: 0;
+}
+nav ul li a{
+    border-radius: 16px;
+	padding: .25rem;
+    text-decoration:none;
+	text-shadow: 1px 1px 3px var(--secondary-light); 
+}  
+
+nav ul li.active a{
+	font-weight: bold;
+	text-shadow: 1px 1px 3px var(--primary-dark); 
+}  
+
+main{
+    font-size: 1rem;
+	margin-bottom: auto; /* Fills Screen */
+	padding: 0 2vw 0 2vw;
+}
+
+all-features {
+	display: grid;
+	column-gap: 1rem;
+	row-gap: 0;
+}
+
+div.feature {
+    font-size: 1.25rem;
+	border: 3px solid;
+	border-radius: 16px;
+	flex-direction: column;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 5vh 0 5vh 0;
+}
+
+main div.feature img {
+	max-width: 20vw;
+	max-height: 20vh;
+}
+
+main div.feature p {
+	width: 90%;
+	text-align: center;
+}
+
+
+main demo {
+	display: grid;
+	column-gap: 1vw;
+	row-gap: 5vh;
+	align-items: center;
+	justify-items: center;
+}
+
+main demo video {
+	display: block;
+	width: auto;
+	height: 50vh;
+	border: 3px solid;
+	border-radius: 16px;
+}
+
+
+footer {
+	margin-top: 1vh;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    font-size: 1rem;
+    justify-content: space-between;
+    text-align: center;
+    width: 100vw;
+}
+
+footer p{
+    padding-right: 1rem;
+}
+
+/* DESKTOP SETTINGS */
+@media only screen and (min-width: 900px) {
+	header img {
+		max-height: 33%;
+		max-width: 33%;
+	}
+	nav ul li {
+    	font-size: 1.5rem;
+		margin: 0;
+	}
+
+	nav ul li a {
+		padding: .5rem 1rem;
+	}
+
+	main{
+    	padding: 0 15vw 0 15vw;
+		font-size: 1.5rem;
+	}
+
+	all-features {
+		grid-template-columns: 1fr 1fr;
+		row-gap: 1rem;
+	}
+
+	all-features div.feature img {
+		max-width: 10vw;
+		max-height: 10vh;
+		margin-bottom: auto;
+	}
+
+	main demo {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	main demo .feature {
+		height: 25vh;
+	}
+
+}
