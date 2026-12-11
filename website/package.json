@@ -1,0 +1,31 @@
+{
+  "name": "personalwebsite",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "npx @11ty/eleventy",
+    "start": "npx @11ty/eleventy --serve",
+    "debug": "DEBUG=* npx @11ty/eleventy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://codeberg.org/dextersig/pages.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://codeberg.org/dextersig/pages/issues"
+  },
+  "homepage": "https://codeberg.org/dextersig/pages",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy-plugin-rss": "^2.0.3",
+    "install": "^0.13.0",
+    "npm": "^11.3.0"
+  },
+  "dependencies": {
+    "@11ty/eleventy-img": "^7.0.0",
+    "luxon": "^3.5.0"
+  }
+}

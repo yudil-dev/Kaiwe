@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include "head.njk" %}
+
+<body>
+{% include "header.njk" %}
+    <main>
+		<demo>
+			{% include "demo/account-creation.html"%}	
+			{% include "demo/card-management.html"%}	
+			{% include "demo/deck-management.html"%}	
+			{% include "demo/search.html"%}	
+			{% include "demo/pomo.html"%}	
+			{% include "demo/streaks.html"%}	
+			{% include "demo/account-management.html"%}	
+		</demo>
+    </main>
+    {% include "footer.njk" %}  
+</body>
+</html>
