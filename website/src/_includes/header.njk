@@ -1,0 +1,10 @@
+    <header>
+        <img src="/media/logoTextPrimaryDark.png" alt="Logo With Text"></svg>
+        <nav>
+            <ul>
+                <li class="{% if page.url == '/' %}active{% endif %}"><a href="/">Home</a></li>
+                <li class="{% if page.url == '/demo/' %}active{% endif %}"><a href="/demo">Demo</a></li>
+                <li class="{% if page.url == '/postmortem/' %}active{% endif %}"><a href="/postmortem">Postmortem</a></li>
+            </ul>
+        </nav>
+    </header>

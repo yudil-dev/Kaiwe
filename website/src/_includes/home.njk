@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include "head.njk" %}
+
+<body>
+{% include "header.njk" %}
+    <main>
+        {{ content | safe}}
+		<all-features>
+			{% include "features/card.html"%}
+			{% include "features/practice.html" %}
+			{% include "features/timer.html"%}
+			{% include "features/streak.html"%}
+			{% include "features/user.html"%}
+			{% include "features/search.html" %}
+		</all-features>
+    </main>
+    {% include "footer.njk" %}  
+</body>
+</html>
